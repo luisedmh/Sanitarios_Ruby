@@ -14,6 +14,13 @@ module Sanitarios
             assert_equal(@equipo, @quirofano.equipo_medico)
         end
 
+        def test_metodos_existentes_instancia
+            assert_respond_to(@quirofano, :id)
+            assert_respond_to(@quirofano, :estado)
+            assert_respond_to(@quirofano, :equipo_medico)
+            assert_respond_to(@quirofano, :to_s)
+        end
+        
         def test_getters
             assert_equal(1, @quirofano.id)
             assert_equal("Disponible", @quirofano.estado)
@@ -39,9 +46,7 @@ module Sanitarios
             end
         end
 
-        def test_metodos_existentes_instancia
-            assert_respond_to(@quirofano, :to_s)
-        end
+        
 
         def test_manejo_errores
             assert_raise(TypeError) { Quirofano.new(2, "Ocupado", "No es un array") }
