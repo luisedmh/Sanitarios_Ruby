@@ -6,6 +6,7 @@ require_relative "sanitarios/servicio_quirurgico"
 require_relative "sanitarios/utiles.rb"
 require_relative "sanitarios/quirofano.rb"
 require_relative "sanitarios/funcional.rb"
+require_relative "sanitarios/bioseguridad.rb"
 
 module Sanitarios
   class Error < StandardError; end
