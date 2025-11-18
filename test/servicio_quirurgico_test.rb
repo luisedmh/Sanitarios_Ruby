@@ -5,8 +5,7 @@ require "sanitarios/utiles"
 module Sanitarios
     class ServicioQuirurgicoTest < Test::Unit::TestCase
         def setup
-            ServicioQuirurgico.class_variable_set(:@@total_quirofanos, 0)
-            ServicioQuirurgico.class_variable_set(:@@total_personal, 0)
+            ServicioQuirurgico.reset_totales
 
             @quirofanos1 = ["Q1", "Q2"]
             @personal1 = ["Cirujano", "Anestesiologo"]

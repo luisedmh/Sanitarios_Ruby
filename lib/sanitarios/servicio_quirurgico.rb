@@ -45,5 +45,10 @@ module Sanitarios
         def self.total_personal
             @@total_personal
         end
+
+        def self.reset_totales
+            @@total_quirofanos = 0
+            @@total_personal = 0
+        end
     end
 end
