@@ -13,7 +13,6 @@ module Sanitarios
         def to_s
             salida = super
             salida += "Especialidad: #{@especialidad}\n"
-            salida
         end
     end
 end
