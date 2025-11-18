@@ -1,0 +1,63 @@
+require "test_helper"
+require "sanitarios/bioseguridad"
+
+module Sanitarios
+    class BioseguridadTest < Test::Unit::TestCase
+        def setup
+            @equipo = ["Cirujano", "Anestesiologo"]
+            @bioseguridad = Bioseguridad.new(1, "Disponible", @equipo, "ISO 5", "Alta")
+        end
+
+        def test_inicializacion
+            assert_equal(1, @bioseguridad.id)
+            assert_equal("Disponible", @bioseguridad.estado)
+            assert_equal(@equipo, @bioseguridad.equipo_medico)
+            assert_equal("ISO 5", @bioseguridad.nivel_iso)
+            assert_equal("Alta", @bioseguridad.complejidad_cirugia)
+        end
+        
+        def test_metodos_existentes_instancia
+            assert_respond_to(@bioseguridad, :id)
+            assert_respond_to(@bioseguridad, :estado)
+            assert_respond_to(@bioseguridad, :equipo_medico)
+            assert_respond_to(@bioseguridad, :nivel_iso)
+            assert_respond_to(@bioseguridad, :complejidad_cirugia)
+            assert_respond_to(@bioseguridad, :to_s)
+        end
+
+        def test_getters
+            assert_equal(1, @bioseguridad.id)
+            assert_equal("Disponible", @bioseguridad.estado)
+            assert_equal(@equipo, @bioseguridad.equipo_medico)
+            assert_equal("ISO 5", @bioseguridad.nivel_iso)
+            assert_equal("Alta", @bioseguridad.complejidad_cirugia)
+        end
+
+        def test_modulo
+            assert(Module === Sanitarios)
+        end
+
+        def test_herencia
+            assert(@bioseguridad.is_a?(Bioseguridad))
+            assert(@bioseguridad.is_a?(Quirofano))
+            assert(@bioseguridad.is_a?(Object))
+            assert(@bioseguridad.is_a?(BasicObject))
+        end
+
+        def test_to_s
+            salida = @bioseguridad.to_s
+            assert(salida.include?("1"))
+            assert(salida.include?("Disponible"))
+            for miembro in @equipo
+                assert(salida.include?(miembro))
+            end
+            assert(salida.include?("ISO 5"))
+            assert(salida.include?("Alta"))
+        end
+
+        def test_manejo_errores
+            assert_raise(TypeError) { Bioseguridad.new(2, "Ocupado", ["Cirujano"], 123, "Alta") }
+            assert_raise(TypeError) { Bioseguridad.new(2, "Ocupado", ["Cirujano"], "ISO 6", 456) }
+        end
+    end
+end
