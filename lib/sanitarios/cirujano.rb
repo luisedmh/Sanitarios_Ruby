@@ -1,0 +1,19 @@
+require_relative "personal"
+
+module Sanitarios
+    class Cirujano < Personal
+        attr_reader :especialidad
+
+        def initialize(id, nombre, turno, especialidad)
+            super(id, nombre, turno)
+            raise TypeError, "especialidad debe ser un String" unless especialidad.is_a?(String)
+            @especialidad = especialidad
+        end
+
+        def to_s
+            salida = super
+            salida += "Especialidad: #{@especialidad}\n"
+            salida
+        end
+    end
+end
