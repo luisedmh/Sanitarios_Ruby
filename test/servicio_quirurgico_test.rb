@@ -45,6 +45,18 @@ module Sanitarios
             assert_respond_to(ServicioQuirurgico, :total_personal)
         end
 
+        def test_getters_basicos
+            assert_equal(1, @servicio1.id)
+            assert_equal("Cirugia General", @servicio1.nombre)
+            assert_equal(@quirofanos1, @servicio1.quirofanos)
+            assert_equal(@personal1, @servicio1.personal)
+
+            assert_equal(2, @servicio2.id)
+            assert_equal("Cirugia Cardiaca", @servicio2.nombre)
+            assert_equal(@quirofanos2, @servicio2.quirofanos)
+            assert_equal(@personal2, @servicio2.personal)
+        end
+
         def test_totales_globales
             assert_equal(3, ServicioQuirurgico.total_quirofanos)
             assert_equal(3, ServicioQuirurgico.total_personal)
