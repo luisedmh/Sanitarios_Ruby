@@ -1,0 +1,26 @@
+require_relative "personal"
+
+module Sanitarios
+    class Asistente < Personal
+        attr_reader :especialidad
+
+        ESPECIALIDADES_VALIDAS = [
+        "primer asistente quirurgico",
+        "tecnologo quirurgico",
+        "enfermero anestesista"
+        ]
+
+        def initialize(id, nombre, turno, especialidad)
+            super(id, nombre, turno)
+            raise TypeError, "especialidad debe ser un String" unless especialidad.is_a?(String)
+            raise ArgumentError, "especialidad no válida" unless ESPECIALIDADES_VALIDAS.include?(especialidad)
+            @especialidad = especialidad
+        end
+
+        def to_s
+            salida = super
+            salida += "Especialidad: #{@especialidad}\n"
+            salida
+        end
+    end
+end
