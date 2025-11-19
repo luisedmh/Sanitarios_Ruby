@@ -58,5 +58,20 @@ module Sanitarios
         def ==(other)
             @id == other.id && @nombre == other.nombre && @quirofanos == other.quirofanos && @personal = other.personal
         end
+
+        def metodo_inutil_publico
+            puts "Soy un metodo público"
+        end
+
+        def metodo_inutil_privado
+            puts "Soy un metodo privado"
+        end
+
+        def metodo_inutil_protegido
+            puts "Soy un metodo protegido"
+        end
+
+        protected :metodo_inutil_protegido
+        private :metodo_inutil_privado
     end
 end
