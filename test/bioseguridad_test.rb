@@ -59,5 +59,29 @@ module Sanitarios
             assert_raise(TypeError) { Bioseguridad.new(2, "Ocupado", ["Cirujano"], 123, "Alta") }
             assert_raise(TypeError) { Bioseguridad.new(2, "Ocupado", ["Cirujano"], "ISO 6", 456) }
         end
+
+        def test_igualdad_diferentes_objetos_mismos_datos
+            b = Bioseguridad.new(2, "Ocupado", ["Cirujano"], "ISO 5", "Alta")
+            f = Funcional.new(2, "Ocupado", ["Cirujano"], "Clase A", "Local")
+            assert(b == f)
+        end
+
+        def test_igualdad_diferentes_objetos_diferentes_datos
+            b = Bioseguridad.new(2, "Ocupado", ["Cirujano"], "ISO 5", "Alta")
+            f = Funcional.new(2, "Ocupado", ["Cirujano", "Anestesiologo"], "Clase A", "Local")
+            assert(!(b == f))
+        end
+
+        def test_igualdad_mismos_objetos_mismos_datos
+            b1 = Bioseguridad.new(2, "Ocupado", ["Cirujano"], "ISO 5", "Alta")
+            b2 = Bioseguridad.new(2, "Ocupado", ["Cirujano"], "ISO 5", "Alta")
+            assert(b1 == b2)
+        end
+
+        def test_igualdad_mismos_objetos_diferentes_datos
+            b1 = Bioseguridad.new(2, "Ocupado", ["Cirujano"], "ISO 5", "Alta")
+            b2 = Bioseguridad.new(2, "Ocupado", ["Cirujano"], "ISO 5", "Baja")
+            assert(!(b1 == b2))
+        end
     end
 end

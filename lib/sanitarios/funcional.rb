@@ -19,5 +19,13 @@ module Sanitarios
             salida += "Tipo de anestesia: #{@tipo_anestesia}\n"
             salida
         end
+
+        def ==(other)
+            if (!(Funcional === other))
+                super
+            else
+                super && @tipo_invasion == other.tipo_invasion && @tipo_anestesia == other.tipo_anestesia
+            end
+        end
     end
 end

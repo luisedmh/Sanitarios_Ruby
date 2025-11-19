@@ -19,5 +19,13 @@ module Sanitarios
             salida += "Complejidad de cirugía: #{@complejidad_cirugia}\n"
             salida
         end
+
+        def ==(other)
+            if (!(Bioseguridad === other))
+                super
+            else
+                super && @nivel_iso == other.nivel_iso && @complejidad_cirugia == other.complejidad_cirugia
+            end
+        end
     end
 end
