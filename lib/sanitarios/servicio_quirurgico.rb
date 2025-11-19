@@ -8,6 +8,7 @@ module Sanitarios
         @@total_personal = 0
 
         def initialize(id, nombre, quirofanos = [], personal = [])
+            raise ArgumentError, "Servicio inválido" unless Sanitarios::Constantes::SERVICIOS.include?(nombre)
             @id = id
             @nombre = nombre
             @quirofanos = quirofanos

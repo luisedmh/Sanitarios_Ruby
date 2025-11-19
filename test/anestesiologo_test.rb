@@ -4,14 +4,14 @@ require "sanitarios/anestesiologo"
 module Sanitarios
     class AnestesiologoTest < Test::Unit::TestCase
         def setup
-        @anestesiologo = Anestesiologo.new(1, "Dr. López", "Tarde", "Anestesia General")
+            @anestesiologo = Anestesiologo.new(1, "Dr. López", "Tarde", "administracion")
         end
 
         def test_inicializacion
             assert_equal(1, @anestesiologo.id)
             assert_equal("Dr. López", @anestesiologo.nombre)
             assert_equal("Tarde", @anestesiologo.turno)
-            assert_equal("Anestesia General", @anestesiologo.especialidad)
+            assert_equal("administracion", @anestesiologo.especialidad)
         end
 
         def test_metodos_existentes_instancia
@@ -26,7 +26,7 @@ module Sanitarios
             assert_equal(1, @anestesiologo.id)
             assert_equal("Dr. López", @anestesiologo.nombre)
             assert_equal("Tarde", @anestesiologo.turno)
-            assert_equal("Anestesia General", @anestesiologo.especialidad)
+            assert_equal("administracion", @anestesiologo.especialidad)
         end
 
         def test_modulo
@@ -45,14 +45,19 @@ module Sanitarios
             assert(salida.include?("1"))
             assert(salida.include?("Dr. López"))
             assert(salida.include?("Tarde"))
-            assert(salida.include?("Anestesia General"))
+            assert(salida.include?("administracion"))
         end
 
-        def test_manejo_errores
-            assert_raise(TypeError) { Anestesiologo.new("uno", "Ana", "Tarde", "General") }
-            assert_raise(TypeError) { Anestesiologo.new(2, 123, "Tarde", "General") }
-            assert_raise(TypeError) { Anestesiologo.new(3, "Ana", 456, "General") }
+        def test_manejo_errores_tipos
+            assert_raise(TypeError) { Anestesiologo.new("uno", "Ana", "Tarde", "administración") }
+            assert_raise(TypeError) { Anestesiologo.new(2, 123, "Tarde", "administracion") }
+            assert_raise(TypeError) { Anestesiologo.new(3, "Ana", 456, "administracion") }
             assert_raise(TypeError) { Anestesiologo.new(4, "Ana", "Tarde", 789) }
+        end
+
+        def test_manejo_errores_especialidad_invalida
+            assert_raise(ArgumentError) { Anestesiologo.new(5, "Ana", "Tarde", "Anestesia General") }
+            assert_raise(ArgumentError) { Anestesiologo.new(6, "Ana", "Tarde", "otra cosa") }
         end
     end
 end

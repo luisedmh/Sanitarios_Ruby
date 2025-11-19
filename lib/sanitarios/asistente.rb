@@ -5,9 +5,9 @@ module Sanitarios
         attr_reader :especialidad
 
         ESPECIALIDADES_VALIDAS = [
-        "primer asistente quirurgico",
-        "tecnologo quirurgico",
-        "enfermero anestesista"
+            "primer asistente quirurgico",
+            "tecnologo quirurgico",
+            "enfermero anestesista"
         ]
 
         def initialize(id, nombre, turno, especialidad)

@@ -8,17 +8,17 @@ module Sanitarios
             ServicioQuirurgico.reset_totales
 
             @quirofanos1 = ["Q1", "Q2"]
-            @personal1 = ["Cirujano", "Anestesiologo"]
-            @servicio1 = ServicioQuirurgico.new(1, "Cirugia General", @quirofanos1, @personal1)
+            @personal1   = ["Cirujano", "Anestesiologo"]
+            @servicio1   = ServicioQuirurgico.new(1, "quirurgica", @quirofanos1, @personal1)
 
             @quirofanos2 = ["Q3"]
-            @personal2 = ["Asistente"]
-            @servicio2 = ServicioQuirurgico.new(2, "Cirugia Cardiaca", @quirofanos2, @personal2)
+            @personal2   = ["Asistente"]
+            @servicio2   = ServicioQuirurgico.new(2, "quirurgica", @quirofanos2, @personal2)
         end
 
         def test_inicializacion
             assert_equal(1, @servicio1.id)
-            assert_equal("Cirugia General", @servicio1.nombre)
+            assert_equal("quirurgica", @servicio1.nombre)
             assert_equal(@quirofanos1, @servicio1.quirofanos)
             assert_equal(@personal1, @servicio1.personal)
         end
@@ -46,12 +46,12 @@ module Sanitarios
 
         def test_getters_basicos
             assert_equal(1, @servicio1.id)
-            assert_equal("Cirugia General", @servicio1.nombre)
+            assert_equal("quirurgica", @servicio1.nombre)
             assert_equal(@quirofanos1, @servicio1.quirofanos)
             assert_equal(@personal1, @servicio1.personal)
 
             assert_equal(2, @servicio2.id)
-            assert_equal("Cirugia Cardiaca", @servicio2.nombre)
+            assert_equal("quirurgica", @servicio2.nombre)
             assert_equal(@quirofanos2, @servicio2.quirofanos)
             assert_equal(@personal2, @servicio2.personal)
         end
@@ -70,13 +70,18 @@ module Sanitarios
 
         def test_to_s
             salida = @servicio1.to_s
-            assert(salida.include?("Cirugia General"))
+            assert(salida.include?("quirurgica"))
             for q in @quirofanos1
                 assert(salida.include?(q))
             end
             for p in @personal1
                 assert(salida.include?(p))
             end
+        end
+
+        def test_error_nombre_invalido
+            assert_raise(ArgumentError) { ServicioQuirurgico.new(3, "Cirugia General", ["Q"], ["P"]) }
+            assert_raise(ArgumentError) { ServicioQuirurgico.new(4, "noexiste", ["Q"], ["P"]) }
         end
     end
 end

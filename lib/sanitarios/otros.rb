@@ -5,10 +5,10 @@ module Sanitarios
         attr_reader :especialidad
 
         ESPECIALIDADES_VALIDAS = [
-        "enfermero cirulante",
-        "residente",
-        "estudiante"
-        ].freeze
+            "enfermero cirulante",
+            "residente",
+            "estudiante"
+        ]
 
         def initialize(id, nombre, turno, especialidad)
             super(id, nombre, turno)
