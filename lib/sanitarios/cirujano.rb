@@ -6,7 +6,7 @@ module Sanitarios
 
         def initialize(id, nombre, turno, especialidad)
             super(id, nombre, turno)
-            raise TypeError, "especialidad debe ser un String" unless especialidad.is_a?(String)
+            raise TypeError, "especialidad debe ser un String" unless String === especialidad
             @especialidad = especialidad
         end
 

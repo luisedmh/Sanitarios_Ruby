@@ -68,10 +68,10 @@ module Sanitarios
             end
         end
 
-        
-
         def test_manejo_errores
-            assert_raise(TypeError) { Quirofano.new(2, "Ocupado", "No es un array") }
+            assert_raise(TypeError) { Quirofano.new("uno", "Libre", []) }
+            assert_raise(TypeError) { Quirofano.new(1, 123, []) }
+            assert_raise(TypeError) { Quirofano.new(1, "Libre", "no_array") }
         end
     end
 end

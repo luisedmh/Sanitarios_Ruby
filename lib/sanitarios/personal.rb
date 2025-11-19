@@ -5,9 +5,9 @@ module Sanitarios
         attr_reader :id, :nombre, :turno
 
         def initialize(id, nombre, turno)
-            raise TypeError, "id debe ser un Integer" unless id.is_a?(Integer)
-            raise TypeError, "nombre debe ser un String" unless nombre.is_a?(String)
-            raise TypeError, "turno debe ser un String" unless turno.is_a?(String)
+            raise TypeError, "id debe ser un Integer" unless Integer === id
+            raise TypeError, "nombre debe ser un String" unless String === nombre
+            raise TypeError, "turno debe ser un String" unless String === turno
 
             @id = id
             @nombre = nombre

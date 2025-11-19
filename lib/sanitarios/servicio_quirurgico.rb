@@ -8,6 +8,10 @@ module Sanitarios
         @@total_personal = 0
 
         def initialize(id, nombre, quirofanos = [], personal = [])
+            raise TypeError, "id debe ser un entero" unless Integer === id
+            raise TypeError, "nombre debe ser un String" unless String === nombre
+            raise TypeError, "quirofanos debe ser un Array" unless Array === quirofanos
+            raise TypeError, "personal debe ser un Array" unless Array === personal
             raise ArgumentError, "Servicio inválido" unless Sanitarios::Utiles.pertenece(nombre, Sanitarios::Constantes::SERVICIOS)
             @id = id
             @nombre = nombre

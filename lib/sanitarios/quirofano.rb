@@ -5,7 +5,9 @@ module Sanitarios
         attr_reader :id, :estado, :equipo_medico
 
         def initialize(id, estado, equipo_medico)
-            raise TypeError, "equipo_medico debe ser un Array" unless equipo_medico.is_a?(Array)
+            raise TypeError, "id debe ser un entero" unless Integer === id
+            raise TypeError, "estado debe ser un String" unless String === estado
+            raise TypeError, "equipo_medico debe ser un Array" unless Array === equipo_medico
 
             @id = id
             @estado = estado

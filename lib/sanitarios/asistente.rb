@@ -12,7 +12,7 @@ module Sanitarios
 
         def initialize(id, nombre, turno, especialidad)
             super(id, nombre, turno)
-            raise TypeError, "especialidad debe ser un String" unless especialidad.is_a?(String)
+            raise TypeError, "especialidad debe ser un String" unless String === especialidad
             raise ArgumentError, "especialidad no válida" unless Sanitarios::Utiles.pertenece(especialidad, ESPECIALIDADES_VALIDAS)
             @especialidad = especialidad
         end

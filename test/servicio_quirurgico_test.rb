@@ -79,9 +79,12 @@ module Sanitarios
             end
         end
 
-        def test_error_nombre_invalido
-            assert_raise(ArgumentError) { ServicioQuirurgico.new(3, "Cirugia General", ["Q"], ["P"]) }
-            assert_raise(ArgumentError) { ServicioQuirurgico.new(4, "noexiste", ["Q"], ["P"]) }
+        def test_manejo_errores_tipos_y_nombre
+            assert_raise(TypeError) { ServicioQuirurgico.new("uno", "Cirugia General", [], []) }
+            assert_raise(TypeError) { ServicioQuirurgico.new(1, 123, [], []) }
+            assert_raise(TypeError) { ServicioQuirurgico.new(1, "Cirugia General", "no_array", []) }
+            assert_raise(TypeError) { ServicioQuirurgico.new(1, "Cirugia General", [], "no_array") }
+            assert_raise(ArgumentError) { ServicioQuirurgico.new(1, "Servicio invalido", [], []) }
         end
     end
 end

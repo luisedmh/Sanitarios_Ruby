@@ -6,8 +6,8 @@ module Sanitarios
 
         def initialize(id, estado, equipo_medico, tipo_invasion, tipo_anestesia)
             super(id, estado, equipo_medico)
-            raise TypeError, "tipo_invasion debe ser un String" unless tipo_invasion.is_a?(String)
-            raise TypeError, "tipo_anestesia debe ser un String" unless tipo_anestesia.is_a?(String)
+            raise TypeError, "tipo_invasion debe ser un String" unless String === tipo_invasion
+            raise TypeError, "tipo_anestesia debe ser un String" unless String === tipo_anestesia
 
             @tipo_invasion = tipo_invasion
             @tipo_anestesia = tipo_anestesia

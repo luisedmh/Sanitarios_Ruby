@@ -6,8 +6,8 @@ module Sanitarios
 
         def initialize(id, estado, equipo_medico, nivel_iso, complejidad_cirugia)
             super(id, estado, equipo_medico)
-            raise TypeError, "nivel_iso debe ser un String" unless nivel_iso.is_a?(String)
-            raise TypeError, "complejidad_cirugia debe ser un String" unless complejidad_cirugia.is_a?(String)
+            raise TypeError, "nivel_iso debe ser un String" unless String === nivel_iso
+            raise TypeError, "complejidad_cirugia debe ser un String" unless String === complejidad_cirugia
 
             @nivel_iso = nivel_iso
             @complejidad_cirugia = complejidad_cirugia
