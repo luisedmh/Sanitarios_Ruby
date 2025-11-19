@@ -14,6 +14,28 @@ module Sanitarios
             assert_equal(@equipo, @quirofano.equipo_medico)
         end
 
+        def test_variable_de_clase_existe
+            assert(Quirofano.class_variables.include?(:@@cantidad_quirofanos))
+        end
+
+        def test_metodo_de_clase_existe
+            assert_respond_to(Quirofano, :total_quirofanos)
+            assert_respond_to(Quirofano, :reset_total_quirofanos)
+        end
+
+        def test_incremento_contador
+            Quirofano.reset_total_quirofanos
+            q1 = Quirofano.new(1, "Q1", @equipo)
+            q2 = Quirofano.new(2, "Q2", @equipo)
+
+            assert_equal(2, Quirofano.total_quirofanos)
+        end
+
+        def test_reset_contador
+            Quirofano.reset_total_quirofanos
+            assert_equal(0, Quirofano.total_quirofanos)
+        end
+
         def test_metodos_existentes_instancia
             assert_respond_to(@quirofano, :id)
             assert_respond_to(@quirofano, :estado)

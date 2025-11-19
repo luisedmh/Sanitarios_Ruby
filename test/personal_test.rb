@@ -13,6 +13,29 @@ module Sanitarios
             assert_equal("Mañana", @personal.turno)
         end
 
+        def test_variable_de_clase_existe
+            assert(Personal.class_variables.include?(:@@total_personal))
+        end
+
+        def test_metodo_de_clase_existe
+            assert_respond_to(Personal, :total_personal)
+            assert_respond_to(Personal, :reset_total_personal)
+        end
+
+        def test_incremento_contador
+            Personal.reset_total_personal
+
+            c = Cirujano.new(1, "Pepe", "Mañana", "General")
+            a = Anestesiologo.new(2, "Ana", "Tarde", "administracion")
+
+            assert_equal(2, Personal.total_personal)
+        end
+
+        def test_reset_contador
+            Personal.reset_total_personal
+            assert_equal(0, Personal.total_personal)
+        end
+
         def test_metodos_existentes_instancia
             assert_respond_to(@personal, :id)
             assert_respond_to(@personal, :nombre)

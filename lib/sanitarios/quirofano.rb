@@ -1,5 +1,7 @@
 module Sanitarios
     class Quirofano
+        @@cantidad_quirofanos = 0
+        
         attr_reader :id, :estado, :equipo_medico
 
         def initialize(id, estado, equipo_medico)
@@ -8,6 +10,8 @@ module Sanitarios
             @id = id
             @estado = estado
             @equipo_medico = equipo_medico
+
+            @@cantidad_quirofanos += 1
         end
 
         def to_s
@@ -17,5 +21,14 @@ module Sanitarios
             end
             salida
         end
+
+        def self.total_quirofanos
+            @@cantidad_quirofanos
+        end
+
+        def self.reset_total_quirofanos
+            @@cantidad_quirofanos = 0
+        end
+
     end
 end

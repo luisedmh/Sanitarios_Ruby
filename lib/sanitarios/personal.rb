@@ -1,5 +1,7 @@
 module Sanitarios
     class Personal
+        @@total_personal = 0
+
         attr_reader :id, :nombre, :turno
 
         def initialize(id, nombre, turno)
@@ -10,6 +12,8 @@ module Sanitarios
             @id = id
             @nombre = nombre
             @turno = turno
+
+            @@total_personal += 1
         end
 
         def to_s
@@ -17,6 +21,14 @@ module Sanitarios
             salida += "Nombre: #{@nombre}\n"
             salida += "Turno: #{@turno}\n"
             salida
+        end
+
+        def self.total_personal
+            @@total_personal
+        end
+
+        def self.reset_total_personal
+            @@total_personal = 0
         end
     end
 end
