@@ -1,12 +1,26 @@
 require_relative "utiles"
 
 module Sanitarios
+    # Clase que representa un servicio quirúrgico
+    #
+    # @attr_reader [Integer] id Identificador
+    # @attr_reader [String] nombre Nombre del servicio
+    # @attr_reader [Array<Quirofano>] quirofanos Quirófanos del servicio
+    # @attr_reader [Array<Personal>] personal Personal del servicio
     class ServicioQuirurgico
         attr_reader :id, :nombre, :quirofanos, :personal
 
         @@total_quirofanos = 0
         @@total_personal = 0
 
+        # Inicializa un servicio quirúrgico
+        #
+        # @param id [Integer] Identificador
+        # @param nombre [String] Nombre del servicio
+        # @param quirofanos [Array<Quirofano>] Quirófanos
+        # @param personal [Array<Personal>] Personal
+        # @raise [TypeError] si algún parámetro no es del tipo esperado
+        # @raise [ArgumentError] si el servicio no es válido
         def initialize(id, nombre, quirofanos = [], personal = [])
             raise TypeError, "id debe ser un entero" unless Integer === id
             raise TypeError, "nombre debe ser un String" unless String === nombre
@@ -22,6 +36,9 @@ module Sanitarios
             @@total_personal += Sanitarios::Utiles.contar(@personal)
         end
 
+        # Devuelve la representación en cadena
+        #
+        # @return [String] Información completa del servicio
         def to_s
             resultado = "ServicioQuirurgico: #{@nombre}, id=#{@id}\n"
             
@@ -41,38 +58,59 @@ module Sanitarios
             resultado
         end
 
+        # Cantidad de quirófanos en el servicio
+        #
+        # @return [Integer]
         def numero_quirofanos
             Sanitarios::Utiles.contar(@quirofanos)
         end
 
+        # Cantidad de personal en el servicio
+        #
+        # @return [Integer]
         def cantidad_personal
             Sanitarios::Utiles.contar(@personal)
         end
 
+        # Total de quirófanos de todos los servicios
+        #
+        # @return [Integer]
         def self.total_quirofanos
             @@total_quirofanos
         end
 
+        # Total de personal de todos los servicios
+        #
+        # @return [Integer]
         def self.total_personal
             @@total_personal
         end
 
+        # Resetea los contadores globales
         def self.reset_totales
             @@total_quirofanos = 0
             @@total_personal = 0
         end
+
+        # Compara igualdad con otro objeto
+        #
+        # @param other [Object] Otro objeto a comparar
+        # @return [Boolean] true si son iguales, false en caso contrario
         def ==(other)
             @id == other.id && @nombre == other.nombre && @quirofanos == other.quirofanos && @personal = other.personal
         end
 
+        # Método público de ejemplo
         def metodo_inutil_publico
             puts "Soy un metodo público"
         end
 
+        # Método privado de ejemplo
         def metodo_inutil_privado
             puts "Soy un metodo privado"
         end
 
+        # Método protegido de ejemplo
         def metodo_inutil_protegido
             puts "Soy un metodo protegido"
         end

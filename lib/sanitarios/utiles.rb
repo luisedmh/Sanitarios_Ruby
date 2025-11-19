@@ -1,5 +1,10 @@
 module Sanitarios
+    # Módulo con métodos utilitarios
     module Utiles
+        # Cuenta los elementos de un array
+        #
+        # @param array [Array] Array a contar
+        # @return [Integer] Cantidad de elementos
         def self.contar(array)
             contador = 0
             i = 0
@@ -10,6 +15,11 @@ module Sanitarios
             contador
         end
 
+        # Comprueba si un valor pertenece a un array
+        #
+        # @param valor [Object] Valor a buscar
+        # @param array [Array] Array donde buscar
+        # @return [Boolean] true si pertenece, false en caso contrario
         def self.pertenece(valor, array)
             i = 0
             while array[i] != nil
