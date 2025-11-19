@@ -37,6 +37,15 @@ class ServicioQuirurgicoTest < Test::Unit::TestCase
         assert_respond_to(@servicio1, :numero_quirofanos)
         assert_respond_to(@servicio1, :cantidad_personal)
         assert_respond_to(@servicio1, :to_s)
+        assert_respond_to(@servicio1, :metodo_inutil_publico)
+    end
+
+    def test_acceso_metodos
+        assert(@servicio1.respond_to?(:metodo_inutil_publico, false))
+        assert(@servicio1.respond_to?(:metodo_inutil_privado, true))
+        refute(@servicio1.respond_to?(:metodo_inutil_privado, false))
+        assert(@servicio1.respond_to?(:metodo_inutil_protegido, true))
+        refute(@servicio1.respond_to?(:metodo_inutil_protegido, false))
     end
 
     def test_metodos_existentes_clase
