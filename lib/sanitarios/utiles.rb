@@ -7,5 +7,12 @@ module Sanitarios
             end
             contador
         end
+
+        def self.pertenece(valor, array)
+            for elemento in array
+                return true if elemento == valor
+            end
+            false
+        end
     end
 end

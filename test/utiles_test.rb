@@ -18,12 +18,26 @@ module Sanitarios
             assert_respond_to(Sanitarios::Utiles, :contar)
         end
 
+        def test_metodo_pertenece_existe
+            assert_respond_to(Sanitarios::Utiles, :pertenece)
+        end
+
         def test_contar_correcto
             assert_equal(3, Sanitarios::Utiles.contar(@array))
         end
 
         def test_contar_vacio
             assert_equal(0, Sanitarios::Utiles.contar(@array_vacio))
+        end
+
+        def test_pertenece
+            assert(Sanitarios::Utiles.pertenece("a", @array))
+            assert(Sanitarios::Utiles.pertenece("c", @array))
+        end
+
+        def test_no_pertenece
+            assert(!Sanitarios::Utiles.pertenece("z", @array))
+            assert(!Sanitarios::Utiles.pertenece("z", @array_vacio))
         end
     end
 end
