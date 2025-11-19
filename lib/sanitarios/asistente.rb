@@ -22,5 +22,13 @@ module Sanitarios
             salida += "Especialidad: #{@especialidad}\n"
             salida
         end
+        
+        def ==(other)
+            if (!(Asistente === other))
+                super
+            else
+                super && @especialidad == other.especialidad
+            end
+        end
     end
 end
