@@ -57,5 +57,29 @@ module Sanitarios
         def test_manejo_errores_valor
             assert_raise(ArgumentError) { Asistente.new(1, "Ana", "Tarde", "especialidad invalida") }
         end
+
+        def test_igualdad_diferentes_objetos_mismos_datos
+            a = Asistente.new(1, "Ana Pérez", "Mañana", "primer asistente quirurgico")
+            o = Otros.new(1, "Ana Pérez", "Mañana", "enfermero cirulante")
+            assert(a == o)
+        end
+
+        def test_igualdad_diferentes_objetos_diferentes_datos
+            a = Asistente.new(1, "Ana Pérez", "Mañana", "primer asistente quirurgico")
+            o = Otros.new(1, "Ana Pérez", "Tarde", "enfermero cirulante")
+            assert(!(a == o))
+        end
+
+        def test_igualdad_mismos_objetos_mismos_datos
+            a1 = Asistente.new(1, "Ana Pérez", "Mañana", "primer asistente quirurgico")
+            a2 = Asistente.new(1, "Ana Pérez", "Mañana", "primer asistente quirurgico")
+            assert(a1 == a2)
+        end
+
+        def test_igualdad_mismos_objetos_diferentes_datos
+            a1 = Asistente.new(1, "Ana Pérez", "Mañana", "primer asistente quirurgico")
+            a2 = Asistente.new(1, "Ana Pérez", "Mañana", "tecnologo quirurgico")
+            assert(!(a1 == a2))
+        end
     end
 end

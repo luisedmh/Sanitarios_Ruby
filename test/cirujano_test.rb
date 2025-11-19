@@ -54,5 +54,29 @@ module Sanitarios
             assert_raise(TypeError) { Cirujano.new(3, "Ana", 456, "General") }
             assert_raise(TypeError) { Cirujano.new(4, "Ana", "Tarde", 789) }
         end
+
+        def test_igualdad_diferentes_objetos_mismos_datos
+            a = Anestesiologo.new(1, "Dr. López", "Tarde", "administracion")
+            c = Cirujano.new(1, "Dr. López", "Tarde", "neurocirugía")
+            assert(a == c)
+        end
+
+        def test_igualdad_diferentes_objetos_diferentes_datos
+            a = Anestesiologo.new(1, "Dr. López", "Tarde", "administracion")
+            c = Cirujano.new(1, "Dr. López", "Mañana", "neurocirugía")
+            assert(!(a == c))
+        end
+
+        def test_igualdad_mismos_objetos_mismos_datos
+            c1 = Cirujano.new(1, "Dr. López", "Mañana", "neurocirugía")
+            c2 = Cirujano.new(1, "Dr. López", "Mañana", "neurocirugía")
+            assert(c1 == c2)
+        end
+
+        def test_igualdad_mismos_objetos_diferentes_datos
+            c1 = Cirujano.new(1, "Dr. López", "Mañana", "neurocirugía")
+            c2 = Cirujano.new(1, "Dr. López", "Mañana", "traumatología")
+            assert(!(c1 == c2))
+        end
     end
 end
