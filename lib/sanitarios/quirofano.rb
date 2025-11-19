@@ -32,5 +32,8 @@ module Sanitarios
             @@cantidad_quirofanos = 0
         end
 
+        def ==(other)
+            @id == other.id && @estado == other.estado && @equipo_medico == other.equipo_medico
+        end
     end
 end

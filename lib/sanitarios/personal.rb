@@ -30,5 +30,9 @@ module Sanitarios
         def self.reset_total_personal
             @@total_personal = 0
         end
+
+        def ==(other)
+            @id == other.id && @estado == other.estado && @turno == other.turno
+        end
     end
 end

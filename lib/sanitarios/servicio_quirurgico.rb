@@ -55,5 +55,8 @@ module Sanitarios
             @@total_quirofanos = 0
             @@total_personal = 0
         end
+        def ==(other)
+            @id == other.id && @nombre == other.nombre && @quirofanos == other.quirofanos && @personal = other.personal
+        end
     end
 end
