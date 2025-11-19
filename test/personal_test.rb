@@ -41,6 +41,7 @@ module Sanitarios
             assert_respond_to(@personal, :nombre)
             assert_respond_to(@personal, :turno)
             assert_respond_to(@personal, :to_s)
+            assert_respond_to(@personal, :==)
         end
         
         def test_getters
@@ -70,6 +71,18 @@ module Sanitarios
             assert_raise(TypeError) { Personal.new("uno", "Ana", "Tarde") }
             assert_raise(TypeError) { Personal.new(2, 123, "Tarde") }
             assert_raise(TypeError) { Personal.new(3, "Ana", 456) }
+        end
+
+        def test_igualdad_personal_mismo_valor
+            p1 = Personal.new(1, "Ana", "Mañana")
+            p2 = Personal.new(1, "Ana", "Mañana")
+            assert(p1 == p2)
+        end
+
+        def test_personal_diferente
+            p1 = Personal.new(1, "Ana", "Mañana")
+            p2 = Personal.new(1, "Ana", "Tarde")
+            assert(!(p1 == p2))
         end
     end
 end

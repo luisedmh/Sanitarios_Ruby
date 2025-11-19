@@ -32,7 +32,7 @@ module Sanitarios
         end
 
         def ==(other)
-            @id == other.id && @estado == other.estado && @turno == other.turno
+            @id == other.id && @nombre == other.nombre && @turno == other.turno
         end
     end
 end

@@ -41,6 +41,7 @@ module Sanitarios
             assert_respond_to(@quirofano, :estado)
             assert_respond_to(@quirofano, :equipo_medico)
             assert_respond_to(@quirofano, :to_s)
+            assert_respond_to(@quirofano, :==)
         end
         
         def test_getters
@@ -72,6 +73,18 @@ module Sanitarios
             assert_raise(TypeError) { Quirofano.new("uno", "Libre", []) }
             assert_raise(TypeError) { Quirofano.new(1, 123, []) }
             assert_raise(TypeError) { Quirofano.new(1, "Libre", "no_array") }
+        end
+
+        def test_igualdad_quirofano_mismo_valor
+            q1 = Quirofano.new(1, "Disponible", ["Cirujano"])
+            q2 = Quirofano.new(1, "Disponible", ["Cirujano"])
+            assert(q1 == q2)
+        end
+
+        def test_igualdad_quirofano_diferente
+            q1 = Quirofano.new(3, "Disponible", ["B"])
+            q2 = Quirofano.new(3, "Disponible", ["A"])
+            assert(!(q1 == q2))
         end
     end
 end

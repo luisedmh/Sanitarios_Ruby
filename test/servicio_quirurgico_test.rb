@@ -86,5 +86,17 @@ module Sanitarios
             assert_raise(TypeError) { ServicioQuirurgico.new(1, "Cirugia General", [], "no_array") }
             assert_raise(ArgumentError) { ServicioQuirurgico.new(1, "Servicio invalido", [], []) }
         end
+
+        def test_igualdad_servicio_quirurgico_mismo_valor
+            s1 = ServicioQuirurgico.new(1, "residencial", ["A"], ["Pedro"])
+            s2 = ServicioQuirurgico.new(1, "residencial", ["A"], ["Pedro"])
+            assert(s1 ==s2)
+        end
+
+        def test_igualdad_servicio_quirurgico_diferente
+            s1 = ServicioQuirurgico.new(3, "residencial", ["B"], ["Pedro"])
+            s2 = ServicioQuirurgico.new(3, "residencial", ["A"], ["Pedro"])
+            assert(!(s1 == s2))
+        end
     end
 end
