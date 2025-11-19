@@ -18,8 +18,10 @@ module Sanitarios
 
         def to_s
             salida = "Quirófano #{@id} - Estado: #{@estado}\nEquipo médico:\n"
-            for miembro in @equipo_medico
-                salida += "- #{miembro}\n"
+            i = 0
+            while @equipo_medico[i] != nil
+                salida += "- #{@equipo_medico[i]}\n"
+                i += 1
             end
             salida
         end

@@ -24,13 +24,19 @@ module Sanitarios
 
         def to_s
             resultado = "ServicioQuirurgico: #{@nombre}, id=#{@id}\n"
+            
             resultado += "Quirofanos:\n"
-            for q in @quirofanos
-                resultado += "- #{q}\n"
+            i = 0
+            while @quirofanos[i] != nil
+                resultado += "- #{@quirofanos[i]}\n"
+                i += 1
             end
+
             resultado += "Personal:\n"
-            for p in @personal
-                resultado += "- #{p}\n"
+            j = 0
+            while @personal[j] != nil
+                resultado += "- #{@personal[j]}\n"
+                j += 1
             end
             resultado
         end
