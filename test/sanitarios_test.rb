@@ -64,4 +64,14 @@ class SanitariosTest < Test::Unit::TestCase
         total = Sanitarios::total_personal_servicios(servicios)
         assert_equal(0, total)
     end
+
+    def test_total_personal_servicios_tipos_mezclados
+        personal = [Sanitarios::Personal.new(1, "Dr. García", "Mañana")]
+        servicio_valido = Sanitarios::ServicioQuirurgico.new(1, "Servicio A", [], personal, 1000.0)
+        
+        servicios = [servicio_valido, "no es un servicio", 123, nil]
+        total = Sanitarios::total_personal_servicios(servicios)
+        
+        assert_equal(1, total)
+    end
 end
