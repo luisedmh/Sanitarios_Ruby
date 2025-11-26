@@ -84,4 +84,23 @@ class PersonalTest < Test::Unit::TestCase
         p2 = Sanitarios::Personal.new(1, "Ana", "Tarde")
         assert(!(p1 == p2))
     end
+
+    def test_personal_comparable
+        p1 = Sanitarios::Personal.new(1, "Juan Pérez", "Mañana")
+        p2 = Sanitarios::Personal.new(2, "Ana García", "Tarde")
+        p3 = Sanitarios::Personal.new(3, "Luis López", "Noche")
+        
+        assert(p1 < p2)
+        assert(p2 > p1)
+        assert(p3 > p2)
+        
+        p4 = Sanitarios::Personal.new(1, "Juan Pérez", "Mañana")
+        assert(p1 == p4)
+        assert(p1 <= p4)
+        assert(p1 >= p4)
+        
+        assert(p1 <= p2)
+        assert(p2 >= p1)
+        assert(p2.between?(p1, p3))
+    end
 end
