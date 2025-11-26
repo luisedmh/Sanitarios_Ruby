@@ -14,7 +14,20 @@ class CirugiaMayotTest < Test::Unit::TestCase
         assert_equal(1, @cirugia_mayor1.id)
         assert_equal("quirurgica", @cirugia_mayor1.nombre)
         assert_equal(@quirofanos1, @cirugia_mayor1.quirofanos)
-        assert_equal(@cirugia_mayor1, @cirugia_mayor1.personal)
+        assert_equal(@personal1, @cirugia_mayor1.personal)
     end
-    
+
+    def test_getters_basicos
+        assert_equal(1, @cirugia_mayor1.id)
+        assert_equal("quirurgica", @cirugia_mayor1.nombre)
+        assert_equal(@quirofanos1, @cirugia_mayor1.quirofanos)
+        assert_equal(@personal1, @cirugia_mayor1.personal)
+    end
+
+    def test_herencia
+        assert(@cirugia_mayor1.is_a?(Sanitarios::CirugiaMayor))
+        assert(@cirugia_mayor1.is_a?(Sanitarios::ServicioQuirurgico))
+        assert(@cirugia_mayor1.is_a?(Object))
+        assert(@cirugia_mayor1.is_a?(BasicObject))
+    end
 end
