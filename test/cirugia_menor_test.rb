@@ -64,4 +64,26 @@ class CirugiaMayotTest < Test::Unit::TestCase
         cm = Sanitarios::CirugiaMenor.new(3, "residencial", [funcional, bioseguridad], ["Pedro"], 100.0, 1, 2)
         assert_equal(estados, cm.estado_quirofanos)
     end
+
+    def test_comparable
+        cm1 = Sanitarios::CirugiaMenor.new(1, "Mayor A", [], [], 1000.0, 1, 2)
+        cm2 = Sanitarios::CirugiaMenor.new(2, "Mayor B", [], [], 1500.0, 1, 2)
+        cm3 = Sanitarios::CirugiaMenor.new(3, "Mayor A", [], [], 500.0, 1, 2)
+        
+        assert(cm1 < cm2)
+        assert(cm2 > cm1)
+
+        assert(cm1 <= cm2)
+        assert(cm2 >= cm1)
+        
+        assert(cm1 > cm3)
+        assert(cm3 < cm1)
+
+        assert(cm1 >= cm3)
+        assert(cm3 <= cm1)
+        
+        cm4 = Sanitarios::CirugiaMenor.new(1, "Mayor A", [], [], 1000.0, 1, 2)
+        assert(cm1 == cm4)
+        refute(cm1 != cm4)
+    end
 end
