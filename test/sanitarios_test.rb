@@ -42,4 +42,20 @@ class SanitariosTest < Test::Unit::TestCase
         
         assert_equal(2, total)
     end
+
+    def test_total_personal_servicios
+        p1 = Sanitarios::Personal.new(1, "Dr. García", "Mañana")
+        p2 = Sanitarios::Personal.new(2, "Dra. López", "Tarde")
+        p3 = Sanitarios::Personal.new(3, "Dr. Martínez", "Noche")
+        p4 = Sanitarios::Personal.new(4, "Enf. Rodríguez", "Mañana")
+        p5 = Sanitarios::Personal.new(5, "Asistente Pérez", "Tarde")
+        
+        servicio1 = Sanitarios::ServicioQuirurgico.new(1, "Servicio A", [], [p1, p2], 1000.0)
+        servicio2 = Sanitarios::ServicioQuirurgico.new(2, "Servicio B", [], [p3, p4, p5], 1500.0)
+        servicio3 = Sanitarios::ServicioQuirurgico.new(3, "Servicio C", [], [p1], 800.0)
+        
+        servicios = [servicio1, servicio2, servicio3]
+        total = Sanitarios.total_personal_servicios(servicios)
+        assert_equal(6, total)
+    end
 end
