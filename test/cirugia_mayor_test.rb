@@ -39,6 +39,22 @@ class CirugiaMayotTest < Test::Unit::TestCase
         assert(@cirugia_mayor1.is_a?(BasicObject))
     end
 
+    def test_to_s
+        salida = @cirugia_mayor1.to_s
+        assert(salida.include?("quirurgica"))
+        for q in @quirofanos1
+            assert(salida.include?(q))
+        end
+        for p in @personal1
+            assert(salida.include?(p))
+        end
+        assert(salida.include?("500.0"))
+        assert(salida.include?("Numero de sistemas avanzados de anestesia general: 1"))
+        assert(salida.include?("Numero de monitores multiparametro: 2"))
+        assert(salida.include?("Numero de equipos de reanimacion: 3"))
+        assert(salida.include?("Numero de ventiladores mecanicos: 4"))
+    end
+
     def test_manejo_errores_tipos_y_nombre
         assert_raise(TypeError) { Sanitarios::CirugiaMayor.new(1, "Cirugia General", [], [], "uno", 2, 3, 4) }
         assert_raise(TypeError) { Sanitarios::CirugiaMayor.new(1, "Cirugia General", [], [], 1, "dos", 3, 4) }
