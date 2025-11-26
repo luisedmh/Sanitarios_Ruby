@@ -18,4 +18,13 @@ class CirugiaMayotTest < Test::Unit::TestCase
         assert_equal(1, @cirugia_menor1.numero_sistemas_anestesia_local)
         assert_equal(2, @cirugia_menor1.numero_monitores_simples)
     end
+
+    def test_getters
+        assert_equal(1, @cirugia_menor1.id)
+        assert_equal("quirurgica", @cirugia_menor1.nombre)
+        assert_equal(@quirofanos1, @cirugia_menor1.quirofanos)
+        assert_equal(@personal1, @cirugia_menor1.personal)
+        assert_equal(1, @cirugia_menor1.numero_sistemas_anestesia_local)
+        assert_equal(2, @cirugia_menor1.numero_monitores_simples)
+    end
 end
