@@ -21,7 +21,7 @@ module Sanitarios
         # @param personal [Array<Personal>] Personal
         # @raise [TypeError] si algún parámetro no es del tipo esperado
         # @raise [ArgumentError] si el servicio no es válido
-        def initialize(id, nombre, quirofanos = [], personal = [])
+        def initialize(id, nombre, quirofanos = [], personal = [], precio_uso)
             raise TypeError, "id debe ser un entero" unless Integer === id
             raise TypeError, "nombre debe ser un String" unless String === nombre
             raise TypeError, "quirofanos debe ser un Array" unless Array === quirofanos
@@ -31,6 +31,7 @@ module Sanitarios
             @nombre = nombre
             @quirofanos = quirofanos
             @personal = personal
+            @precio_uso = precio_uso
 
             @@total_quirofanos += Sanitarios::Utiles.contar(@quirofanos)
             @@total_personal += Sanitarios::Utiles.contar(@personal)
