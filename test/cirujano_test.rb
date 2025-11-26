@@ -79,5 +79,20 @@ class CirujanoTest < Test::Unit::TestCase
         c2 = Sanitarios::Cirujano.new(1, "Dr. López", "Mañana", "traumatología")
         assert(!(c1 == c2))
     end
+
+    def test_cirujano_comparable
+        c1 = Sanitarios::Cirujano.new(1, "Dr. García", "Mañana", "General")
+        c2 = Sanitarios::Cirujano.new(2, "Dra. Martínez", "Tarde", "Cardiovascular")
+        c3 = Sanitarios::Cirujano.new(3, "Dr. López", "Noche", "Neurologia")
+        
+        assert(c1 < c2)
+        assert(c2 > c1)
+        assert(c3 > c2)
+        
+        c4 = Sanitarios::Cirujano.new(1, "Dr. García", "Mañana", "General")
+        assert(c1 == c4)
+        assert(c1 <= c4)
+        assert(c1 >= c4)
+    end
 end
 
