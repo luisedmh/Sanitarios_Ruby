@@ -118,10 +118,29 @@ class SanitariosTest < Test::Unit::TestCase
         cm1 = Sanitarios::CirugiaMayor.new(1, "Cirugía Mayor A", [q1], [p1], 2000.0, 1, 2, 3, 4)
         cm2 = Sanitarios::CirugiaMayor.new(2, "Cirugía Mayor B", [q2], [p2], 2500.0, 1, 2, 3, 4)
         
-        fusionado = Sanitarios.fusionar_servicios(cm1, cm2)
+        fusionado = Sanitarios::fusionar_servicios(cm1, cm2)
         
         assert_equal(3, fusionado.id)
         assert_equal("Cirugía Mayor A + Cirugía Mayor B", fusionado.nombre)
+        assert_equal(2, fusionado.numero_quirofanos)
+        assert_equal(2, fusionado.cantidad_personal)
+        assert_equal(2250.0, fusionado.precio_uso)
+    end
+
+    def test_fusionar_cirugias_metodo
+        q1 = Sanitarios::Quirofano.new(1, "disponible", ["Cirujano"])
+        q2 = Sanitarios::Quirofano.new(2, "ocupado", ["Anestesiologo"])
+        
+        p1 = Sanitarios::Personal.new(1, "Dr. A", "Mañana")
+        p2 = Sanitarios::Personal.new(2, "Dr. B", "Tarde")
+        
+        cm1 = Sanitarios::CirugiaMayor.new(1, "Cirugía Mayor A", [q1], [p1], 2000.0, 1, 2, 3, 4)
+        cm2 = Sanitarios::CirugiaMenor.new(2, "Cirugía Menor B", [q2], [p2], 2500.0, 1, 2)
+        
+        fusionado = Sanitarios::fusionar_servicios(cm1, cm2)
+        
+        assert_equal(3, fusionado.id)
+        assert_equal("Cirugía Mayor A + Cirugía Menor B", fusionado.nombre)
         assert_equal(2, fusionado.numero_quirofanos)
         assert_equal(2, fusionado.cantidad_personal)
         assert_equal(2250.0, fusionado.precio_uso)
