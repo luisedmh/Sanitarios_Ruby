@@ -4,7 +4,7 @@ require "sanitarios/cirujano"
 
 class CirujanoTest < Test::Unit::TestCase
     def setup
-    @cirujano = Sanitarios::Cirujano.new(1, "Dr. García", "Mañana", "General")
+        @cirujano = Sanitarios::Cirujano.new(1, "Dr. García", "Mañana", "General")
     end
 
     def test_inicializacion

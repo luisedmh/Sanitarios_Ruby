@@ -5,6 +5,7 @@ module Sanitarios
     # @attr_reader [String] nombre Nombre del personal
     # @attr_reader [String] turno Turno asignado
     class Personal
+        include Comparable
         @@total_personal = 0
 
         attr_reader :id, :nombre, :turno
@@ -56,6 +57,11 @@ module Sanitarios
         def ==(other)
             return false unless other != nil
             @id == other.id && @nombre == other.nombre && @turno == other.turno
+        end
+
+        def <=>(other)
+            return nil unless other.is_a?(Personal)
+            @id <=> other.id
         end
     end
 end
