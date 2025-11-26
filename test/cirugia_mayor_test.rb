@@ -26,6 +26,10 @@ class CirugiaMayotTest < Test::Unit::TestCase
         assert_equal("quirurgica", @cirugia_mayor1.nombre)
         assert_equal(@quirofanos1, @cirugia_mayor1.quirofanos)
         assert_equal(@personal1, @cirugia_mayor1.personal)
+        assert_equal(1, @cirugia_mayor1.numero_sistemas_avanzados_anestesia_general)
+        assert_equal(2, @cirugia_mayor1.numero_monitores_multiparametro)
+        assert_equal(3, @cirugia_mayor1.numero_equipos_reanimacion)
+        assert_equal(4, @cirugia_mayor1.numero_ventiladores_mecanicos)
     end
 
     def test_herencia
