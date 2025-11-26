@@ -5,6 +5,8 @@ module Sanitarios
     # @attr_reader [String] estado Estado del quirófano
     # @attr_reader [Array<String>] equipo_medico Personal asignado
     class Quirofano
+        include Comparable
+
         @@cantidad_quirofanos = 0
         
         attr_reader :id, :estado, :equipo_medico
@@ -75,6 +77,11 @@ module Sanitarios
         def crear_equipo_medico(equipo)
             raise TypeError, "equipo debe ser un Array" unless Array === equipo
             @equipo_medico = equipo
+        end
+
+        def <=>(other)
+            return nil unless Quirofano == other
+            @equipo_medico.Utiles::contar <=> other.equipo_medico.Utiles::contar
         end
     end
 end
