@@ -7,6 +7,7 @@ class OtrosTest < Test::Unit::TestCase
     end
 
     def test_inicializacion
+        assert(@otros.instance_of?(Sanitarios::Otros))
         assert_equal(1, @otros.id)
         assert_equal("Juan Pérez", @otros.nombre)
         assert_equal("Noche", @otros.turno)

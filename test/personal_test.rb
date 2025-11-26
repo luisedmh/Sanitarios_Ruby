@@ -7,6 +7,7 @@ class PersonalTest < Test::Unit::TestCase
     end
 
     def test_inicializacion
+        assert(@personal.instance_of?(Sanitarios::Personal))
         assert_equal(1, @personal.id)
         assert_equal("Juan Pérez", @personal.nombre)
         assert_equal("Mañana", @personal.turno)

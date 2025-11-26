@@ -8,6 +8,7 @@ class AnestesiologoTest < Test::Unit::TestCase
     end
 
     def test_inicializacion
+        assert(@anestesiologo.instance_of?(Sanitarios::Anestesiologo))
         assert_equal(1, @anestesiologo.id)
         assert_equal("Dr. López", @anestesiologo.nombre)
         assert_equal("Tarde", @anestesiologo.turno)

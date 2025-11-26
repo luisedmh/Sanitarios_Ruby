@@ -8,6 +8,7 @@ class AsistenteTest < Test::Unit::TestCase
     end
 
     def test_inicializacion
+        assert(@asistente.instance_of?(Sanitarios::Asistente))
         assert_equal(1, @asistente.id)
         assert_equal("Ana Pérez", @asistente.nombre)
         assert_equal("Mañana", @asistente.turno)

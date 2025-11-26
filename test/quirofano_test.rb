@@ -8,6 +8,7 @@ class QuirofanoTest < Test::Unit::TestCase
     end
 
     def test_inicializacion
+        assert(@quirofano.instance_of?(Sanitarios::Quirofano))
         assert_equal(1, @quirofano.id)
         assert_equal("Disponible", @quirofano.estado)
         assert_equal(@equipo, @quirofano.equipo_medico)

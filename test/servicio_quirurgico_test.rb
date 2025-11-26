@@ -17,6 +17,8 @@ class ServicioQuirurgicoTest < Test::Unit::TestCase
     end
 
     def test_inicializacion
+        assert(@servicio1.instance_of?(Sanitarios::ServicioQuirurgico))
+        assert(@servicio2.instance_of?(Sanitarios::ServicioQuirurgico))
         assert_equal(1, @servicio1.id)
         assert_equal("quirurgica", @servicio1.nombre)
         assert_equal(@quirofanos1, @servicio1.quirofanos)

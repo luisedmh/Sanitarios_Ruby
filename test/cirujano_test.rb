@@ -8,6 +8,7 @@ class CirujanoTest < Test::Unit::TestCase
     end
 
     def test_inicializacion
+        assert(@cirujano.instance_of?(Sanitarios::Cirujano))
         assert_equal(1, @cirujano.id)
         assert_equal("Dr. García", @cirujano.nombre)
         assert_equal("Mañana", @cirujano.turno)

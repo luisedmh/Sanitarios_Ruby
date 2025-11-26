@@ -9,6 +9,7 @@ class FuncionalTest < Test::Unit::TestCase
     end
 
     def test_inicializacion
+        assert(@funcional.instance_of?(Sanitarios::Funcional))
         assert_equal(1, @funcional.id)
         assert_equal("Disponible", @funcional.estado)
         assert_equal(@equipo, @funcional.equipo_medico)

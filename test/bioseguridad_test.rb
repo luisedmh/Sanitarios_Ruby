@@ -9,6 +9,7 @@ class BioseguridadTest < Test::Unit::TestCase
     end
 
     def test_inicializacion
+        assert(@bioseguridad.instance_of?(Sanitarios::Bioseguridad))
         assert_equal(1, @bioseguridad.id)
         assert_equal("Disponible", @bioseguridad.estado)
         assert_equal(@equipo, @bioseguridad.equipo_medico)
