@@ -41,6 +41,7 @@ class ServicioQuirurgicoTest < Test::Unit::TestCase
         assert_respond_to(@servicio1, :cantidad_personal)
         assert_respond_to(@servicio1, :to_s)
         assert_respond_to(@servicio1, :metodo_inutil_publico)
+        assert_respond_to(@servicio1, :cantidad_personal_turno)
     end
 
     def test_acceso_metodos
@@ -111,5 +112,14 @@ class ServicioQuirurgicoTest < Test::Unit::TestCase
         s1 = Sanitarios::ServicioQuirurgico.new(3, "residencial", ["B"], ["Pedro"], 100.0)
         s2 = Sanitarios::ServicioQuirurgico.new(3, "residencial", ["A"], ["Pedro"], 100.0)
         assert(!(s1 == s2))
+    end
+
+    def test_cantidad_personal_turno
+        cirujano = Sanitarios::Cirujano.new(1, "Dr. García", "Mañana", "General")
+        personal = Sanitarios::Personal.new(1, "Juan Pérez", "Mañana")
+        asistente = Sanitarios::Asistente.new(1, "Ana Pérez", "Mañana", "primer asistente quirurgico")
+        otros = Sanitarios::Otros.new(1, "Juan Pérez", "Noche", "residente")
+        s = Sanitarios::ServicioQuirurgico.new(3, "residencial", ["B"], [cirujano, personal, asistente, otros], 100.0)
+        assert_equal(3, s.cantidad_personal_turno("Mañana"))
     end
 end

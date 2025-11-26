@@ -123,7 +123,7 @@ module Sanitarios
             contador = 0
             i = 0
             while @personal[i] != nil
-                if @personal[i].turno == turno && @personal[i].is_a?(Personal)
+                if @personal[i].turno == turno && (Personal === @personal[i])
                     contador += 1
                 end
                 i += 1

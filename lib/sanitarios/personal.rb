@@ -54,6 +54,7 @@ module Sanitarios
         # @param other [Object] Otro objeto a comparar
         # @return [Boolean] true si son iguales, false en caso contrario
         def ==(other)
+            return false unless other != nil
             @id == other.id && @nombre == other.nombre && @turno == other.turno
         end
     end
