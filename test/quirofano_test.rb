@@ -42,6 +42,9 @@ class QuirofanoTest < Test::Unit::TestCase
         assert_respond_to(@quirofano, :equipo_medico)
         assert_respond_to(@quirofano, :to_s)
         assert_respond_to(@quirofano, :==)
+        assert_respond_to(@quirofano, :equipo_medico=)
+        assert_respond_to(@quirofano, :agregar_equipo)
+        assert_respond_to(@quirofano, :crear_equipo_medico)
     end
     
     def test_getters
@@ -73,6 +76,9 @@ class QuirofanoTest < Test::Unit::TestCase
         assert_raise(TypeError) { Sanitarios::Quirofano.new("uno", "Libre", []) }
         assert_raise(TypeError) { Sanitarios::Quirofano.new(1, 123, []) }
         assert_raise(TypeError) { Sanitarios::Quirofano.new(1, "Libre", "no_array") }
+        # assert_raise(TypeError) { @quirofano.equipo_medico = "no es un array" }
+        # assert_raise(TypeError) { @quirofano.crear_equipo_medico("no es un array") }
+        # assert_raises(TypeError) { quirofano.agregar_equipo(123) }
     end
 
     def test_igualdad_quirofano_mismo_valor
@@ -85,5 +91,24 @@ class QuirofanoTest < Test::Unit::TestCase
         q1 = Sanitarios::Quirofano.new(3, "Disponible", ["B"])
         q2 = Sanitarios::Quirofano.new(3, "Disponible", ["A"])
         assert(!(q1 == q2))
+    end
+
+    def test_setter_equipo_medico
+        quirofano = Sanitarios::Quirofano.new(1, "disponible", ["monitor", "anestesia"])
+        
+        nuevo_equipo = ["monitor", "ventilador", "bisturí"]
+        quirofano.equipo_medico = nuevo_equipo
+        assert_equal(nuevo_equipo, quirofano.equipo_medico)
+        
+        otro_equipo = ["rayos x", "ecógrafo"]
+        quirofano.crear_equipo_medico(otro_equipo)
+        assert_equal(otro_equipo, quirofano.equipo_medico)
+    end
+
+    def test_agregar_equipo
+        quirofano = Sanitarios::Quirofano.new(1, "disponible", ["monitor"])
+        
+        quirofano.agregar_equipo("ventilador")
+        assert_equal(["monitor", "ventilador"], quirofano.equipo_medico)
     end
 end
