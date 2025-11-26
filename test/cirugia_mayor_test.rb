@@ -38,4 +38,11 @@ class CirugiaMayotTest < Test::Unit::TestCase
         assert(@cirugia_mayor1.is_a?(Object))
         assert(@cirugia_mayor1.is_a?(BasicObject))
     end
+
+    def test_manejo_errores_tipos_y_nombre
+        assert_raise(TypeError) { Sanitarios::CirugiaMayor.new(1, "Cirugia General", [], [], "uno", 2, 3, 4) }
+        assert_raise(TypeError) { Sanitarios::CirugiaMayor.new(1, "Cirugia General", [], [], 1, "dos", 3, 4) }
+        assert_raise(TypeError) { Sanitarios::CirugiaMayor.new(1, "Cirugia General", [], [], 1, 2, "tres", 4) }
+        assert_raise(TypeError) { Sanitarios::CirugiaMayor.new(1, "Cirugia General", [], [], 1, 2, 3, "cuatro") }
+    end
 end
