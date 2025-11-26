@@ -134,8 +134,8 @@ module Sanitarios
         def estado_quirofanos
             estados = []
             i = 0
-            while i < @quirofanos.contar
-                if @quirofanos[i].turno == turno && (Quirofano === @quirofanos[i])
+            while @quirofanos[i] != nil
+                if Quirofano === @quirofanos[i]
                     estados << @quirofanos[i].estado
                 end
                 i += 1
