@@ -71,5 +71,10 @@ module Sanitarios
             raise TypeError, "elemento debe ser un String" unless String === elemento
             @equipo_medico << elemento
         end
+        
+        def crear_equipo_medico(equipo)
+            raise TypeError, "equipo debe ser un Array" unless Array === equipo
+            @equipo_medico = equipo
+        end
     end
 end
