@@ -41,4 +41,9 @@ class CirugiaMayotTest < Test::Unit::TestCase
         assert(salida.include?("Numero de sistemas anestesia local: 1"))
         assert(salida.include?("Numero de monitores simples: 2"))
     end
+
+    def test_manejo_errores_tipos
+        assert_raise(TypeError) { Sanitarios::CirugiaMenor.new(1, "Cirugia General", [], [], "uno", 2) }
+        assert_raise(TypeError) { Sanitarios::CirugiaMenor.new(1, "Cirugia General", [], [], 1, "dos") }
+    end
 end
