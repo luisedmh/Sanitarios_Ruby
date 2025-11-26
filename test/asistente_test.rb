@@ -82,5 +82,20 @@ class AsistenteTest < Test::Unit::TestCase
         a2 = Sanitarios::Asistente.new(1, "Ana Pérez", "Mañana", "tecnologo quirurgico")
         assert(!(a1 == a2))
     end
+
+    def test_asistente_comparable
+        as1 = Sanitarios::Asistente.new(1, "Ana Pérez", "Mañana", "primer asistente quirurgico")
+        as2 = Sanitarios::Asistente.new(2, "Carlos Ruiz", "Tarde", "tecnologo quirurgico")
+        as3 = Sanitarios::Asistente.new(3, "María López", "Noche", "enfermero anestesista")
+        
+        assert(as1 < as2)
+        assert(as2 > as1)
+        assert(as3 > as2)
+        
+        as4 = Sanitarios::Asistente.new(1, "Ana Pérez", "Mañana", "primer asistente quirurgico")
+        assert(as1 == as4)
+        assert(as1 <= as4)
+        assert(as1 >= as4)
+    end
 end
 
