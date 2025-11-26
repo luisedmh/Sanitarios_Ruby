@@ -27,4 +27,18 @@ class CirugiaMayotTest < Test::Unit::TestCase
         assert_equal(1, @cirugia_menor1.numero_sistemas_anestesia_local)
         assert_equal(2, @cirugia_menor1.numero_monitores_simples)
     end
+
+    def test_to_s
+        salida = @cirugia_menor1.to_s
+        assert(salida.include?("quirurgica"))
+        for q in @quirofanos1
+            assert(salida.include?(q))
+        end
+        for p in @personal1
+            assert(salida.include?(p))
+        end
+        assert(salida.include?("500.0"))
+        assert(salida.include?("Numero de sistemas anestesia local: 1"))
+        assert(salida.include?("Numero de monitores simples: 2"))
+    end
 end
