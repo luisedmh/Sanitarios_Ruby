@@ -84,5 +84,23 @@ class FuncionalTest < Test::Unit::TestCase
         f2 = Sanitarios::Funcional.new(2, "Ocupado", ["Cirujano", "Anestesiologo"], "Clase A", "Total")
         assert(!(f1 == f2))
     end
+
+    def test_setter_equipo_medico
+        f = Sanitarios::Funcional.new(2, "Ocupado", ["Cirujano"], "Clase A", "Local")        
+        nuevo_equipo = ["Asistente", "Estudiante"]
+        f.equipo_medico = nuevo_equipo
+        assert_equal(nuevo_equipo, f.equipo_medico)
+        
+        otro_equipo = ["rayos x", "ecógrafo"]
+        f.crear_equipo_medico(otro_equipo)
+        assert_equal(otro_equipo, f.equipo_medico)
+    end
+
+    def test_agregar_equipo
+        f = Sanitarios::Funcional.new(2, "Ocupado", ["Cirujano"], "Clase A", "Local")   
+        
+        f.agregar_equipo("Asistente")
+        assert_equal(["Cirujano", "Asistente"], f.equipo_medico)
+    end
 end
 

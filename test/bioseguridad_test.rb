@@ -87,7 +87,7 @@ class BioseguridadTest < Test::Unit::TestCase
 
     def test_setter_equipo_medico
         b = Sanitarios::Bioseguridad.new(2, "Ocupado", ["Cirujano"], "ISO 5", "Alta")        
-        nuevo_equipo = ["Asistente, Estudiante"]
+        nuevo_equipo = ["Asistente", "Estudiante"]
         b.equipo_medico = nuevo_equipo
         assert_equal(nuevo_equipo, b.equipo_medico)
         
