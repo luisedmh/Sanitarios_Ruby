@@ -26,7 +26,7 @@ module Sanitarios
             raise TypeError, "nombre debe ser un String" unless String === nombre
             raise TypeError, "quirofanos debe ser un Array" unless Array === quirofanos
             raise TypeError, "personal debe ser un Array" unless Array === personal
-            raise ArgumentError, "Servicio inválido" unless Sanitarios::Utiles.pertenece(nombre, Sanitarios::Constantes::SERVICIOS)
+            
             @id = id
             @nombre = nombre
             @quirofanos = quirofanos

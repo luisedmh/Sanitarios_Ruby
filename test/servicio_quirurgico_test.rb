@@ -95,7 +95,6 @@ class ServicioQuirurgicoTest < Test::Unit::TestCase
         assert_raise(TypeError) { Sanitarios::ServicioQuirurgico.new(1, 123, [], []) }
         assert_raise(TypeError) { Sanitarios::ServicioQuirurgico.new(1, "Cirugia General", "no_array", []) }
         assert_raise(TypeError) { Sanitarios::ServicioQuirurgico.new(1, "Cirugia General", [], "no_array") }
-        assert_raise(ArgumentError) { Sanitarios::ServicioQuirurgico.new(1, "Servicio invalido", [], []) }
     end
 
     def test_igualdad_servicio_quirurgico_mismo_valor

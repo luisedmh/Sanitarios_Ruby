@@ -1,12 +1,10 @@
 module Sanitarios
     module Constantes
-        SERVICIOS = [
-            "ambulatoria",
-            "emergencia",
-            "quirurgica",
-            "hospitalizacion",
-            "domiciliaria",
-            "residencial"
-        ]
+        AMBULATORIA = :ambulatoria
+        EMERGENCIA = :emergencia
+        QUIRURGICA = :quirurgica
+        HOSPITALIZACION = :hospitalizacion
+        DOMICILIARIA = :domiciliaria
+        RESIDENCIAL = :residencial
     end
 end
