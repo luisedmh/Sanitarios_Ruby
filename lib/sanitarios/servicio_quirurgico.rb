@@ -8,7 +8,7 @@ module Sanitarios
     # @attr_reader [Array<Quirofano>] quirofanos Quirófanos del servicio
     # @attr_reader [Array<Personal>] personal Personal del servicio
     class ServicioQuirurgico
-        attr_reader :id, :nombre, :quirofanos, :personal
+        attr_reader :id, :nombre, :quirofanos, :personal, :precio_uso
 
         @@total_quirofanos = 0
         @@total_personal = 0
@@ -56,6 +56,8 @@ module Sanitarios
                 resultado += "- #{@personal[j]}\n"
                 j += 1
             end
+
+            resultado += "Precio de uso: #{@precio_uso}"
             resultado
         end
 
@@ -98,7 +100,7 @@ module Sanitarios
         # @param other [Object] Otro objeto a comparar
         # @return [Boolean] true si son iguales, false en caso contrario
         def ==(other)
-            @id == other.id && @nombre == other.nombre && @quirofanos == other.quirofanos && @personal = other.personal
+            @id == other.id && @nombre == other.nombre && @quirofanos == other.quirofanos && @personal == other.personal && @precio_uso == other.precio_uso
         end
 
         # Método público de ejemplo

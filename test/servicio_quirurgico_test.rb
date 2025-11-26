@@ -9,11 +9,11 @@ class ServicioQuirurgicoTest < Test::Unit::TestCase
 
         @quirofanos1 = ["Q1", "Q2"]
         @personal1   = ["Cirujano", "Anestesiologo"]
-        @servicio1   = Sanitarios::ServicioQuirurgico.new(1, "quirurgica", @quirofanos1, @personal1)
+        @servicio1   = Sanitarios::ServicioQuirurgico.new(1, "quirurgica", @quirofanos1, @personal1, 154.8)
 
         @quirofanos2 = ["Q3"]
         @personal2   = ["Asistente"]
-        @servicio2   = Sanitarios::ServicioQuirurgico.new(2, "quirurgica", @quirofanos2, @personal2)
+        @servicio2   = Sanitarios::ServicioQuirurgico.new(2, "quirurgica", @quirofanos2, @personal2, 700.0)
     end
 
     def test_inicializacion
@@ -23,6 +23,7 @@ class ServicioQuirurgicoTest < Test::Unit::TestCase
         assert_equal("quirurgica", @servicio1.nombre)
         assert_equal(@quirofanos1, @servicio1.quirofanos)
         assert_equal(@personal1, @servicio1.personal)
+        assert_equal(154.8, @servicio1.precio_uso)
     end
 
     def test_modulo
@@ -91,21 +92,21 @@ class ServicioQuirurgicoTest < Test::Unit::TestCase
     end
 
     def test_manejo_errores_tipos_y_nombre
-        assert_raise(TypeError) { Sanitarios::ServicioQuirurgico.new("uno", "Cirugia General", [], []) }
-        assert_raise(TypeError) { Sanitarios::ServicioQuirurgico.new(1, 123, [], []) }
-        assert_raise(TypeError) { Sanitarios::ServicioQuirurgico.new(1, "Cirugia General", "no_array", []) }
-        assert_raise(TypeError) { Sanitarios::ServicioQuirurgico.new(1, "Cirugia General", [], "no_array") }
+        assert_raise(TypeError) { Sanitarios::ServicioQuirurgico.new("uno", "Cirugia General", [], [], 100.0) }
+        assert_raise(TypeError) { Sanitarios::ServicioQuirurgico.new(1, 123, [], [], 100.0) }
+        assert_raise(TypeError) { Sanitarios::ServicioQuirurgico.new(1, "Cirugia General", "no_array", [], 100.0) }
+        assert_raise(TypeError) { Sanitarios::ServicioQuirurgico.new(1, "Cirugia General", [], "no_array", 100.0) }
     end
 
     def test_igualdad_servicio_quirurgico_mismo_valor
-        s1 = Sanitarios::ServicioQuirurgico.new(1, "residencial", ["A"], ["Pedro"])
-        s2 = Sanitarios::ServicioQuirurgico.new(1, "residencial", ["A"], ["Pedro"])
+        s1 = Sanitarios::ServicioQuirurgico.new(1, "residencial", ["A"], ["Pedro"], 100.0)
+        s2 = Sanitarios::ServicioQuirurgico.new(1, "residencial", ["A"], ["Pedro"], 100.0)
         assert(s1 ==s2)
     end
 
     def test_igualdad_servicio_quirurgico_diferente
-        s1 = Sanitarios::ServicioQuirurgico.new(3, "residencial", ["B"], ["Pedro"])
-        s2 = Sanitarios::ServicioQuirurgico.new(3, "residencial", ["A"], ["Pedro"])
+        s1 = Sanitarios::ServicioQuirurgico.new(3, "residencial", ["B"], ["Pedro"], 100.0)
+        s2 = Sanitarios::ServicioQuirurgico.new(3, "residencial", ["A"], ["Pedro"], 100.0)
         assert(!(s1 == s2))
     end
 end
