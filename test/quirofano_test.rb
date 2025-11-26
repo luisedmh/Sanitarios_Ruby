@@ -76,9 +76,9 @@ class QuirofanoTest < Test::Unit::TestCase
         assert_raise(TypeError) { Sanitarios::Quirofano.new("uno", "Libre", []) }
         assert_raise(TypeError) { Sanitarios::Quirofano.new(1, 123, []) }
         assert_raise(TypeError) { Sanitarios::Quirofano.new(1, "Libre", "no_array") }
-        # assert_raise(TypeError) { @quirofano.equipo_medico = "no es un array" }
-        # assert_raise(TypeError) { @quirofano.crear_equipo_medico("no es un array") }
-        # assert_raises(TypeError) { quirofano.agregar_equipo(123) }
+        assert_raise(TypeError) { @quirofano.equipo_medico = "no es un array" }
+        assert_raise(TypeError) { @quirofano.crear_equipo_medico("no es un array") }
+        assert_raise(TypeError) { @quirofano.agregar_equipo(123) }
     end
 
     def test_igualdad_quirofano_mismo_valor
