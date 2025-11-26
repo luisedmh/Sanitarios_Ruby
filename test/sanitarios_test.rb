@@ -1,0 +1,19 @@
+require "test_helper"
+require "sanitarios"
+
+class SanitariosTest < Test::Unit::TestCase
+    def test_total_quirofanos_servicios
+        q1 = Sanitarios::Quirofano.new(1, "disponible", ["Cirujano"])
+        q2 = Sanitarios::Quirofano.new(2, "ocupado", ["Anestesiologo"])
+        q3 = Sanitarios::Quirofano.new(3, "mantenimiento", ["Asistente"])
+        q4 = Sanitarios::Quirofano.new(4, "disponible", ["Enfermero"])
+        
+        servicio1 = Sanitarios::ServicioQuirurgico.new(1, "Servicio A", [q1], [], 1000.0)
+        servicio2 = Sanitarios::ServicioQuirurgico.new(2, "Servicio B", [q2, q3], [], 1500.0)
+        servicio3 = Sanitarios::ServicioQuirurgico.new(3, "Servicio C", [q4], [], 800.0)
+        
+        servicios = [servicio1, servicio2, servicio3]
+        total = Sanitarios::total_quirofanos_servicios(servicios)
+        assert_equal(4, total) 
+    end
+end

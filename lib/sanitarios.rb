@@ -16,10 +16,9 @@ require_relative "sanitarios/cirugia_menor.rb"
 require_relative "sanitarios/cirugia_mayor.rb"
 
 module Sanitarios
-  class Error < StandardError; end
-  # Your code goes here...
+  	class Error < StandardError; end
 
-   def self.total_quirofanos_servicios(servicios)
+   	def self.total_quirofanos_servicios(servicios)
         raise TypeError, "servicios debe ser un Array" unless Array === servicios
         
         total = 0
