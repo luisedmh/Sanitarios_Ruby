@@ -81,4 +81,19 @@ class OtrosTest < Test::Unit::TestCase
         o2 = Sanitarios::Otros.new(1, "Juan Pérez", "Noche", "enfermero cirulante")
         assert(!(o1 == o2))
     end
+
+    def test_otros_comparable
+        o1 = Sanitarios::Otros.new(1, "Juan Pérez", "Noche", "residente")
+        o2 = Sanitarios::Otros.new(2, "Ana García", "Mañana", "enfermero cirulante")
+        o3 = Sanitarios::Otros.new(3, "Luis López", "Tarde", "estudiante")
+        
+        assert(o1 < o2)
+        assert(o2 > o1)
+        assert(o3 > o2)
+        
+        o4 = Sanitarios::Otros.new(1, "Juan Pérez", "Noche", "residente")
+        assert(o1 == o4)
+        assert(o1 <= o4)
+        assert(o1 >= o4)
+    end
 end
