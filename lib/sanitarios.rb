@@ -31,4 +31,19 @@ module Sanitarios
         end
         total
     end
+
+	def self.total_personal_servicios(servicios)
+        raise TypeError, "servicios debe ser un Array" unless Array === servicios
+        
+        total = 0
+        i = 0
+        while servicios[i] != nil
+            servicio = servicios[i]
+            if ServicioQuirurgico === servicio
+                total += servicio.cantidad_personal
+            end
+            i += 1
+        end
+        total
+    end
 end
