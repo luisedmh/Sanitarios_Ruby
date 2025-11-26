@@ -84,5 +84,23 @@ class BioseguridadTest < Test::Unit::TestCase
         b2 = Sanitarios::Bioseguridad.new(2, "Ocupado", ["Cirujano"], "ISO 5", "Baja")
         assert(!(b1 == b2))
     end
+
+    def test_setter_equipo_medico
+        b = Sanitarios::Bioseguridad.new(2, "Ocupado", ["Cirujano"], "ISO 5", "Alta")        
+        nuevo_equipo = ["Asistente, Estudiante"]
+        b.equipo_medico = nuevo_equipo
+        assert_equal(nuevo_equipo, b.equipo_medico)
+        
+        otro_equipo = ["rayos x", "ecógrafo"]
+        b.crear_equipo_medico(otro_equipo)
+        assert_equal(otro_equipo, b.equipo_medico)
+    end
+
+    def test_agregar_equipo
+        b = Sanitarios::Bioseguridad.new(2, "Ocupado", ["Cirujano"], "ISO 5", "Alta")   
+        
+        b.agregar_equipo("Asistente")
+        assert_equal(["Cirujano", "Asistente"], b.equipo_medico)
+    end
 end
 

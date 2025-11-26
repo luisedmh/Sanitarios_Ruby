@@ -96,7 +96,7 @@ class QuirofanoTest < Test::Unit::TestCase
     def test_setter_equipo_medico
         quirofano = Sanitarios::Quirofano.new(1, "disponible", ["monitor", "anestesia"])
         
-        nuevo_equipo = ["monitor", "ventilador", "bisturí"]
+        nuevo_equipo = ["monitor", "asistente", "ecografo"]
         quirofano.equipo_medico = nuevo_equipo
         assert_equal(nuevo_equipo, quirofano.equipo_medico)
         
@@ -108,7 +108,7 @@ class QuirofanoTest < Test::Unit::TestCase
     def test_agregar_equipo
         quirofano = Sanitarios::Quirofano.new(1, "disponible", ["monitor"])
         
-        quirofano.agregar_equipo("ventilador")
-        assert_equal(["monitor", "ventilador"], quirofano.equipo_medico)
+        quirofano.agregar_equipo("cirujano")
+        assert_equal(["monitor", "cirujano"], quirofano.equipo_medico)
     end
 end
