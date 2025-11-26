@@ -102,5 +102,24 @@ class FuncionalTest < Test::Unit::TestCase
         f.agregar_equipo("Asistente")
         assert_equal(["Cirujano", "Asistente"], f.equipo_medico)
     end
+
+    def test_funcional_comparable
+        f1 = Sanitarios::Funcional.new(1, "disponible", ["Cirujano", "Anestesiologo"], "Clase A", "Local")
+        f2 = Sanitarios::Funcional.new(2, "ocupado", ["Cirujano", "Anestesiologo", "Asistente", "Enfermero"], "Clase B", "General")
+        f3 = Sanitarios::Funcional.new(3, "mantenimiento", ["Cirujano", "Anestesiologo", "Asistente"], "Clase A", "Regional")
+        
+        assert(f1 < f2)
+        assert(f2 > f3)
+        assert(f3 > f1)
+        
+        f4 = Sanitarios::Funcional.new(1, "disponible", ["Cirujano", "Anestesiologo"], "Clase A", "Local")
+        assert(f1 == f4)
+        assert(f1 <= f4)
+        assert(f1 >= f4)
+        
+        assert(f1 <= f2)
+        assert(f2 >= f1)
+        assert(f3.between?(f1, f2))
+    end
 end
 
