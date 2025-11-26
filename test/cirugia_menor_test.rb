@@ -1,0 +1,21 @@
+require "test_helper"
+require "sanitarios/cirugia_menor"
+require "sanitarios/utiles"
+
+class CirugiaMayotTest < Test::Unit::TestCase
+    def setup
+        @quirofanos1 = ["Q1", "Q2"]
+        @personal1   = ["Cirujano", "Anestesiologo"]
+        @cirugia_menor1 = Sanitarios::CirugiaMenor.new(1, "quirurgica", @quirofanos1, @personal1, 500.0, 1, 2)
+    end
+
+    def test_inicializacion
+        assert(@cirugia_menor1.instance_of?(Sanitarios::CirugiaMenor))
+        assert_equal(1, @cirugia_menor1.id)
+        assert_equal("quirurgica", @cirugia_menor1.nombre)
+        assert_equal(@quirofanos1, @cirugia_menor1.quirofanos)
+        assert_equal(@personal1, @cirugia_menor1.personal)
+        assert_equal(1, @cirugia_menor1.numero_sistemas_anestesia_local)
+        assert_equal(2, @cirugia_menor1.numero_monitores_simples)
+    end
+end

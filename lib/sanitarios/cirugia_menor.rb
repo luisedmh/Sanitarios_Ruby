@@ -18,3 +18,4 @@ module Sanitarios
         #     resultado
         # end
     end
+end

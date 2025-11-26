@@ -2,7 +2,7 @@ require "test_helper"
 require "sanitarios/cirugia_mayor"
 require "sanitarios/utiles"
 
-class CirugiaMayotTest < Test::Unit::TestCase
+class CirugiaMayorTest < Test::Unit::TestCase
     def setup
         @quirofanos1 = ["Q1", "Q2"]
         @personal1   = ["Cirujano", "Anestesiologo"]
