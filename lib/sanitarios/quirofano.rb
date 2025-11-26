@@ -80,8 +80,8 @@ module Sanitarios
         end
 
         def <=>(other)
-            return nil unless Quirofano == other
-            @equipo_medico.Utiles::contar <=> other.equipo_medico.Utiles::contar
+            return nil unless Quirofano === other
+            Utiles::contar(@equipo_medico) <=> Utiles::contar(other.equipo_medico)
         end
     end
 end
