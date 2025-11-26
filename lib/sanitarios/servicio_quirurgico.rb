@@ -118,6 +118,19 @@ module Sanitarios
             puts "Soy un metodo protegido"
         end
 
+        def cantidad_personal_turno(turno)
+            raise TypeError, "turno debe ser un String" unless String === turno
+            contador = 0
+            i = 0
+            while @personal[i] != nil
+                if @personal[i].turno == turno && @personal[i].is_a?(Personal)
+                    contador += 1
+                end
+                i += 1
+            end
+            contador
+        end
+
         protected :metodo_inutil_protegido
         private :metodo_inutil_privado
     end
