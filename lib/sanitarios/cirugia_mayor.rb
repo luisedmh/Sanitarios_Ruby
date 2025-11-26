@@ -16,5 +16,14 @@ module Sanitarios
             @numero_equipos_reanimacion = numero_equipos_reanimacion
             @numero_ventiladores_mecanicos = numero_ventiladores_mecanicos
         end
+
+        def to_s
+            resultado = super
+            resultado += "Numero de sistemas avanzados de anestesia general: #{@numero_sistemas_avanzados_anestesia_general}\n"
+            resultado += "Numero de monitores multiparametro: #{@numero_monitores_multiparametro}\n"
+            resultado += "Numero de equipos de reanimacion: #{@numero_equipos_reanimacion}\n"
+            resultado += "Numero de ventiladores mecanicos: #{@numero_ventiladores_mecanicos}\n"
+            resultado
+        end
     end
 end
