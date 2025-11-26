@@ -149,6 +149,44 @@ module Sanitarios
             return nil unless other.is_a?(ServicioQuirurgico)
             @precio_uso <=> other.precio_uso
         end
+
+        def +(other)
+            raise TypeError, "Solo se pueden fusionar servicios quirúrgicos" unless other.is_a?(ServicioQuirurgico)
+            
+            nuevo_id = @id + other.id
+            
+            nuevo_nombre = "#{@nombre} + #{other.nombre}"
+            
+            nuevos_quirofanos = []
+            i = 0
+            while @quirofanos[i] != nil
+                nuevos_quirofanos << @quirofanos[i]
+                i += 1
+            end
+            
+            j = 0
+            while other.quirofanos[j] != nil
+                nuevos_quirofanos << other.quirofanos[j]
+                j += 1
+            end
+            
+            nuevo_personal = []
+            k = 0
+            while @personal[k] != nil
+                nuevo_personal << @personal[k]
+                k += 1
+            end
+            
+            l = 0
+            while other.personal[l] != nil
+                nuevo_personal << other.personal[l]
+                l += 1
+            end
+            
+            nuevo_precio = (@precio_uso + other.precio_uso) / 2.0
+            
+            ServicioQuirurgico.new(nuevo_id, nuevo_nombre, nuevos_quirofanos, nuevo_personal, nuevo_precio)
+        end
                     
 
         protected :metodo_inutil_protegido
