@@ -20,6 +20,15 @@ class SanitariosTest < Test::Unit::TestCase
     def test_total_quirofanos_servicios_vacio
         servicios = []
         total = Sanitarios.total_quirofanos_servicios(servicios)
-        assert_equal 0, total
+        assert_equal(0, total)
+    end
+
+    def test_total_quirofanos_servicios_sin_quirofanos
+        servicio1 = Sanitarios::ServicioQuirurgico.new(1, "Servicio A", [], [], 1000.0)
+        servicio2 = Sanitarios::ServicioQuirurgico.new(2, "Servicio B", [], [], 1500.0)
+        
+        servicios = [servicio1, servicio2]
+        total = Sanitarios.total_quirofanos_servicios(servicios)
+        assert_equal(0, total)
     end
 end
