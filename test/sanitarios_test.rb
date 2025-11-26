@@ -19,7 +19,7 @@ class SanitariosTest < Test::Unit::TestCase
 
     def test_total_quirofanos_servicios_vacio
         servicios = []
-        total = Sanitarios.total_quirofanos_servicios(servicios)
+        total = Sanitarios::total_quirofanos_servicios(servicios)
         assert_equal(0, total)
     end
 
@@ -28,7 +28,18 @@ class SanitariosTest < Test::Unit::TestCase
         servicio2 = Sanitarios::ServicioQuirurgico.new(2, "Servicio B", [], [], 1500.0)
         
         servicios = [servicio1, servicio2]
-        total = Sanitarios.total_quirofanos_servicios(servicios)
+        total = Sanitarios::total_quirofanos_servicios(servicios)
         assert_equal(0, total)
+    end
+
+    def test_total_quirofanos_servicios_tipos_mezclados
+        q1 = Sanitarios::Quirofano.new(1, "disponible", ["Cirujano"])
+        b1 = Sanitarios::Bioseguridad.new(1, "Disponible", ["Cirujano"], "ISO 5", "Alta")
+        servicio_valido = Sanitarios::ServicioQuirurgico.new(1, "Servicio A", [q1, b1], [], 1000.0)
+        
+        servicios = [servicio_valido, "no es un servicio", 123, nil]
+        total = Sanitarios::total_quirofanos_servicios(servicios)
+        
+        assert_equal(2, total)
     end
 end
