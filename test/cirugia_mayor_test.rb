@@ -11,5 +11,10 @@ class CirugiaMayotTest < Test::Unit::TestCase
 
     def test_inicializacion
         assert(@cirugia_mayor1.instance_of?(Sanitarios::CirugiaMayor))
+        assert_equal(1, @cirugia_mayor1.id)
+        assert_equal("quirurgica", @cirugia_mayor1.nombre)
+        assert_equal(@quirofanos1, @cirugia_mayor1.quirofanos)
+        assert_equal(@cirugia_mayor1, @cirugia_mayor1.personal)
     end
+    
 end
