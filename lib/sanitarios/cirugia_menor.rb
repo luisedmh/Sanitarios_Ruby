@@ -11,11 +11,11 @@ module Sanitarios
             @numero_monitores_simples = numero_monitores_simples
         end
 
-        # def to_s
-        #     resultado = super
-        #     resultado += "Numero de sistemas anestesia local: #{@numero_sistemas_anestesia_local}\n"
-        #     resultado += "Numero de monitores simples: #{@numero_monitores_simples}\n"
-        #     resultado
-        # end
+        def to_s
+            resultado = super
+            resultado += "Numero de sistemas anestesia local: #{@numero_sistemas_anestesia_local}\n"
+            resultado += "Numero de monitores simples: #{@numero_monitores_simples}\n"
+            resultado
+        end
     end
 end
