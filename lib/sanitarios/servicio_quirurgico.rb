@@ -8,6 +8,7 @@ module Sanitarios
     # @attr_reader [Array<Quirofano>] quirofanos Quirófanos del servicio
     # @attr_reader [Array<Personal>] personal Personal del servicio
     class ServicioQuirurgico
+        include Comparable
         attr_reader :id, :nombre, :quirofanos, :personal, :precio_uso
 
         @@total_quirofanos = 0
@@ -141,6 +142,11 @@ module Sanitarios
                 i += 1
             end
             estados
+        end
+
+        def <=>(other)
+            return nil unless other.is_a?(ServicioQuirurgico)
+            @precio_uso <=> other.precio_uso
         end
                     
 
