@@ -84,5 +84,20 @@ class AnestesiologoTest < Test::Unit::TestCase
         a2 = Sanitarios::Anestesiologo.new(1, "Dr. López", "Tarde", "monitorizacion")
         assert(!(a1 == a2))
     end
+
+    def test_anestesiologo_comparable
+        a1 = Sanitarios::Anestesiologo.new(1, "Dr. López", "Tarde", "administracion")
+        a2 = Sanitarios::Anestesiologo.new(2, "Dr. Martínez", "Mañana", "monitorizacion")
+        a3 = Sanitarios::Anestesiologo.new(3, "Dra. García", "Noche", "administracion")
+        
+        assert(a1 < a2)
+        assert(a2 > a1)
+        assert(a3 > a2)
+        
+        a4 = Sanitarios::Anestesiologo.new(1, "Dr. López", "Tarde", "administracion")
+        assert(a1 == a4)
+        assert(a1 <= a4)
+        assert(a1 >= a4)
+    end
 end
 
