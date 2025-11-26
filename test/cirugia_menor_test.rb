@@ -55,4 +55,13 @@ class CirugiaMayotTest < Test::Unit::TestCase
         cm = Sanitarios::CirugiaMenor.new(3, "residencial", ["B"], [cirujano, personal, asistente, otros], 100.0, 1, 2)
         assert_equal(3, cm.cantidad_personal_turno("Mañana"))
     end
+
+    def test_estados_quirofano
+        estados = ["Disponible", "Ocupado"]
+        equipo = ["Cirujano", "Anestesiologo"]
+        funcional = Sanitarios::Funcional.new(1, "Disponible", equipo, "Clase A", "Local")
+        bioseguridad = Sanitarios::Bioseguridad.new(1, "Ocupado", equipo, "ISO 5", "Alta")
+        cm = Sanitarios::CirugiaMenor.new(3, "residencial", [funcional, bioseguridad], ["Pedro"], 100.0, 1, 2)
+        assert_equal(estados, cm.estado_quirofanos)
+    end
 end
