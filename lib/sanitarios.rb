@@ -46,4 +46,9 @@ module Sanitarios
         end
         total
     end
+
+	def self.fusionar_servicios(servicio1, servicio2)
+		raise TypeError, "Ambos parámetros deben ser servicios quirúrgicos" unless ServicioQuirurgico === servicio1 && ServicioQuirurgico === servicio2
+		servicio1 + servicio2
+	end
 end
