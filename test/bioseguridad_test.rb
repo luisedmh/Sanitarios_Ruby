@@ -102,5 +102,43 @@ class BioseguridadTest < Test::Unit::TestCase
         b.agregar_equipo("Asistente")
         assert_equal(["Cirujano", "Asistente"], b.equipo_medico)
     end
+
+    def test_quirofano_comparable
+        q1 = Sanitarios::Quirofano.new(1, "disponible", ["Cirujano", "Anestesiologo"])
+        q2 = Sanitarios::Quirofano.new(2, "ocupado", ["Cirujano", "Anestesiologo", "Asistente", "Enfermero"])
+        q3 = Sanitarios::Quirofano.new(3, "mantenimiento", ["Cirujano", "Anestesiologo", "Asistente"])
+        
+        assert(q1 < q2)
+        assert(q2 > q3)
+        assert(q3 > q1)
+        
+        q4 = Sanitarios::Quirofano.new(1, "disponible", ["Cirujano", "Anestesiologo"])
+        assert(q1 == q4)
+        assert(q1 <= q4)
+        assert(q1 >= q4)
+        
+        assert(q1 <= q2)
+        assert(q2 >= q1)
+        assert(q3.between?(q1, q2))
+    end
+
+    def test_bioseguridad_comparable
+        b1 = Sanitarios::Bioseguridad.new(1, "disponible", ["Cirujano", "Anestesiologo"], "ISO 5", "Alta")
+        b2 = Sanitarios::Bioseguridad.new(2, "ocupado", ["Cirujano", "Anestesiologo", "Asistente", "Enfermero"], "ISO 7", "Media")
+        b3 = Sanitarios::Bioseguridad.new(3, "mantenimiento", ["Cirujano", "Anestesiologo", "Asistente"], "ISO 5", "Alta")
+        
+        assert(b1 < b2)
+        assert(b2 > b3)
+        assert(b3 > b1)
+        
+        b4 = Sanitarios::Bioseguridad.new(1, "disponible", ["Cirujano", "Anestesiologo"], "ISO 5", "Alta")
+        assert(b1 == b4)
+        assert(b1 <= b4)
+        assert(b1 >= b4)
+        
+        assert(b1 <= b2)
+        assert(b2 >= b1)
+        assert(b3.between?(b1, b2))
+    end
 end
 
