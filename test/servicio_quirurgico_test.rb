@@ -61,11 +61,13 @@ class ServicioQuirurgicoTest < Test::Unit::TestCase
         assert_equal("quirurgica", @servicio1.nombre)
         assert_equal(@quirofanos1, @servicio1.quirofanos)
         assert_equal(@personal1, @servicio1.personal)
+        assert_equal(154.8, @servicio1.precio_uso)
 
         assert_equal(2, @servicio2.id)
         assert_equal("quirurgica", @servicio2.nombre)
         assert_equal(@quirofanos2, @servicio2.quirofanos)
         assert_equal(@personal2, @servicio2.personal)
+        assert_equal(700.0, @servicio2.precio_uso)
     end
 
     def test_totales_globales
