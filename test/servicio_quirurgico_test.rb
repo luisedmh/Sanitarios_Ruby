@@ -91,6 +91,7 @@ class ServicioQuirurgicoTest < Test::Unit::TestCase
         for p in @personal1
             assert(salida.include?(p))
         end
+        assert(salida.include?("154.8"))
     end
 
     def test_manejo_errores_tipos_y_nombre
