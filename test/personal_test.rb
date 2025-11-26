@@ -103,4 +103,14 @@ class PersonalTest < Test::Unit::TestCase
         assert(p2 >= p1)
         assert(p2.between?(p1, p3))
     end
+
+    def test_comparacion_entre_tipos
+        personal = Sanitarios::Personal.new(1, "Juan", "Mañana")
+        cirujano = Sanitarios::Cirujano.new(2, "Dr. García", "Mañana", "General")
+        anestesiologo = Sanitarios::Anestesiologo.new(3, "Dr. López", "Tarde", "administracion")
+        
+        assert(personal < cirujano)
+        assert(cirujano > personal)
+        assert(anestesiologo > cirujano)
+    end
 end
