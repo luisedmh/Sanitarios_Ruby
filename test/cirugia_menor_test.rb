@@ -46,4 +46,13 @@ class CirugiaMayotTest < Test::Unit::TestCase
         assert_raise(TypeError) { Sanitarios::CirugiaMenor.new(1, "Cirugia General", [], [], "uno", 2) }
         assert_raise(TypeError) { Sanitarios::CirugiaMenor.new(1, "Cirugia General", [], [], 1, "dos") }
     end
+
+    def test_cantidad_personal_turno
+        cirujano = Sanitarios::Cirujano.new(1, "Dr. García", "Mañana", "General")
+        personal = Sanitarios::Personal.new(1, "Juan Pérez", "Mañana")
+        asistente = Sanitarios::Asistente.new(1, "Ana Pérez", "Mañana", "primer asistente quirurgico")
+        otros = Sanitarios::Otros.new(1, "Juan Pérez", "Noche", "residente")
+        cm = Sanitarios::CirugiaMenor.new(3, "residencial", ["B"], [cirujano, personal, asistente, otros], 100.0, 1, 2)
+        assert_equal(3, cm.cantidad_personal_turno("Mañana"))
+    end
 end
