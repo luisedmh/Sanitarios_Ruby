@@ -153,4 +153,26 @@ class ServicioQuirurgicoTest < Test::Unit::TestCase
         assert(servicio1 == servicio4)
         refute(servicio1 != servicio4)
     end
+
+    def test_fusion_servicios_operador
+        q1 = Sanitarios::Quirofano.new(1, "disponible", ["Cirujano"])
+        q2 = Sanitarios::Quirofano.new(2, "ocupado", ["Anestesiologo"])
+        
+        p1 = Sanitarios::Personal.new(1, "Dr. A", "Mañana")
+        p2 = Sanitarios::Personal.new(2, "Dr. B", "Tarde")
+        
+        servicio1 = Sanitarios::ServicioQuirurgico.new(1, "Servicio A", [q1], [p1], 1000.0)
+        servicio2 = Sanitarios::ServicioQuirurgico.new(2, "Servicio B", [q2], [p2], 1500.0)
+        
+        servicio_fusionado = servicio1 + servicio2
+        
+        assert_equal(3, servicio_fusionado.id)
+        assert_equal("Servicio A + Servicio B", servicio_fusionado.nombre)
+        assert_equal(2, servicio_fusionado.numero_quirofanos)
+        assert_equal(2, servicio_fusionado.cantidad_personal)
+        assert_equal(1250.0, servicio_fusionado.precio_uso)
+        
+        assert_equal(1, servicio1.numero_quirofanos)
+        assert_equal(1, servicio2.numero_quirofanos)
+    end
 end
