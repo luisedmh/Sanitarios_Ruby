@@ -74,4 +74,18 @@ class SanitariosTest < Test::Unit::TestCase
         
         assert_equal(1, total)
     end
+
+    def test_total_personal_servicios_con_clases_derivadas
+        p1 = Sanitarios::Anestesiologo.new(1, "Dr. López", "Tarde", "administracion")
+        p2 = Sanitarios::Personal.new(2, "Dra. López", "Tarde")
+        p3 = Sanitarios::Personal.new(3, "Dr. Martínez", "Noche")
+        
+        cirugia_mayor = Sanitarios::CirugiaMayor.new(1, "Cirugía Mayor", [], [p1, p2], 2000.0, 1, 2, 3, 4)
+        cirugia_menor = Sanitarios::CirugiaMenor.new(2, "Cirugía Menor", [], [p3], 500.0, 1, 2)
+        
+        servicios = [cirugia_mayor, cirugia_menor]
+        total = Sanitarios.total_personal_servicios(servicios)
+        
+        assert_equal(3, total)
+    end
 end
