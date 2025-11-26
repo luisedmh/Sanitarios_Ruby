@@ -101,10 +101,10 @@ class SanitariosTest < Test::Unit::TestCase
         
         fusionado = Sanitarios::fusionar_servicios(servicio1, servicio2)
         
-        assert_equal 3, fusionado.id
-        assert_equal "Servicio A + Servicio B", fusionado.nombre
-        assert_equal 2, fusionado.numero_quirofanos
-        assert_equal 2, fusionado.cantidad_personal
-        assert_equal 1250.0, fusionado.precio_uso
+        assert_equal(3, fusionado.id)
+        assert_equal("Servicio A + Servicio B", fusionado.nombre)
+        assert_equal(2, fusionado.numero_quirofanos)
+        assert_equal(2, fusionado.cantidad_personal)
+        assert_equal(1250.0, fusionado.precio_uso)
     end
 end
