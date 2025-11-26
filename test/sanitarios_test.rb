@@ -55,7 +55,13 @@ class SanitariosTest < Test::Unit::TestCase
         servicio3 = Sanitarios::ServicioQuirurgico.new(3, "Servicio C", [], [p1], 800.0)
         
         servicios = [servicio1, servicio2, servicio3]
-        total = Sanitarios.total_personal_servicios(servicios)
+        total = Sanitarios::total_personal_servicios(servicios)
         assert_equal(6, total)
+    end
+
+    def test_total_personal_servicios_vacio
+        servicios = []
+        total = Sanitarios::total_personal_servicios(servicios)
+        assert_equal(0, total)
     end
 end
