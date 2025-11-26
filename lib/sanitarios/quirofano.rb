@@ -60,5 +60,16 @@ module Sanitarios
             return false unless other != nil
             @id == other.id && @estado == other.estado && @equipo_medico == other.equipo_medico
         end
+
+
+        def equipo_medico=(nuevo_equipo)
+            raise TypeError, "equipo_medico debe ser un Array" unless Array === nuevo_equipo
+            @equipo_medico = nuevo_equipo
+        end
+
+        def agregar_equipo(elemento)
+            raise TypeError, "elemento debe ser un String" unless String === elemento
+            @equipo_medico << elemento
+        end
     end
 end
