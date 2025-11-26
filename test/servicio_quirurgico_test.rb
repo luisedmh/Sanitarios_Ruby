@@ -131,4 +131,26 @@ class ServicioQuirurgicoTest < Test::Unit::TestCase
         s = Sanitarios::ServicioQuirurgico.new(3, "residencial", [funcional, bioseguridad], ["Pedro"], 100.0)
         assert_equal(estados, s.estado_quirofanos)
     end
+
+    def test_comparable
+        servicio1 = Sanitarios::ServicioQuirurgico.new(1, "Mayor A", [], [], 1000.0)
+        servicio2 = Sanitarios::ServicioQuirurgico.new(2, "Mayor B", [], [], 1500.0)
+        servicio3 = Sanitarios::ServicioQuirurgico.new(3, "Menor A", [], [], 500.0)
+        
+        assert(servicio1 < servicio2)
+        assert(servicio2 > servicio1)
+
+        assert(servicio1 <= servicio2)
+        assert(servicio2 >= servicio1)
+        
+        assert(servicio1 > servicio3)
+        assert(servicio3 < servicio1)
+
+        assert(servicio1 >= servicio3)
+        assert(servicio3 <= servicio1)
+        
+        servicio4 = Sanitarios::ServicioQuirurgico.new(1, "Mayor A", [], [], 1000.0)
+        assert(servicio1 == servicio4)
+        refute(servicio1 != servicio4)
+    end
 end
