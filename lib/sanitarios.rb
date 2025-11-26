@@ -18,4 +18,18 @@ require_relative "sanitarios/cirugia_mayor.rb"
 module Sanitarios
   class Error < StandardError; end
   # Your code goes here...
+
+   def self.total_quirofanos_servicios(servicios)
+        raise TypeError, "servicios debe ser un Array" unless Array === servicios
+        
+        total = 0
+        i = 0
+        while servicios[i] != nil
+            if ServicioQuirurgico === servicios[i]
+                total += servicios[i].numero_quirofanos
+            end
+            i += 1
+        end
+        total
+    end
 end
