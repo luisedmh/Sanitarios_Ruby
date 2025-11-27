@@ -119,5 +119,9 @@ class CirugiaMayorTest < Test::Unit::TestCase
         assert_equal(2, fusionado.numero_quirofanos)
         assert_equal(2, fusionado.cantidad_personal)
         assert_equal(2250.0, fusionado.precio_uso)
+        assert_equal(2, fusionado.numero_sistemas_avanzados_anestesia_general)
+        assert_equal(4, fusionado.numero_monitores_multiparametro)
+        assert_equal(6, fusionado.numero_equipos_reanimacion)
+        assert_equal(8, fusionado.numero_ventiladores_mecanicos)
     end
 end
