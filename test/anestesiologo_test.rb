@@ -99,5 +99,24 @@ class AnestesiologoTest < Test::Unit::TestCase
         assert(a1 <= a4)
         assert(a1 >= a4)
     end
+
+    def test_polimorfismo_igualdad_anestesiologo
+        personal_base = Sanitarios::Personal.new(1, "Dr. López", "Tarde")
+        anest1 = Sanitarios::Anestesiologo.new(1, "Dr. López", "Tarde", "administracion")
+        anest2 = Sanitarios::Anestesiologo.new(1, "Dr. López", "Tarde", "monitorizacion")
+        anest_mismo = Sanitarios::Anestesiologo.new(1, "Dr. López", "Tarde", "administracion")
+        asistente = Sanitarios::Asistente.new(1, "Dr. López", "Tarde", "primer asistente quirurgico")
+        
+        assert(anest1 == personal_base)
+        assert(anest1 == anest_mismo)
+        refute(anest1 == anest2)
+        assert(anest1 == asistente)
+        
+        assert_respond_to(anest1, :==)
+        assert_respond_to(personal_base, :==)
+        assert_respond_to(anest2, :==)
+        assert_respond_to(anest_mismo, :==)
+        assert_respond_to(asistente, :==)
+    end
 end
 
