@@ -124,4 +124,24 @@ class CirugiaMayorTest < Test::Unit::TestCase
         assert_equal(6, fusionado.numero_equipos_reanimacion)
         assert_equal(8, fusionado.numero_ventiladores_mecanicos)
     end
+
+    def test_polimorfismo
+        cm1 = Sanitarios::CirugiaMayor.new(1, "quirurgica", ["Q1", "Q2"], ["Cirujano", "Anestesiologo"], 500.0, 1, 2, 3, 4)
+        cm2 = Sanitarios::CirugiaMenor.new(1, "quirurgica", [], ["Anestesiologo"], 500.0, 1, 2)
+        cm3 = Sanitarios::CirugiaMayor.new(1, "Mayor A", [], [], 1000.0, 1, 2, 3, 4)
+        s = Sanitarios::ServicioQuirurgico.new(1, "Mayor A", [], [], 1000.0)
+
+        assert_respond_to(cm1, :+)
+        assert_respond_to(cm2, :+)
+        assert_respond_to(cm3, :+)
+        assert_respond_to(s, :+)
+
+        fusion1 = cm1 + cm2
+        fusion2 = cm1 + cm3
+        fusion3 = cm1 + s
+
+        assert(fusion1.is_a?(Sanitarios::ServicioQuirurgico))
+        assert(fusion2.is_a?(Sanitarios::CirugiaMayor))
+        assert(fusion3.is_a?(Sanitarios::ServicioQuirurgico))
+    end
 end
