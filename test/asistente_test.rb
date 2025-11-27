@@ -97,5 +97,29 @@ class AsistenteTest < Test::Unit::TestCase
         assert(as1 <= as4)
         assert(as1 >= as4)
     end
+
+    def test_polimorfismo_igualdad_asistente
+        personal_base = Sanitarios::Personal.new(1, "Juan Pérez", "Mañana")
+        asistente1 = Sanitarios::Asistente.new(1, "Juan Pérez", "Mañana", "primer asistente quirurgico")
+        asistente2 = Sanitarios::Asistente.new(1, "Juan Pérez", "Mañana", "tecnologo quirurgico")
+        asistente_mismo = Sanitarios::Asistente.new(1, "Juan Pérez", "Mañana", "primer asistente quirurgico")
+        cirujano = Sanitarios::Cirujano.new(1, "Juan Pérez", "Mañana", "General")
+                
+        assert(asistente1 == personal_base)
+        
+        assert(asistente1 == asistente_mismo)
+        
+        refute(asistente1 == asistente2)
+        
+        assert(asistente1 == cirujano)
+        
+        personal_base2 = Sanitarios::Personal.new(1, "Juan Pérez", "Mañana")
+        assert(personal_base == personal_base2)
+               
+        assert_respond_to(personal_base, :==)
+        assert_respond_to(asistente1, :==)
+        assert_respond_to(asistente2, :==)
+        assert_respond_to(cirujano, :==)
+    end
 end
 
