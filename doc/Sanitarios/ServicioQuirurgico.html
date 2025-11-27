@@ -87,6 +87,11 @@
   
   
   
+  <dl>
+      <dt>Includes:</dt>
+      <dd>Comparable</dd>
+  </dl>
+  
   
 
   
@@ -110,7 +115,11 @@
 <div class="tags">
   
 
+</div><div id="subclasses">
+  <h2>Direct Known Subclasses</h2>
+  <p class="children"><span class='object_link'><a href="CirugiaMayor.html" title="Sanitarios::CirugiaMayor (class)">CirugiaMayor</a></span>, <span class='object_link'><a href="CirugiaMenor.html" title="Sanitarios::CirugiaMenor (class)">CirugiaMenor</a></span></p>
 </div>
+
   
     <h2>
       Constant Summary
@@ -220,6 +229,35 @@
   
     <span class="summary_desc"><div class='inline'>
 <p>Personal del servicio.</p>
+</div></span>
+  
+</li>
+
+    
+      <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#precio_uso-instance_method" title="#precio_uso (instance method)">#<strong>precio_uso</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+    
+      <span class="note title readonly">readonly</span>
+    
+    
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+<p>Returns the value of attribute precio_uso.</p>
 </div></span>
   
 </li>
@@ -351,6 +389,54 @@
         <li class="public ">
   <span class="summary_signature">
     
+      <a href="#%2B-instance_method" title="#+ (instance method)">#<strong>+</strong>(other)  &#x21d2; ServicioQuirurgico </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+<p>Fusiona este servicio con otro servicio quirúrgico.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#<=>-instance_method" title="#&lt;=&gt; (instance method)">#<strong>&lt;=&gt;</strong>(other)  &#x21d2; Integer<sup>?</sup> </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+<p>Compara este servicio con otro para ordenamiento.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
       <a href="#==-instance_method" title="#== (instance method)">#<strong>==</strong>(other)  &#x21d2; Boolean </a>
     
 
@@ -399,7 +485,55 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(id, nombre, quirofanos = [], personal = [])  &#x21d2; ServicioQuirurgico </a>
+      <a href="#cantidad_personal_turno-instance_method" title="#cantidad_personal_turno (instance method)">#<strong>cantidad_personal_turno</strong>(turno)  &#x21d2; Integer </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+<p>Determina la cantidad de personal de un turno específico.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#estado_quirofanos-instance_method" title="#estado_quirofanos (instance method)">#<strong>estado_quirofanos</strong>  &#x21d2; Array&lt;String&gt; </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+<p>Obtiene el estado de todos los quirófanos del servicio.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(id, nombre, quirofanos = [], personal = [], precio_uso)  &#x21d2; ServicioQuirurgico </a>
     
 
     
@@ -497,13 +631,14 @@
     </ul>
   
 
-<div id="constructor_details" class="method_details_list">
+
+  <div id="constructor_details" class="method_details_list">
   <h2>Constructor Details</h2>
   
     <div class="method_details first">
   <h3 class="signature first" id="initialize-instance_method">
   
-    #<strong>initialize</strong>(id, nombre, quirofanos = [], personal = [])  &#x21d2; <tt><span class='object_link'><a href="" title="Sanitarios::ServicioQuirurgico (class)">ServicioQuirurgico</a></span></tt> 
+    #<strong>initialize</strong>(id, nombre, quirofanos = [], personal = [], precio_uso)  &#x21d2; <tt><span class='object_link'><a href="" title="Sanitarios::ServicioQuirurgico (class)">ServicioQuirurgico</a></span></tt> 
   
 
   
@@ -630,7 +765,6 @@
       <pre class="lines">
 
 
-24
 25
 26
 27
@@ -643,21 +777,24 @@
 34
 35
 36
-37</pre>
+37
+38
+39</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/sanitarios/servicio_quirurgico.rb', line 24</span>
+      <pre class="code"><span class="info file"># File 'lib/sanitarios/servicio_quirurgico.rb', line 25</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='id identifier rubyid_id'>id</span><span class='comma'>,</span> <span class='id identifier rubyid_nombre'>nombre</span><span class='comma'>,</span> <span class='id identifier rubyid_quirofanos'>quirofanos</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='rbracket'>]</span><span class='comma'>,</span> <span class='id identifier rubyid_personal'>personal</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='rbracket'>]</span><span class='rparen'>)</span>
+<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='id identifier rubyid_id'>id</span><span class='comma'>,</span> <span class='id identifier rubyid_nombre'>nombre</span><span class='comma'>,</span> <span class='id identifier rubyid_quirofanos'>quirofanos</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='rbracket'>]</span><span class='comma'>,</span> <span class='id identifier rubyid_personal'>personal</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='rbracket'>]</span><span class='comma'>,</span> <span class='id identifier rubyid_precio_uso'>precio_uso</span><span class='rparen'>)</span>
     <span class='id identifier rubyid_raise'>raise</span> <span class='const'>TypeError</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>id debe ser un entero</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>unless</span> <span class='const'>Integer</span> <span class='op'>===</span> <span class='id identifier rubyid_id'>id</span>
     <span class='id identifier rubyid_raise'>raise</span> <span class='const'>TypeError</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>nombre debe ser un String</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>unless</span> <span class='const'>String</span> <span class='op'>===</span> <span class='id identifier rubyid_nombre'>nombre</span>
     <span class='id identifier rubyid_raise'>raise</span> <span class='const'>TypeError</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>quirofanos debe ser un Array</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>unless</span> <span class='const'>Array</span> <span class='op'>===</span> <span class='id identifier rubyid_quirofanos'>quirofanos</span>
     <span class='id identifier rubyid_raise'>raise</span> <span class='const'>TypeError</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>personal debe ser un Array</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>unless</span> <span class='const'>Array</span> <span class='op'>===</span> <span class='id identifier rubyid_personal'>personal</span>
-    <span class='id identifier rubyid_raise'>raise</span> <span class='const'>ArgumentError</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Servicio inválido</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>unless</span> <span class='const'><span class='object_link'><a href="../Sanitarios.html" title="Sanitarios (module)">Sanitarios</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="Utiles.html" title="Sanitarios::Utiles (module)">Utiles</a></span></span><span class='period'>.</span><span class='id identifier rubyid_pertenece'><span class='object_link'><a href="Utiles.html#pertenece-class_method" title="Sanitarios::Utiles.pertenece (method)">pertenece</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_nombre'>nombre</span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="../Sanitarios.html" title="Sanitarios (module)">Sanitarios</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="Constantes.html" title="Sanitarios::Constantes (module)">Constantes</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="Constantes.html#SERVICIOS-constant" title="Sanitarios::Constantes::SERVICIOS (constant)">SERVICIOS</a></span></span><span class='rparen'>)</span>
+    
     <span class='ivar'>@id</span> <span class='op'>=</span> <span class='id identifier rubyid_id'>id</span>
     <span class='ivar'>@nombre</span> <span class='op'>=</span> <span class='id identifier rubyid_nombre'>nombre</span>
     <span class='ivar'>@quirofanos</span> <span class='op'>=</span> <span class='id identifier rubyid_quirofanos'>quirofanos</span>
     <span class='ivar'>@personal</span> <span class='op'>=</span> <span class='id identifier rubyid_personal'>personal</span>
+    <span class='ivar'>@precio_uso</span> <span class='op'>=</span> <span class='id identifier rubyid_precio_uso'>precio_uso</span>
 
     <span class='cvar'>@@total_quirofanos</span> <span class='op'>+=</span> <span class='const'><span class='object_link'><a href="../Sanitarios.html" title="Sanitarios (module)">Sanitarios</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="Utiles.html" title="Sanitarios::Utiles (module)">Utiles</a></span></span><span class='period'>.</span><span class='id identifier rubyid_contar'><span class='object_link'><a href="Utiles.html#contar-class_method" title="Sanitarios::Utiles.contar (method)">contar</a></span></span><span class='lparen'>(</span><span class='ivar'>@quirofanos</span><span class='rparen'>)</span>
     <span class='cvar'>@@total_personal</span> <span class='op'>+=</span> <span class='const'><span class='object_link'><a href="../Sanitarios.html" title="Sanitarios (module)">Sanitarios</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="Utiles.html" title="Sanitarios::Utiles (module)">Utiles</a></span></span><span class='period'>.</span><span class='id identifier rubyid_contar'><span class='object_link'><a href="Utiles.html#contar-class_method" title="Sanitarios::Utiles.contar (method)">contar</a></span></span><span class='lparen'>(</span><span class='ivar'>@personal</span><span class='rparen'>)</span>
@@ -858,6 +995,49 @@
       
       <span id=""></span>
       <div class="method_details ">
+  <h3 class="signature " id="precio_uso-instance_method">
+  
+    #<strong>precio_uso</strong>  &#x21d2; <tt>Object</tt>  <span class="extras">(readonly)</span>
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    
+<p>Returns the value of attribute precio_uso.</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+12
+13
+14</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/sanitarios/servicio_quirurgico.rb', line 12</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_precio_uso'>precio_uso</span>
+  <span class='ivar'>@precio_uso</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      
+      <span id=""></span>
+      <div class="method_details ">
   <h3 class="signature " id="quirofanos-instance_method">
   
     #<strong>quirofanos</strong>  &#x21d2; <tt>Array&lt;<span class='object_link'><a href="Quirofano.html" title="Sanitarios::Quirofano (class)">Quirofano</a></span>&gt;</tt>  <span class="extras">(readonly)</span>
@@ -949,13 +1129,13 @@
       <pre class="lines">
 
 
-90
-91
-92
-93</pre>
+94
+95
+96
+97</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/sanitarios/servicio_quirurgico.rb', line 90</span>
+      <pre class="code"><span class="info file"># File 'lib/sanitarios/servicio_quirurgico.rb', line 94</span>
 
 <span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_reset_totales'>reset_totales</span>
     <span class='cvar'>@@total_quirofanos</span> <span class='op'>=</span> <span class='int'>0</span>
@@ -1005,12 +1185,12 @@
       <pre class="lines">
 
 
-85
-86
-87</pre>
+89
+90
+91</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/sanitarios/servicio_quirurgico.rb', line 85</span>
+      <pre class="code"><span class="info file"># File 'lib/sanitarios/servicio_quirurgico.rb', line 89</span>
 
 <span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_total_personal'>total_personal</span>
     <span class='cvar'>@@total_personal</span>
@@ -1059,12 +1239,12 @@
       <pre class="lines">
 
 
-78
-79
-80</pre>
+82
+83
+84</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/sanitarios/servicio_quirurgico.rb', line 78</span>
+      <pre class="code"><span class="info file"># File 'lib/sanitarios/servicio_quirurgico.rb', line 82</span>
 
 <span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_total_quirofanos'>total_quirofanos</span>
     <span class='cvar'>@@total_quirofanos</span>
@@ -1081,7 +1261,260 @@
 
     
       <div class="method_details first">
-  <h3 class="signature first" id="==-instance_method">
+  <h3 class="signature first" id="+-instance_method">
+  
+    #<strong>+</strong>(other)  &#x21d2; <tt><span class='object_link'><a href="" title="Sanitarios::ServicioQuirurgico (class)">ServicioQuirurgico</a></span></tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    
+<p>Fusiona este servicio con otro servicio quirúrgico</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  <p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>other</span>
+      
+      
+        <span class='type'>(<tt><span class='object_link'><a href="" title="Sanitarios::ServicioQuirurgico (class)">ServicioQuirurgico</a></span></tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'>
+<p>Otro servicio a fusionar</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt><span class='object_link'><a href="" title="Sanitarios::ServicioQuirurgico (class)">ServicioQuirurgico</a></span></tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'>
+<p>Nuevo servicio fusionado</p>
+</div>
+      
+    </li>
+  
+</ul>
+<p class="tag_title">Raises:</p>
+<ul class="raise">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>TypeError</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'>
+<p>si other no es un ServicioQuirurgico</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+171
+172
+173
+174
+175
+176
+177
+178
+179
+180
+181
+182
+183
+184
+185
+186
+187
+188
+189
+190
+191
+192
+193
+194
+195
+196
+197
+198
+199
+200
+201
+202
+203
+204
+205
+206
+207</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/sanitarios/servicio_quirurgico.rb', line 171</span>
+
+<span class='kw'>def</span> <span class='op'>+</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span>
+    <span class='id identifier rubyid_raise'>raise</span> <span class='const'>TypeError</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Solo se pueden fusionar servicios quirúrgicos</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>unless</span> <span class='const'><span class='object_link'><a href="" title="Sanitarios::ServicioQuirurgico (class)">ServicioQuirurgico</a></span></span> <span class='op'>===</span> <span class='id identifier rubyid_other'>other</span>
+    
+    <span class='id identifier rubyid_nuevo_id'>nuevo_id</span> <span class='op'>=</span> <span class='ivar'>@id</span> <span class='op'>+</span> <span class='id identifier rubyid_other'>other</span><span class='period'>.</span><span class='id identifier rubyid_id'>id</span>
+    
+    <span class='id identifier rubyid_nuevo_nombre'>nuevo_nombre</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='embexpr_beg'>#{</span><span class='ivar'>@nombre</span><span class='embexpr_end'>}</span><span class='tstring_content'> + </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_other'>other</span><span class='period'>.</span><span class='id identifier rubyid_nombre'>nombre</span><span class='embexpr_end'>}</span><span class='tstring_end'>&quot;</span></span>
+    
+    <span class='id identifier rubyid_nuevos_quirofanos'>nuevos_quirofanos</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='rbracket'>]</span>
+    <span class='id identifier rubyid_i'>i</span> <span class='op'>=</span> <span class='int'>0</span>
+    <span class='kw'>while</span> <span class='ivar'>@quirofanos</span><span class='lbracket'>[</span><span class='id identifier rubyid_i'>i</span><span class='rbracket'>]</span> <span class='op'>!=</span> <span class='kw'>nil</span>
+        <span class='id identifier rubyid_nuevos_quirofanos'>nuevos_quirofanos</span> <span class='op'>&lt;&lt;</span> <span class='ivar'>@quirofanos</span><span class='lbracket'>[</span><span class='id identifier rubyid_i'>i</span><span class='rbracket'>]</span>
+        <span class='id identifier rubyid_i'>i</span> <span class='op'>+=</span> <span class='int'>1</span>
+    <span class='kw'>end</span>
+    
+    <span class='id identifier rubyid_j'>j</span> <span class='op'>=</span> <span class='int'>0</span>
+    <span class='kw'>while</span> <span class='id identifier rubyid_other'>other</span><span class='period'>.</span><span class='id identifier rubyid_quirofanos'>quirofanos</span><span class='lbracket'>[</span><span class='id identifier rubyid_j'>j</span><span class='rbracket'>]</span> <span class='op'>!=</span> <span class='kw'>nil</span>
+        <span class='id identifier rubyid_nuevos_quirofanos'>nuevos_quirofanos</span> <span class='op'>&lt;&lt;</span> <span class='id identifier rubyid_other'>other</span><span class='period'>.</span><span class='id identifier rubyid_quirofanos'>quirofanos</span><span class='lbracket'>[</span><span class='id identifier rubyid_j'>j</span><span class='rbracket'>]</span>
+        <span class='id identifier rubyid_j'>j</span> <span class='op'>+=</span> <span class='int'>1</span>
+    <span class='kw'>end</span>
+    
+    <span class='id identifier rubyid_nuevo_personal'>nuevo_personal</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='rbracket'>]</span>
+    <span class='id identifier rubyid_k'>k</span> <span class='op'>=</span> <span class='int'>0</span>
+    <span class='kw'>while</span> <span class='ivar'>@personal</span><span class='lbracket'>[</span><span class='id identifier rubyid_k'>k</span><span class='rbracket'>]</span> <span class='op'>!=</span> <span class='kw'>nil</span>
+        <span class='id identifier rubyid_nuevo_personal'>nuevo_personal</span> <span class='op'>&lt;&lt;</span> <span class='ivar'>@personal</span><span class='lbracket'>[</span><span class='id identifier rubyid_k'>k</span><span class='rbracket'>]</span>
+        <span class='id identifier rubyid_k'>k</span> <span class='op'>+=</span> <span class='int'>1</span>
+    <span class='kw'>end</span>
+    
+    <span class='id identifier rubyid_l'>l</span> <span class='op'>=</span> <span class='int'>0</span>
+    <span class='kw'>while</span> <span class='id identifier rubyid_other'>other</span><span class='period'>.</span><span class='id identifier rubyid_personal'>personal</span><span class='lbracket'>[</span><span class='id identifier rubyid_l'>l</span><span class='rbracket'>]</span> <span class='op'>!=</span> <span class='kw'>nil</span>
+        <span class='id identifier rubyid_nuevo_personal'>nuevo_personal</span> <span class='op'>&lt;&lt;</span> <span class='id identifier rubyid_other'>other</span><span class='period'>.</span><span class='id identifier rubyid_personal'>personal</span><span class='lbracket'>[</span><span class='id identifier rubyid_l'>l</span><span class='rbracket'>]</span>
+        <span class='id identifier rubyid_l'>l</span> <span class='op'>+=</span> <span class='int'>1</span>
+    <span class='kw'>end</span>
+    
+    <span class='id identifier rubyid_nuevo_precio'>nuevo_precio</span> <span class='op'>=</span> <span class='lparen'>(</span><span class='ivar'>@precio_uso</span> <span class='op'>+</span> <span class='id identifier rubyid_other'>other</span><span class='period'>.</span><span class='id identifier rubyid_precio_uso'>precio_uso</span><span class='rparen'>)</span> <span class='op'>/</span> <span class='float'>2.0</span>
+    
+    <span class='const'><span class='object_link'><a href="" title="Sanitarios::ServicioQuirurgico (class)">ServicioQuirurgico</a></span></span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="#initialize-instance_method" title="Sanitarios::ServicioQuirurgico#initialize (method)">new</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_nuevo_id'>nuevo_id</span><span class='comma'>,</span> <span class='id identifier rubyid_nuevo_nombre'>nuevo_nombre</span><span class='comma'>,</span> <span class='id identifier rubyid_nuevos_quirofanos'>nuevos_quirofanos</span><span class='comma'>,</span> <span class='id identifier rubyid_nuevo_personal'>nuevo_personal</span><span class='comma'>,</span> <span class='id identifier rubyid_nuevo_precio'>nuevo_precio</span><span class='rparen'>)</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="<=>-instance_method">
+  
+    #<strong>&lt;=&gt;</strong>(other)  &#x21d2; <tt>Integer</tt><sup>?</sup> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    
+<p>Compara este servicio con otro para ordenamiento</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  <p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>other</span>
+      
+      
+        <span class='type'>(<tt><span class='object_link'><a href="" title="Sanitarios::ServicioQuirurgico (class)">ServicioQuirurgico</a></span></tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'>
+<p>Otro servicio a comparar</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>Integer</tt>, <tt>nil</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'>
+<p>-1, 0, 1 o nil si no es comparable</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+  <p class="tag_title">See Also:</p>
+  <ul class="see">
+    
+      <li>Comparable</li>
+    
+  </ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+161
+162
+163
+164</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/sanitarios/servicio_quirurgico.rb', line 161</span>
+
+<span class='kw'>def</span> <span class='op'>&lt;=&gt;</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span>
+    <span class='kw'>return</span> <span class='kw'>nil</span> <span class='kw'>unless</span> <span class='id identifier rubyid_other'>other</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="" title="Sanitarios::ServicioQuirurgico (class)">ServicioQuirurgico</a></span></span><span class='rparen'>)</span>
+    <span class='ivar'>@precio_uso</span> <span class='op'>&lt;=&gt;</span> <span class='id identifier rubyid_other'>other</span><span class='period'>.</span><span class='id identifier rubyid_precio_uso'>precio_uso</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="==-instance_method">
   
     #<strong>==</strong>(other)  &#x21d2; <tt>Boolean</tt> 
   
@@ -1144,15 +1577,17 @@
       <pre class="lines">
 
 
-99
-100
-101</pre>
+103
+104
+105
+106</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/sanitarios/servicio_quirurgico.rb', line 99</span>
+      <pre class="code"><span class="info file"># File 'lib/sanitarios/servicio_quirurgico.rb', line 103</span>
 
 <span class='kw'>def</span> <span class='op'>==</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='rparen'>)</span>
-    <span class='ivar'>@id</span> <span class='op'>==</span> <span class='id identifier rubyid_other'>other</span><span class='period'>.</span><span class='id identifier rubyid_id'>id</span> <span class='op'>&amp;&amp;</span> <span class='ivar'>@nombre</span> <span class='op'>==</span> <span class='id identifier rubyid_other'>other</span><span class='period'>.</span><span class='id identifier rubyid_nombre'>nombre</span> <span class='op'>&amp;&amp;</span> <span class='ivar'>@quirofanos</span> <span class='op'>==</span> <span class='id identifier rubyid_other'>other</span><span class='period'>.</span><span class='id identifier rubyid_quirofanos'>quirofanos</span> <span class='op'>&amp;&amp;</span> <span class='ivar'>@personal</span> <span class='op'>=</span> <span class='id identifier rubyid_other'>other</span><span class='period'>.</span><span class='id identifier rubyid_personal'>personal</span>
+    <span class='kw'>return</span> <span class='kw'>false</span> <span class='kw'>unless</span> <span class='id identifier rubyid_other'>other</span> <span class='op'>!=</span> <span class='kw'>nil</span>
+    <span class='ivar'>@id</span> <span class='op'>==</span> <span class='id identifier rubyid_other'>other</span><span class='period'>.</span><span class='id identifier rubyid_id'>id</span> <span class='op'>&amp;&amp;</span> <span class='ivar'>@nombre</span> <span class='op'>==</span> <span class='id identifier rubyid_other'>other</span><span class='period'>.</span><span class='id identifier rubyid_nombre'>nombre</span> <span class='op'>&amp;&amp;</span> <span class='ivar'>@quirofanos</span> <span class='op'>==</span> <span class='id identifier rubyid_other'>other</span><span class='period'>.</span><span class='id identifier rubyid_quirofanos'>quirofanos</span> <span class='op'>&amp;&amp;</span> <span class='ivar'>@personal</span> <span class='op'>==</span> <span class='id identifier rubyid_other'>other</span><span class='period'>.</span><span class='id identifier rubyid_personal'>personal</span> <span class='op'>&amp;&amp;</span> <span class='ivar'>@precio_uso</span> <span class='op'>==</span> <span class='id identifier rubyid_other'>other</span><span class='period'>.</span><span class='id identifier rubyid_precio_uso'>precio_uso</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -1198,15 +1633,205 @@
       <pre class="lines">
 
 
-71
-72
-73</pre>
+75
+76
+77</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/sanitarios/servicio_quirurgico.rb', line 71</span>
+      <pre class="code"><span class="info file"># File 'lib/sanitarios/servicio_quirurgico.rb', line 75</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_cantidad_personal'>cantidad_personal</span>
     <span class='const'><span class='object_link'><a href="../Sanitarios.html" title="Sanitarios (module)">Sanitarios</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="Utiles.html" title="Sanitarios::Utiles (module)">Utiles</a></span></span><span class='period'>.</span><span class='id identifier rubyid_contar'><span class='object_link'><a href="Utiles.html#contar-class_method" title="Sanitarios::Utiles.contar (method)">contar</a></span></span><span class='lparen'>(</span><span class='ivar'>@personal</span><span class='rparen'>)</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="cantidad_personal_turno-instance_method">
+  
+    #<strong>cantidad_personal_turno</strong>(turno)  &#x21d2; <tt>Integer</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    
+<p>Determina la cantidad de personal de un turno específico</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  <p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>turno</span>
+      
+      
+        <span class='type'>(<tt>String</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'>
+<p>Turno a buscar</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>Integer</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'>
+<p>Cantidad de personal en ese turno</p>
+</div>
+      
+    </li>
+  
+</ul>
+<p class="tag_title">Raises:</p>
+<ul class="raise">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>TypeError</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'>
+<p>si turno no es un String</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/sanitarios/servicio_quirurgico.rb', line 128</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_cantidad_personal_turno'>cantidad_personal_turno</span><span class='lparen'>(</span><span class='id identifier rubyid_turno'>turno</span><span class='rparen'>)</span>
+    <span class='id identifier rubyid_raise'>raise</span> <span class='const'>TypeError</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>turno debe ser un String</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>unless</span> <span class='const'>String</span> <span class='op'>===</span> <span class='id identifier rubyid_turno'>turno</span>
+    <span class='id identifier rubyid_contador'>contador</span> <span class='op'>=</span> <span class='int'>0</span>
+    <span class='id identifier rubyid_i'>i</span> <span class='op'>=</span> <span class='int'>0</span>
+    <span class='kw'>while</span> <span class='ivar'>@personal</span><span class='lbracket'>[</span><span class='id identifier rubyid_i'>i</span><span class='rbracket'>]</span> <span class='op'>!=</span> <span class='kw'>nil</span>
+        <span class='kw'>if</span> <span class='ivar'>@personal</span><span class='lbracket'>[</span><span class='id identifier rubyid_i'>i</span><span class='rbracket'>]</span><span class='period'>.</span><span class='id identifier rubyid_turno'>turno</span> <span class='op'>==</span> <span class='id identifier rubyid_turno'>turno</span> <span class='op'>&amp;&amp;</span> <span class='lparen'>(</span><span class='const'><span class='object_link'><a href="Personal.html" title="Sanitarios::Personal (class)">Personal</a></span></span> <span class='op'>===</span> <span class='ivar'>@personal</span><span class='lbracket'>[</span><span class='id identifier rubyid_i'>i</span><span class='rbracket'>]</span><span class='rparen'>)</span>
+            <span class='id identifier rubyid_contador'>contador</span> <span class='op'>+=</span> <span class='int'>1</span>
+        <span class='kw'>end</span>
+        <span class='id identifier rubyid_i'>i</span> <span class='op'>+=</span> <span class='int'>1</span>
+    <span class='kw'>end</span>
+    <span class='id identifier rubyid_contador'>contador</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="estado_quirofanos-instance_method">
+  
+    #<strong>estado_quirofanos</strong>  &#x21d2; <tt>Array&lt;String&gt;</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    
+<p>Obtiene el estado de todos los quirófanos del servicio</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>Array&lt;String&gt;</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'>
+<p>Array con los estados de los quirófanos</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+144
+145
+146
+147
+148
+149
+150
+151
+152
+153
+154</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/sanitarios/servicio_quirurgico.rb', line 144</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_estado_quirofanos'>estado_quirofanos</span>
+    <span class='id identifier rubyid_estados'>estados</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='rbracket'>]</span>
+    <span class='id identifier rubyid_i'>i</span> <span class='op'>=</span> <span class='int'>0</span>
+    <span class='kw'>while</span> <span class='ivar'>@quirofanos</span><span class='lbracket'>[</span><span class='id identifier rubyid_i'>i</span><span class='rbracket'>]</span> <span class='op'>!=</span> <span class='kw'>nil</span>
+        <span class='kw'>if</span> <span class='const'><span class='object_link'><a href="Quirofano.html" title="Sanitarios::Quirofano (class)">Quirofano</a></span></span> <span class='op'>===</span> <span class='ivar'>@quirofanos</span><span class='lbracket'>[</span><span class='id identifier rubyid_i'>i</span><span class='rbracket'>]</span>
+            <span class='id identifier rubyid_estados'>estados</span> <span class='op'>&lt;&lt;</span> <span class='ivar'>@quirofanos</span><span class='lbracket'>[</span><span class='id identifier rubyid_i'>i</span><span class='rbracket'>]</span><span class='period'>.</span><span class='id identifier rubyid_estado'>estado</span>
+        <span class='kw'>end</span>
+        <span class='id identifier rubyid_i'>i</span> <span class='op'>+=</span> <span class='int'>1</span>
+    <span class='kw'>end</span>
+    <span class='id identifier rubyid_estados'>estados</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -1239,12 +1864,12 @@
       <pre class="lines">
 
 
-104
-105
-106</pre>
+109
+110
+111</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/sanitarios/servicio_quirurgico.rb', line 104</span>
+      <pre class="code"><span class="info file"># File 'lib/sanitarios/servicio_quirurgico.rb', line 109</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_metodo_inutil_publico'>metodo_inutil_publico</span>
     <span class='id identifier rubyid_puts'>puts</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Soy un metodo público</span><span class='tstring_end'>&quot;</span></span>
@@ -1293,12 +1918,12 @@
       <pre class="lines">
 
 
-64
-65
-66</pre>
+68
+69
+70</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/sanitarios/servicio_quirurgico.rb', line 64</span>
+      <pre class="code"><span class="info file"># File 'lib/sanitarios/servicio_quirurgico.rb', line 68</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_numero_quirofanos'>numero_quirofanos</span>
     <span class='const'><span class='object_link'><a href="../Sanitarios.html" title="Sanitarios (module)">Sanitarios</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="Utiles.html" title="Sanitarios::Utiles (module)">Utiles</a></span></span><span class='period'>.</span><span class='id identifier rubyid_contar'><span class='object_link'><a href="Utiles.html#contar-class_method" title="Sanitarios::Utiles.contar (method)">contar</a></span></span><span class='lparen'>(</span><span class='ivar'>@quirofanos</span><span class='rparen'>)</span>
@@ -1352,8 +1977,6 @@
       <pre class="lines">
 
 
-42
-43
 44
 45
 46
@@ -1369,10 +1992,14 @@
 56
 57
 58
-59</pre>
+59
+60
+61
+62
+63</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/sanitarios/servicio_quirurgico.rb', line 42</span>
+      <pre class="code"><span class="info file"># File 'lib/sanitarios/servicio_quirurgico.rb', line 44</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_to_s'>to_s</span>
     <span class='id identifier rubyid_resultado'>resultado</span> <span class='op'>=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>ServicioQuirurgico: </span><span class='embexpr_beg'>#{</span><span class='ivar'>@nombre</span><span class='embexpr_end'>}</span><span class='tstring_content'>, id=</span><span class='embexpr_beg'>#{</span><span class='ivar'>@id</span><span class='embexpr_end'>}</span><span class='tstring_content'>\n</span><span class='tstring_end'>&quot;</span></span>
@@ -1390,6 +2017,8 @@
         <span class='id identifier rubyid_resultado'>resultado</span> <span class='op'>+=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>- </span><span class='embexpr_beg'>#{</span><span class='ivar'>@personal</span><span class='lbracket'>[</span><span class='id identifier rubyid_j'>j</span><span class='rbracket'>]</span><span class='embexpr_end'>}</span><span class='tstring_content'>\n</span><span class='tstring_end'>&quot;</span></span>
         <span class='id identifier rubyid_j'>j</span> <span class='op'>+=</span> <span class='int'>1</span>
     <span class='kw'>end</span>
+
+    <span class='id identifier rubyid_resultado'>resultado</span> <span class='op'>+=</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Precio de uso: </span><span class='embexpr_beg'>#{</span><span class='ivar'>@precio_uso</span><span class='embexpr_end'>}</span><span class='tstring_end'>&quot;</span></span>
     <span class='id identifier rubyid_resultado'>resultado</span>
 <span class='kw'>end</span></pre>
     </td>
@@ -1402,7 +2031,7 @@
 </div>
 
       <div id="footer">
-  Generated on Wed Nov 19 20:51:31 2025 by
+  Generated on Thu Nov 27 12:48:14 2025 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.37 (ruby-3.2.0).
 </div>

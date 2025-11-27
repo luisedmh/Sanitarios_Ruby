@@ -79,7 +79,7 @@
   <dl>
     <dt>Defined in:</dt>
     <dd>lib/sanitarios.rb<span class="defines">,<br />
-  lib/sanitarios/otros.rb,<br /> lib/sanitarios/utiles.rb,<br /> lib/sanitarios/version.rb,<br /> lib/sanitarios/cirujano.rb,<br /> lib/sanitarios/personal.rb,<br /> lib/sanitarios/asistente.rb,<br /> lib/sanitarios/funcional.rb,<br /> lib/sanitarios/quirofano.rb,<br /> lib/sanitarios/constantes.rb,<br /> lib/sanitarios/bioseguridad.rb,<br /> lib/sanitarios/anestesiologo.rb,<br /> lib/sanitarios/servicio_quirurgico.rb</span>
+  lib/sanitarios/otros.rb,<br /> lib/sanitarios/utiles.rb,<br /> lib/sanitarios/version.rb,<br /> lib/sanitarios/cirujano.rb,<br /> lib/sanitarios/personal.rb,<br /> lib/sanitarios/asistente.rb,<br /> lib/sanitarios/funcional.rb,<br /> lib/sanitarios/quirofano.rb,<br /> lib/sanitarios/constantes.rb,<br /> lib/sanitarios/bioseguridad.rb,<br /> lib/sanitarios/anestesiologo.rb,<br /> lib/sanitarios/cirugia_mayor.rb,<br /> lib/sanitarios/cirugia_menor.rb,<br /> lib/sanitarios/servicio_quirurgico.rb</span>
 </dd>
   </dl>
   
@@ -93,7 +93,7 @@
     
   
     
-      <strong class="classes">Classes:</strong> <span class='object_link'><a href="Sanitarios/Anestesiologo.html" title="Sanitarios::Anestesiologo (class)">Anestesiologo</a></span>, <span class='object_link'><a href="Sanitarios/Asistente.html" title="Sanitarios::Asistente (class)">Asistente</a></span>, <span class='object_link'><a href="Sanitarios/Bioseguridad.html" title="Sanitarios::Bioseguridad (class)">Bioseguridad</a></span>, <span class='object_link'><a href="Sanitarios/Cirujano.html" title="Sanitarios::Cirujano (class)">Cirujano</a></span>, <span class='object_link'><a href="Sanitarios/Error.html" title="Sanitarios::Error (class)">Error</a></span>, <span class='object_link'><a href="Sanitarios/Funcional.html" title="Sanitarios::Funcional (class)">Funcional</a></span>, <span class='object_link'><a href="Sanitarios/Otros.html" title="Sanitarios::Otros (class)">Otros</a></span>, <span class='object_link'><a href="Sanitarios/Personal.html" title="Sanitarios::Personal (class)">Personal</a></span>, <span class='object_link'><a href="Sanitarios/Quirofano.html" title="Sanitarios::Quirofano (class)">Quirofano</a></span>, <span class='object_link'><a href="Sanitarios/ServicioQuirurgico.html" title="Sanitarios::ServicioQuirurgico (class)">ServicioQuirurgico</a></span>
+      <strong class="classes">Classes:</strong> <span class='object_link'><a href="Sanitarios/Anestesiologo.html" title="Sanitarios::Anestesiologo (class)">Anestesiologo</a></span>, <span class='object_link'><a href="Sanitarios/Asistente.html" title="Sanitarios::Asistente (class)">Asistente</a></span>, <span class='object_link'><a href="Sanitarios/Bioseguridad.html" title="Sanitarios::Bioseguridad (class)">Bioseguridad</a></span>, <span class='object_link'><a href="Sanitarios/CirugiaMayor.html" title="Sanitarios::CirugiaMayor (class)">CirugiaMayor</a></span>, <span class='object_link'><a href="Sanitarios/CirugiaMenor.html" title="Sanitarios::CirugiaMenor (class)">CirugiaMenor</a></span>, <span class='object_link'><a href="Sanitarios/Cirujano.html" title="Sanitarios::Cirujano (class)">Cirujano</a></span>, <span class='object_link'><a href="Sanitarios/Error.html" title="Sanitarios::Error (class)">Error</a></span>, <span class='object_link'><a href="Sanitarios/Funcional.html" title="Sanitarios::Funcional (class)">Funcional</a></span>, <span class='object_link'><a href="Sanitarios/Otros.html" title="Sanitarios::Otros (class)">Otros</a></span>, <span class='object_link'><a href="Sanitarios/Personal.html" title="Sanitarios::Personal (class)">Personal</a></span>, <span class='object_link'><a href="Sanitarios/Quirofano.html" title="Sanitarios::Quirofano (class)">Quirofano</a></span>, <span class='object_link'><a href="Sanitarios/ServicioQuirurgico.html" title="Sanitarios::ServicioQuirurgico (class)">ServicioQuirurgico</a></span>
     
   
 </p>
@@ -120,12 +120,452 @@
 
 
 
+  
+    <h2>
+      Class Method Summary
+      <small><a href="#" class="summary_toggle">collapse</a></small>
+    </h2>
 
+    <ul class="summary">
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#fusionar_servicios-class_method" title="fusionar_servicios (class method)">.<strong>fusionar_servicios</strong>(servicio1, servicio2)  &#x21d2; ServicioQuirurgico </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+<p>Fusiona dos servicios quirúrgicos.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#total_personal_servicios-class_method" title="total_personal_servicios (class method)">.<strong>total_personal_servicios</strong>(servicios)  &#x21d2; Integer </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+<p>Calcula la cantidad total de personal de un conjunto de servicios.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#total_quirofanos_servicios-class_method" title="total_quirofanos_servicios (class method)">.<strong>total_quirofanos_servicios</strong>(servicios)  &#x21d2; Integer </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+<p>Calcula el número total de quirófanos de un conjunto de servicios.</p>
+</div></span>
+  
+</li>
+
+      
+    </ul>
+  
+
+
+
+  <div id="class_method_details" class="method_details_list">
+    <h2>Class Method Details</h2>
+
+    
+      <div class="method_details first">
+  <h3 class="signature first" id="fusionar_servicios-class_method">
+  
+    .<strong>fusionar_servicios</strong>(servicio1, servicio2)  &#x21d2; <tt><span class='object_link'><a href="Sanitarios/ServicioQuirurgico.html" title="Sanitarios::ServicioQuirurgico (class)">ServicioQuirurgico</a></span></tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    
+<p>Fusiona dos servicios quirúrgicos</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  <p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>servicio1</span>
+      
+      
+        <span class='type'>(<tt><span class='object_link'><a href="Sanitarios/ServicioQuirurgico.html" title="Sanitarios::ServicioQuirurgico (class)">ServicioQuirurgico</a></span></tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'>
+<p>Primer servicio a fusionar</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
+        <span class='name'>servicio2</span>
+      
+      
+        <span class='type'>(<tt><span class='object_link'><a href="Sanitarios/ServicioQuirurgico.html" title="Sanitarios::ServicioQuirurgico (class)">ServicioQuirurgico</a></span></tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'>
+<p>Segundo servicio a fusionar</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt><span class='object_link'><a href="Sanitarios/ServicioQuirurgico.html" title="Sanitarios::ServicioQuirurgico (class)">ServicioQuirurgico</a></span></tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'>
+<p>Nuevo servicio fusionado</p>
+</div>
+      
+    </li>
+  
+</ul>
+<p class="tag_title">Raises:</p>
+<ul class="raise">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>TypeError</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'>
+<p>si alguno de los parámetros no es un ServicioQuirurgico</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+66
+67
+68
+69</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/sanitarios.rb', line 66</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_fusionar_servicios'>fusionar_servicios</span><span class='lparen'>(</span><span class='id identifier rubyid_servicio1'>servicio1</span><span class='comma'>,</span> <span class='id identifier rubyid_servicio2'>servicio2</span><span class='rparen'>)</span>
+	<span class='id identifier rubyid_raise'>raise</span> <span class='const'>TypeError</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Ambos parámetros deben ser servicios quirúrgicos</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>unless</span> <span class='const'><span class='object_link'><a href="Sanitarios/ServicioQuirurgico.html" title="Sanitarios::ServicioQuirurgico (class)">ServicioQuirurgico</a></span></span> <span class='op'>===</span> <span class='id identifier rubyid_servicio1'>servicio1</span> <span class='op'>&amp;&amp;</span> <span class='const'><span class='object_link'><a href="Sanitarios/ServicioQuirurgico.html" title="Sanitarios::ServicioQuirurgico (class)">ServicioQuirurgico</a></span></span> <span class='op'>===</span> <span class='id identifier rubyid_servicio2'>servicio2</span>
+	<span class='id identifier rubyid_servicio1'>servicio1</span> <span class='op'>+</span> <span class='id identifier rubyid_servicio2'>servicio2</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="total_personal_servicios-class_method">
+  
+    .<strong>total_personal_servicios</strong>(servicios)  &#x21d2; <tt>Integer</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    
+<p>Calcula la cantidad total de personal de un conjunto de servicios</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  <p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>servicios</span>
+      
+      
+        <span class='type'>(<tt>Array&lt;<span class='object_link'><a href="Sanitarios/ServicioQuirurgico.html" title="Sanitarios::ServicioQuirurgico (class)">ServicioQuirurgico</a></span>&gt;</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'>
+<p>Array de servicios quirúrgicos</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>Integer</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'>
+<p>Cantidad total de personal</p>
+</div>
+      
+    </li>
+  
+</ul>
+<p class="tag_title">Raises:</p>
+<ul class="raise">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>TypeError</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'>
+<p>si servicios no es un Array</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/sanitarios.rb', line 45</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_total_personal_servicios'>total_personal_servicios</span><span class='lparen'>(</span><span class='id identifier rubyid_servicios'>servicios</span><span class='rparen'>)</span>
+    <span class='id identifier rubyid_raise'>raise</span> <span class='const'>TypeError</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>servicios debe ser un Array</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>unless</span> <span class='const'>Array</span> <span class='op'>===</span> <span class='id identifier rubyid_servicios'>servicios</span>
+    
+    <span class='id identifier rubyid_total'>total</span> <span class='op'>=</span> <span class='int'>0</span>
+    <span class='id identifier rubyid_i'>i</span> <span class='op'>=</span> <span class='int'>0</span>
+    <span class='kw'>while</span> <span class='id identifier rubyid_servicios'>servicios</span><span class='lbracket'>[</span><span class='id identifier rubyid_i'>i</span><span class='rbracket'>]</span> <span class='op'>!=</span> <span class='kw'>nil</span>
+        <span class='id identifier rubyid_servicio'>servicio</span> <span class='op'>=</span> <span class='id identifier rubyid_servicios'>servicios</span><span class='lbracket'>[</span><span class='id identifier rubyid_i'>i</span><span class='rbracket'>]</span>
+        <span class='kw'>if</span> <span class='const'><span class='object_link'><a href="Sanitarios/ServicioQuirurgico.html" title="Sanitarios::ServicioQuirurgico (class)">ServicioQuirurgico</a></span></span> <span class='op'>===</span> <span class='id identifier rubyid_servicio'>servicio</span>
+            <span class='id identifier rubyid_total'>total</span> <span class='op'>+=</span> <span class='id identifier rubyid_servicio'>servicio</span><span class='period'>.</span><span class='id identifier rubyid_cantidad_personal'>cantidad_personal</span>
+        <span class='kw'>end</span>
+        <span class='id identifier rubyid_i'>i</span> <span class='op'>+=</span> <span class='int'>1</span>
+    <span class='kw'>end</span>
+    <span class='id identifier rubyid_total'>total</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="total_quirofanos_servicios-class_method">
+  
+    .<strong>total_quirofanos_servicios</strong>(servicios)  &#x21d2; <tt>Integer</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    
+<p>Calcula el número total de quirófanos de un conjunto de servicios</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  <p class="tag_title">Parameters:</p>
+<ul class="param">
+  
+    <li>
+      
+        <span class='name'>servicios</span>
+      
+      
+        <span class='type'>(<tt>Array&lt;<span class='object_link'><a href="Sanitarios/ServicioQuirurgico.html" title="Sanitarios::ServicioQuirurgico (class)">ServicioQuirurgico</a></span>&gt;</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'>
+<p>Array de servicios quirúrgicos</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>Integer</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'>
+<p>Número total de quirófanos</p>
+</div>
+      
+    </li>
+  
+</ul>
+<p class="tag_title">Raises:</p>
+<ul class="raise">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>TypeError</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'>
+<p>si servicios no es un Array</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/sanitarios.rb', line 26</span>
+
+<span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_total_quirofanos_servicios'>total_quirofanos_servicios</span><span class='lparen'>(</span><span class='id identifier rubyid_servicios'>servicios</span><span class='rparen'>)</span>
+    <span class='id identifier rubyid_raise'>raise</span> <span class='const'>TypeError</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>servicios debe ser un Array</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>unless</span> <span class='const'>Array</span> <span class='op'>===</span> <span class='id identifier rubyid_servicios'>servicios</span>
+    
+    <span class='id identifier rubyid_total'>total</span> <span class='op'>=</span> <span class='int'>0</span>
+    <span class='id identifier rubyid_i'>i</span> <span class='op'>=</span> <span class='int'>0</span>
+    <span class='kw'>while</span> <span class='id identifier rubyid_servicios'>servicios</span><span class='lbracket'>[</span><span class='id identifier rubyid_i'>i</span><span class='rbracket'>]</span> <span class='op'>!=</span> <span class='kw'>nil</span>
+        <span class='kw'>if</span> <span class='const'><span class='object_link'><a href="Sanitarios/ServicioQuirurgico.html" title="Sanitarios::ServicioQuirurgico (class)">ServicioQuirurgico</a></span></span> <span class='op'>===</span> <span class='id identifier rubyid_servicios'>servicios</span><span class='lbracket'>[</span><span class='id identifier rubyid_i'>i</span><span class='rbracket'>]</span>
+            <span class='id identifier rubyid_total'>total</span> <span class='op'>+=</span> <span class='id identifier rubyid_servicios'>servicios</span><span class='lbracket'>[</span><span class='id identifier rubyid_i'>i</span><span class='rbracket'>]</span><span class='period'>.</span><span class='id identifier rubyid_numero_quirofanos'>numero_quirofanos</span>
+        <span class='kw'>end</span>
+        <span class='id identifier rubyid_i'>i</span> <span class='op'>+=</span> <span class='int'>1</span>
+    <span class='kw'>end</span>
+    <span class='id identifier rubyid_total'>total</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+  </div>
 
 </div>
 
       <div id="footer">
-  Generated on Wed Nov 19 20:51:30 2025 by
+  Generated on Thu Nov 27 12:48:13 2025 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.37 (ruby-3.2.0).
 </div>
