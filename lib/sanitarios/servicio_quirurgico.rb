@@ -151,7 +151,7 @@ module Sanitarios
         end
 
         def +(other)
-            raise TypeError, "Solo se pueden fusionar servicios quirúrgicos" unless other.is_a?(ServicioQuirurgico)
+            raise TypeError, "Solo se pueden fusionar servicios quirúrgicos" unless ServicioQuirurgico === other
             
             nuevo_id = @id + other.id
             
