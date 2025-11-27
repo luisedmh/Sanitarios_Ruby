@@ -88,21 +88,23 @@ class CirugiaMayotTest < Test::Unit::TestCase
     end
 
     def test_fusion_cirugia_menor_operador
-    q1 = Sanitarios::Quirofano.new(1, "disponible", ["Cirujano"])
-    q2 = Sanitarios::Quirofano.new(2, "ocupado", ["Anestesiologo"])
-    
-    p1 = Sanitarios::Personal.new(1, "Dr. A", "Mañana")
-    p2 = Sanitarios::Personal.new(2, "Dr. B", "Tarde")
-    
-    cm1 = Sanitarios::CirugiaMenor.new(1, "Cirugía Menor A", [q1], [p1], 500.0, 1, 2)
-    cm2 = Sanitarios::CirugiaMenor.new(2, "Cirugía Menor B", [q2], [p2], 800.0, 1, 2)
-    
-    fusionado = cm1 + cm2
-    
-    assert_equal(3, fusionado.id)
-    assert_equal("Cirugía Menor A + Cirugía Menor B", fusionado.nombre)
-    assert_equal(2, fusionado.numero_quirofanos)
-    assert_equal(2, fusionado.cantidad_personal)
-    assert_equal(650.0, fusionado.precio_uso)
-end
+        q1 = Sanitarios::Quirofano.new(1, "disponible", ["Cirujano"])
+        q2 = Sanitarios::Quirofano.new(2, "ocupado", ["Anestesiologo"])
+        
+        p1 = Sanitarios::Personal.new(1, "Dr. A", "Mañana")
+        p2 = Sanitarios::Personal.new(2, "Dr. B", "Tarde")
+        
+        cm1 = Sanitarios::CirugiaMenor.new(1, "Cirugía Menor A", [q1], [p1], 500.0, 1, 2)
+        cm2 = Sanitarios::CirugiaMenor.new(2, "Cirugía Menor B", [q2], [p2], 800.0, 1, 2)
+        
+        fusionado = cm1 + cm2
+        
+        assert_equal(3, fusionado.id)
+        assert_equal("Cirugía Menor A + Cirugía Menor B", fusionado.nombre)
+        assert_equal(2, fusionado.numero_quirofanos)
+        assert_equal(2, fusionado.cantidad_personal)
+        assert_equal(650.0, fusionado.precio_uso)
+        assert_equal(2, fusionado.numero_sistemas_anestesia_local)
+        assert_equal(4, fusionado.numero_monitores_simples)
+    end
 end
