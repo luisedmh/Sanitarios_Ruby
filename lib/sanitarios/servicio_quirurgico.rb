@@ -120,6 +120,11 @@ module Sanitarios
             puts "Soy un metodo protegido"
         end
 
+        # Determina la cantidad de personal de un turno específico
+        #
+        # @param turno [String] Turno a buscar
+        # @return [Integer] Cantidad de personal en ese turno
+        # @raise [TypeError] si turno no es un String
         def cantidad_personal_turno(turno)
             raise TypeError, "turno debe ser un String" unless String === turno
             contador = 0
@@ -133,6 +138,9 @@ module Sanitarios
             contador
         end
 
+        # Obtiene el estado de todos los quirófanos del servicio
+        #
+        # @return [Array<String>] Array con los estados de los quirófanos
         def estado_quirofanos
             estados = []
             i = 0
@@ -145,11 +153,21 @@ module Sanitarios
             estados
         end
 
+        # Compara este servicio con otro para ordenamiento
+        #
+        # @param other [ServicioQuirurgico] Otro servicio a comparar
+        # @return [Integer, nil] -1, 0, 1 o nil si no es comparable
+        # @see Comparable
         def <=>(other)
             return nil unless other.is_a?(ServicioQuirurgico)
             @precio_uso <=> other.precio_uso
         end
 
+        # Fusiona este servicio con otro servicio quirúrgico
+        #
+        # @param other [ServicioQuirurgico] Otro servicio a fusionar
+        # @return [ServicioQuirurgico] Nuevo servicio fusionado
+        # @raise [TypeError] si other no es un ServicioQuirurgico
         def +(other)
             raise TypeError, "Solo se pueden fusionar servicios quirúrgicos" unless ServicioQuirurgico === other
             

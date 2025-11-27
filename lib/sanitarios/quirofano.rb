@@ -64,21 +64,38 @@ module Sanitarios
         end
 
 
+        # Setter para el equipo médico del quirófano
+        #
+        # @param nuevo_equipo [Array<String>] Nuevo equipo médico
+        # @raise [TypeError] si nuevo_equipo no es un Array
         def equipo_medico=(nuevo_equipo)
             raise TypeError, "equipo_medico debe ser un Array" unless Array === nuevo_equipo
             @equipo_medico = nuevo_equipo
         end
 
+        # Agrega un elemento al equipo médico del quirófano
+        #
+        # @param elemento [String] Elemento a agregar al equipo médico
+        # @raise [TypeError] si elemento no es un String
         def agregar_equipo(elemento)
             raise TypeError, "elemento debe ser un String" unless String === elemento
             @equipo_medico << elemento
         end
         
+        # Crea y almacena un nuevo equipo médico para el quirófano
+        #
+        # @param equipo [Array<String>] Nuevo equipo médico
+        # @raise [TypeError] si equipo no es un Array
         def crear_equipo_medico(equipo)
             raise TypeError, "equipo debe ser un Array" unless Array === equipo
             @equipo_medico = equipo
         end
 
+        # Compara este quirófano con otro para ordenamiento
+        #
+        # @param other [Quirofano] Otro quirófano a comparar
+        # @return [Integer, nil] -1, 0, 1 o nil si no es comparable
+        # @see Comparable
         def <=>(other)
             return nil unless Quirofano === other
             Utiles::contar(@equipo_medico) <=> Utiles::contar(other.equipo_medico)

@@ -18,6 +18,11 @@ require_relative "sanitarios/cirugia_mayor.rb"
 module Sanitarios
   	class Error < StandardError; end
 
+   	# Calcula el número total de quirófanos de un conjunto de servicios
+    #
+    # @param servicios [Array<ServicioQuirurgico>] Array de servicios quirúrgicos
+    # @return [Integer] Número total de quirófanos
+    # @raise [TypeError] si servicios no es un Array
    	def self.total_quirofanos_servicios(servicios)
         raise TypeError, "servicios debe ser un Array" unless Array === servicios
         
@@ -32,6 +37,11 @@ module Sanitarios
         total
     end
 
+    # Calcula la cantidad total de personal de un conjunto de servicios
+    #
+    # @param servicios [Array<ServicioQuirurgico>] Array de servicios quirúrgicos
+    # @return [Integer] Cantidad total de personal
+    # @raise [TypeError] si servicios no es un Array
 	def self.total_personal_servicios(servicios)
         raise TypeError, "servicios debe ser un Array" unless Array === servicios
         
@@ -47,6 +57,12 @@ module Sanitarios
         total
     end
 
+    # Fusiona dos servicios quirúrgicos
+    #
+    # @param servicio1 [ServicioQuirurgico] Primer servicio a fusionar
+    # @param servicio2 [ServicioQuirurgico] Segundo servicio a fusionar
+    # @return [ServicioQuirurgico] Nuevo servicio fusionado
+    # @raise [TypeError] si alguno de los parámetros no es un ServicioQuirurgico
 	def self.fusionar_servicios(servicio1, servicio2)
 		raise TypeError, "Ambos parámetros deben ser servicios quirúrgicos" unless ServicioQuirurgico === servicio1 && ServicioQuirurgico === servicio2
 		servicio1 + servicio2

@@ -1,8 +1,27 @@
 module Sanitarios
+    # Clase que representa un servicio de cirugía mayor
+    # Hereda de ServicioQuirurgico
+    #
+    # @attr_reader [Integer] numero_sistemas_avanzados_anestesia_general Número de sistemas de anestesia general
+    # @attr_reader [Integer] numero_monitores_multiparametro Número de monitores multiparámetro
+    # @attr_reader [Integer] numero_equipos_reanimacion Número de equipos de reanimación
+    # @attr_reader [Integer] numero_ventiladores_mecanicos Número de ventiladores mecánicos
     class CirugiaMayor < ServicioQuirurgico
 
         attr_reader :numero_sistemas_avanzados_anestesia_general, :numero_monitores_multiparametro, :numero_equipos_reanimacion, :numero_ventiladores_mecanicos
 
+        # Inicializa un servicio de cirugía mayor
+        #
+        # @param id [Integer] Identificador
+        # @param nombre [String] Nombre del servicio
+        # @param quirofanos [Array<Quirofano>] Quirófanos del servicio
+        # @param personal [Array<Personal>] Personal del servicio
+        # @param precio_uso [Float] Precio de uso del servicio
+        # @param numero_sistemas_avanzados_anestesia_general [Integer] Número de sistemas de anestesia general
+        # @param numero_monitores_multiparametro [Integer] Número de monitores multiparámetro
+        # @param numero_equipos_reanimacion [Integer] Número de equipos de reanimación
+        # @param numero_ventiladores_mecanicos [Integer] Número de ventiladores mecánicos
+        # @raise [TypeError] si algún parámetro no es del tipo esperado
         def initialize(id, nombre, quirofanos = [], personal = [], precio_uso, numero_sistemas_avanzados_anestesia_general, numero_monitores_multiparametro, numero_equipos_reanimacion, numero_ventiladores_mecanicos)
             raise TypeError, "numero de sistemas avanzados debe ser un Entero" unless Integer === numero_sistemas_avanzados_anestesia_general
             raise TypeError, "numero de monitores multiparametro debe ser un Entero" unless Integer === numero_monitores_multiparametro
@@ -17,6 +36,9 @@ module Sanitarios
             @numero_ventiladores_mecanicos = numero_ventiladores_mecanicos
         end
 
+        # Devuelve la representación en cadena del servicio de cirugía mayor
+        #
+        # @return [String] Información completa del servicio
         def to_s
             resultado = super
             resultado += "Numero de sistemas avanzados de anestesia general: #{@numero_sistemas_avanzados_anestesia_general}\n"
@@ -26,6 +48,11 @@ module Sanitarios
             resultado
         end
 
+        # Fusiona dos servicios de cirugía mayor
+        #
+        # @param other [CirugiaMayor] Otro servicio de cirugía mayor a fusionar
+        # @return [CirugiaMayor] Nuevo servicio fusionado
+        # @raise [TypeError] si other no es un CirugiaMayor
         def +(other)
             return super unless CirugiaMayor === other
             

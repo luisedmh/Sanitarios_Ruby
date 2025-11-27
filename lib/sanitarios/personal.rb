@@ -59,6 +59,13 @@ module Sanitarios
             @id == other.id && @nombre == other.nombre && @turno == other.turno
         end
 
+        # ... (el resto del código se mantiene igual)
+
+        # Compara este personal con otro para ordenamiento
+        #
+        # @param other [Personal] Otro personal a comparar
+        # @return [Integer, nil] -1, 0, 1 o nil si no es comparable
+        # @see Comparable
         def <=>(other)
             return nil unless other.is_a?(Personal)
             @id <=> other.id

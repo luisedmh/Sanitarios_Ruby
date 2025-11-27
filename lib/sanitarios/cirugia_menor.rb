@@ -1,7 +1,23 @@
 module Sanitarios
+    # Clase que representa un servicio de cirugía menor
+    # Hereda de ServicioQuirurgico
+    #
+    # @attr_reader [Integer] numero_sistemas_anestesia_local Número de sistemas de anestesia local
+    # @attr_reader [Integer] numero_monitores_simples Número de monitores simples
     class CirugiaMenor < ServicioQuirurgico
 
         attr_reader :numero_sistemas_anestesia_local, :numero_monitores_simples
+        
+        # Inicializa un servicio de cirugía menor
+        #
+        # @param id [Integer] Identificador
+        # @param nombre [String] Nombre del servicio
+        # @param quirofanos [Array<Quirofano>] Quirófanos del servicio
+        # @param personal [Array<Personal>] Personal del servicio
+        # @param precio_uso [Float] Precio de uso del servicio
+        # @param numero_sistemas_anestesia_local [Integer] Número de sistemas de anestesia local
+        # @param numero_monitores_simples [Integer] Número de monitores simples
+        # @raise [TypeError] si algún parámetro no es del tipo esperado
         def initialize(id, nombre, quirofanos = [], personal = [], precio_uso, numero_sistemas_anestesia_local, numero_monitores_simples)
             raise TypeError, "numero de sistemas de anestesia local debe ser un Entero" unless Integer === numero_sistemas_anestesia_local
             raise TypeError, "numero de monitores simples debe ser un Entero" unless Integer === numero_monitores_simples
@@ -11,6 +27,9 @@ module Sanitarios
             @numero_monitores_simples = numero_monitores_simples
         end
 
+        # Devuelve la representación en cadena del servicio de cirugía menor
+        #
+        # @return [String] Información completa del servicio
         def to_s
             resultado = super
             resultado += "Numero de sistemas anestesia local: #{@numero_sistemas_anestesia_local}\n"
@@ -18,6 +37,11 @@ module Sanitarios
             resultado
         end
 
+        # Fusiona dos servicios de cirugía menor
+        #
+        # @param other [CirugiaMenor] Otro servicio de cirugía menor a fusionar
+        # @return [CirugiaMenor] Nuevo servicio fusionado
+        # @raise [TypeError] si other no es un CirugiaMenor
         def +(other)
             return super unless CirugiaMenor === other
             
