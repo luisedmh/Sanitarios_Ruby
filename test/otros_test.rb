@@ -96,4 +96,23 @@ class OtrosTest < Test::Unit::TestCase
         assert(o1 <= o4)
         assert(o1 >= o4)
     end
+
+    def test_polimorfismo_igualdad_otros
+        personal_base = Sanitarios::Personal.new(1, "Enf. Rodríguez", "Noche")
+        otros1 = Sanitarios::Otros.new(1, "Enf. Rodríguez", "Noche", "enfermero cirulante")
+        otros2 = Sanitarios::Otros.new(1, "Enf. Rodríguez", "Noche", "residente")
+        otros_mismo = Sanitarios::Otros.new(1, "Enf. Rodríguez", "Noche", "enfermero cirulante")
+        anestesiologo = Sanitarios::Anestesiologo.new(1, "Enf. Rodríguez", "Noche", "monitorizacion")
+        
+        assert(otros1 == personal_base)
+        assert(otros1 == otros_mismo)
+        refute(otros1 == otros2)
+        assert(otros1 == anestesiologo)
+        
+        assert_respond_to(otros1, :==)
+        assert_respond_to(otros2, :==)
+        assert_respond_to(personal_base, :==)
+        assert_respond_to(otros_mismo, :==)
+        assert_respond_to(anestesiologo, :==)
+    end
 end
