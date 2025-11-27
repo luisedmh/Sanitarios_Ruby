@@ -19,6 +19,14 @@ class CirugiaMayotTest < Test::Unit::TestCase
         assert_equal(2, @cirugia_menor1.numero_monitores_simples)
     end
 
+    def test_herencia
+        assert(@cirugia_menor1.is_a?(Sanitarios::CirugiaMenor))
+        assert(@cirugia_menor1.is_a?(Sanitarios::ServicioQuirurgico))
+        assert(@cirugia_menor1.is_a?(Object))
+        assert(@cirugia_menor1.is_a?(BasicObject))
+        assert(@cirugia_menor1.is_a?(Comparable))
+    end
+
     def test_getters
         assert_equal(1, @cirugia_menor1.id)
         assert_equal("quirurgica", @cirugia_menor1.nombre)

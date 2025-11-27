@@ -38,6 +38,7 @@ class OtrosTest < Test::Unit::TestCase
         assert(@otros.is_a?(Sanitarios::Personal))
         assert(@otros.is_a?(Object))
         assert(@otros.is_a?(BasicObject))
+        assert(@otros.is_a?(Comparable))
     end
 
     def test_to_s

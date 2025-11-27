@@ -43,6 +43,7 @@ class BioseguridadTest < Test::Unit::TestCase
         assert(@bioseguridad.is_a?(Sanitarios::Quirofano))
         assert(@bioseguridad.is_a?(Object))
         assert(@bioseguridad.is_a?(BasicObject))
+        assert(@bioseguridad.is_a?(Comparable))
     end
 
     def test_to_s

@@ -39,6 +39,7 @@ class CirujanoTest < Test::Unit::TestCase
         assert(@cirujano.is_a?(Sanitarios::Personal))
         assert(@cirujano.is_a?(Object))
         assert(@cirujano.is_a?(BasicObject))
+        assert(@cirujano.is_a?(Comparable))
     end
 
     def test_to_s

@@ -37,6 +37,7 @@ class CirugiaMayorTest < Test::Unit::TestCase
         assert(@cirugia_mayor1.is_a?(Sanitarios::ServicioQuirurgico))
         assert(@cirugia_mayor1.is_a?(Object))
         assert(@cirugia_mayor1.is_a?(BasicObject))
+        assert(@cirugia_mayor1.is_a?(Comparable))
     end
 
     def test_to_s

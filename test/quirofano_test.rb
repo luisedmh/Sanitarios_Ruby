@@ -61,6 +61,7 @@ class QuirofanoTest < Test::Unit::TestCase
         assert(@quirofano.is_a?(Sanitarios::Quirofano))
         assert(@quirofano.is_a?(Object))
         assert(@quirofano.is_a?(BasicObject))
+        assert(@quirofano.is_a?(Comparable))
     end
 
     def test_to_s

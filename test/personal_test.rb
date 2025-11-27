@@ -58,6 +58,7 @@ class PersonalTest < Test::Unit::TestCase
         assert(@personal.is_a?(Sanitarios::Personal))
         assert(@personal.is_a?(Object))
         assert(@personal.is_a?(BasicObject))
+        assert(@personal.is_a?(Comparable))
     end
 
     def test_to_s

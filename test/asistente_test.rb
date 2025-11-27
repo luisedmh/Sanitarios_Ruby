@@ -39,6 +39,7 @@ class AsistenteTest < Test::Unit::TestCase
         assert(@asistente.is_a?(Sanitarios::Personal))
         assert(@asistente.is_a?(Object))
         assert(@asistente.is_a?(BasicObject))
+        assert(@asistente.is_a?(Comparable))
     end
 
     def test_to_s

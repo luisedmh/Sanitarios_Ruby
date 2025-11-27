@@ -39,6 +39,7 @@ class AnestesiologoTest < Test::Unit::TestCase
         assert(@anestesiologo.is_a?(Sanitarios::Personal))
         assert(@anestesiologo.is_a?(Object))
         assert(@anestesiologo.is_a?(BasicObject))
+        assert(@anestesiologo.is_a?(Comparable))
     end
 
     def test_to_s

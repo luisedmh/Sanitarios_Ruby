@@ -34,6 +34,7 @@ class ServicioQuirurgicoTest < Test::Unit::TestCase
         assert(@servicio1.is_a?(Sanitarios::ServicioQuirurgico))
         assert(@servicio1.is_a?(Object))
         assert(@servicio1.is_a?(BasicObject))
+        assert(@servicio1.is_a?(Comparable))
     end
 
     def test_metodos_existentes_instancia

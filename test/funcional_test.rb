@@ -43,6 +43,7 @@ class FuncionalTest < Test::Unit::TestCase
         assert(@funcional.is_a?(Sanitarios::Quirofano))
         assert(@funcional.is_a?(Object))
         assert(@funcional.is_a?(BasicObject))
+        assert(@funcional.is_a?(Comparable))
     end
 
     def test_to_s
