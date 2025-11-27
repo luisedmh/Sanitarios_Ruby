@@ -107,4 +107,24 @@ class CirugiaMayotTest < Test::Unit::TestCase
         assert_equal(2, fusionado.numero_sistemas_anestesia_local)
         assert_equal(4, fusionado.numero_monitores_simples)
     end
+
+    def test_polimorfismo
+        cm1 = Sanitarios::CirugiaMayor.new(1, "quirurgica", ["Q1", "Q2"], ["Cirujano", "Anestesiologo"], 500.0, 1, 2, 3, 4)
+        cm2 = Sanitarios::CirugiaMenor.new(1, "quirurgica", [], ["Anestesiologo"], 500.0, 1, 2)
+        cm3 = Sanitarios::CirugiaMenor.new(1, "Mayor A", [], [], 1000.0, 1, 2)
+        s = Sanitarios::ServicioQuirurgico.new(1, "Mayor A", [], [], 1000.0)
+
+        assert_respond_to(cm1, :+)
+        assert_respond_to(cm2, :+)
+        assert_respond_to(cm3, :+)
+        assert_respond_to(s, :+)
+
+        fusion1 = cm2 + cm1
+        fusion2 = cm2 + cm3
+        fusion3 = cm2 + s
+
+        assert(fusion1.is_a?(Sanitarios::ServicioQuirurgico))
+        assert(fusion2.is_a?(Sanitarios::CirugiaMenor))
+        assert(fusion3.is_a?(Sanitarios::ServicioQuirurgico))
+    end
 end
