@@ -94,5 +94,24 @@ class CirujanoTest < Test::Unit::TestCase
         assert(c1 <= c4)
         assert(c1 >= c4)
     end
+
+    def test_polimorfismo_igualdad_cirujano
+        personal_base = Sanitarios::Personal.new(1, "Dr. García", "Mañana")
+        cirujano1 = Sanitarios::Cirujano.new(1, "Dr. García", "Mañana", "General")
+        cirujano2 = Sanitarios::Cirujano.new(1, "Dr. García", "Mañana", "Cardiovascular")
+        cirujano_mismo = Sanitarios::Cirujano.new(1, "Dr. García", "Mañana", "General")
+        otros = Sanitarios::Otros.new(1, "Dr. García", "Mañana", "residente")
+        
+        assert(cirujano1 == personal_base)
+        assert(cirujano1 == cirujano_mismo)
+        refute(cirujano1 == cirujano2)
+        assert(cirujano1 == otros)
+        
+        assert_respond_to(cirujano1, :==)
+        assert_respond_to(personal_base, :==)
+        assert_respond_to(cirujano2, :==)
+        assert_respond_to(cirujano_mismo, :==)
+        assert_respond_to(otros, :==)
+    end
 end
 
