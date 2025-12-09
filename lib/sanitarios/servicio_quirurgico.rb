@@ -205,6 +205,15 @@ module Sanitarios
             
             ServicioQuirurgico.new(nuevo_id, nuevo_nombre, nuevos_quirofanos, nuevo_personal, nuevo_precio)
         end
+
+        def disponibilidad_personal_quirofano
+
+            total_personal = @personal.select { |p| p.is_a?(Personal) }.count.to_f
+            
+            total_quirofanos = @quirofanos.count { |q| q.is_a?(Quirofano) }.to_f
+            
+            total_quirofanos.zero? ? 0.0 : total_personal / total_quirofanos
+        end
                     
 
         protected :metodo_inutil_protegido
