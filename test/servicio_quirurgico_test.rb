@@ -176,4 +176,17 @@ class ServicioQuirurgicoTest < Test::Unit::TestCase
         assert_equal(1, servicio1.numero_quirofanos)
         assert_equal(1, servicio2.numero_quirofanos)
     end
+
+    def test_disponibilidad_personal_quirofano_calculo_basico
+        quirofanos = ["Q1", "Q2"]
+        personal = ["P1", "P2", "P3"]
+        
+        servicio = Sanitarios::ServicioQuirurgico.new(100, "Test Funcional", quirofanos, personal, 1000.0)
+        
+        resultado = servicio.disponibilidad_personal_quirofano
+        assert_equal(1.5, resultado) 
+        assert_equal(quirofanos, servicio.quirofanos)
+        assert_equal(personal, servicio.personal)
+    end
+
 end

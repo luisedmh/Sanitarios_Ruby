@@ -207,11 +207,8 @@ module Sanitarios
         end
 
         def disponibilidad_personal_quirofano
-
-            total_personal = @personal.select { |p| p.is_a?(Personal) }.count.to_f
-            
-            total_quirofanos = @quirofanos.count { |q| q.is_a?(Quirofano) }.to_f
-            
+            total_personal = @personal.count.to_f
+            total_quirofanos = @quirofanos.count.to_f
             total_quirofanos.zero? ? 0.0 : total_personal / total_quirofanos
         end
                     
