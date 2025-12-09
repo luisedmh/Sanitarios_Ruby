@@ -189,4 +189,18 @@ class ServicioQuirurgicoTest < Test::Unit::TestCase
         assert_equal(personal, servicio.personal)
     end
 
+    def test_disponibilidad_personal_quirofano_casos_borde
+        servicio_sin_quirofanos = Sanitarios::ServicioQuirurgico.new(101, "Sin Quirófanos", [], ["P1", "P2"], 500.0)
+        assert_equal(0.0, servicio_sin_quirofanos.disponibilidad_personal_quirofano)
+        
+        servicio_sin_personal = Sanitarios::ServicioQuirurgico.new(102, "Sin Personal", ["Q1", "Q2", "Q3"], [], 800.0)
+        assert_equal(0.0, servicio_sin_personal.disponibilidad_personal_quirofano)
+        
+        servicio_vacio = Sanitarios::ServicioQuirurgico.new(103, "Vacío", [], [], 0.0)
+        assert_equal(0.0, servicio_vacio.disponibilidad_personal_quirofano)
+        
+        servicio_alta = Sanitarios::ServicioQuirurgico.new(104, "Alta Disponibilidad", ["Q1"], ["P1", "P2", "P3", "P4", "P5"], 1200.0)
+        assert_equal(5.0, servicio_alta.disponibilidad_personal_quirofano)
+    end
+
 end
