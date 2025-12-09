@@ -203,4 +203,26 @@ class ServicioQuirurgicoTest < Test::Unit::TestCase
         assert_equal(5.0, servicio_alta.disponibilidad_personal_quirofano)
     end
 
+    def test_disponibilidad_personal_quirofano_propiedades_funcionales
+        servicio = Sanitarios::ServicioQuirurgico.new(105, "Propiedades Funcionales", ["Q1", "Q2", "Q3"], ["P1", "P2", "P3", "P4", "P5", "P6"], 1500.0)
+
+        resultado1 = servicio.disponibilidad_personal_quirofano
+        resultado2 = servicio.disponibilidad_personal_quirofano
+        resultado3 = servicio.disponibilidad_personal_quirofano
+        
+        assert_equal(resultado1, resultado2)
+        assert_equal(resultado2, resultado3)
+
+        estado_inicial_quirofanos = servicio.quirofanos.dup
+        estado_inicial_personal = servicio.personal.dup
+        
+        5.times { servicio.disponibilidad_personal_quirofano }
+        
+        assert_equal(estado_inicial_quirofanos, servicio.quirofanos)
+        assert_equal(estado_inicial_personal, servicio.personal)
+        
+        assert_equal(2.0, resultado1)
+        
+        assert(resultado1.is_a?(Float))
+    end
 end
