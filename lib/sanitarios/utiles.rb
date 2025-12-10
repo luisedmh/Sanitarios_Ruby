@@ -30,5 +30,11 @@ module Sanitarios
             end
             false
         end
+
+
+        def media(datos)
+            return 0.0 if datos.empty?
+            datos.sum / datos.length.to_f
+        end
     end
 end
