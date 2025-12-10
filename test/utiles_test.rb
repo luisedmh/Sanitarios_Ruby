@@ -180,4 +180,16 @@ class UtilesTest < Test::Unit::TestCase
         assert_equal(20.0, resultado)
         refute_equal(30.0, resultado)
     end
+
+    def test_n_veces_clausura_simple
+        por_cinco = Sanitarios::Utilidades.n_veces(5)
+        
+        assert_equal(15, por_cinco.call(3))
+        assert_equal(25, por_cinco.call(5))
+        assert_equal(50, por_cinco.call(10))
+        
+        por_dos_y_medio = Sanitarios::Utilidades.n_veces(2.5)
+        assert_equal(7.5, por_dos_y_medio.call(3))
+        assert_equal(12.5, por_dos_y_medio.call(5))
+    end
 end
