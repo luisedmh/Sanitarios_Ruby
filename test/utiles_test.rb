@@ -96,4 +96,10 @@ class UtilesTest < Test::Unit::TestCase
         resultado = Sanitarios::Utilidades.moda(datos)
         assert_equal(["rojo"], resultado)
     end
+
+    def test_maximo_basico
+        datos = [1, 5, 3, 9, 2]
+        resultado = Sanitarios::Utilidades.maximo(datos)
+        assert_equal(9.0, resultado)
+    end
 end
