@@ -78,4 +78,10 @@ class UtilesTest < Test::Unit::TestCase
         resultado = Sanitarios::Utilidades.mediana(datos) { |x| x > 5 }
         assert_equal(8.0, resultado)
     end
+
+    def test_moda_un_valor_modal
+        datos = [1, 2, 2, 3, 4]
+        resultado = Sanitarios::Utilidades.moda(datos)
+        assert_equal([2], resultado)
+    end
 end
