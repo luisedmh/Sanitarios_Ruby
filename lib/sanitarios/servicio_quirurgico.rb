@@ -211,6 +211,12 @@ module Sanitarios
             total_quirofanos = @quirofanos.count.to_f
             total_quirofanos.zero? ? 0.0 : total_personal / total_quirofanos
         end
+
+        def costo_relativo_por_quirofano
+            precio = @precio_uso.to_f
+            total_quirofanos = @quirofanos.count.to_f
+            total_quirofanos.zero? ? 0.0 : precio / total_quirofanos
+        end
                     
 
         protected :metodo_inutil_protegido
