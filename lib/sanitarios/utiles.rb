@@ -71,5 +71,17 @@ module Sanitarios
             return 0.0 if datos.empty?
             datos.min.to_f
         end
+
+        def self.desviacion_estandar(datos)
+            return 0.0 if datos.empty?
+            varianza = calcular_varianza(datos)
+            Math.sqrt(varianza)
+        end
+        
+        def self.calcular_varianza(datos)
+            media_valor = media(datos)
+            diferencias_cuadrado = datos.map { |x| (x - media_valor) ** 2 }
+            diferencias_cuadrado.sum / datos.length
+        end
     end
 end
