@@ -138,4 +138,10 @@ class UtilesTest < Test::Unit::TestCase
         resultado = Sanitarios::Utilidades.desviacion_estandar(datos)
         assert_in_delta(1.4142, resultado, 0.0001)
     end
+
+    def test_desviacion_estandar_un_elemento
+        datos = [42]
+        resultado = Sanitarios::Utilidades.desviacion_estandar(datos)
+        assert_equal(0.0, resultado)
+    end
 end
