@@ -241,5 +241,28 @@ class ServicioQuirurgicoTest < Test::Unit::TestCase
         assert_equal(3, servicio.quirofanos.count)
     end
 
-    
+    def test_costo_relativo_por_quirofano_propiedades_funcionales
+        servicio = Sanitarios::ServicioQuirurgico.new(206, "Propiedades Funcionales", ["Q1", "Q2"], ["P1", "P2", "P3"], 8400.0)
+        
+        resultados = Array.new(5) { servicio.costo_relativo_por_quirofano }
+        
+        resultados.each_cons(2) do |a, b|
+            assert_equal(a, b)
+        end
+        
+        resultado_esperado = 8400.0 / 2.0
+        assert_equal(resultado_esperado, resultados.first)
+        
+        estado_inicial_precio = servicio.precio_uso
+        estado_inicial_quirofanos = servicio.quirofanos.dup
+        
+        10.times { servicio.costo_relativo_por_quirofano }
+        
+        assert_equal(estado_inicial_precio, servicio.precio_uso)
+        assert_equal(estado_inicial_quirofanos, servicio.quirofanos)
+        
+        assert(resultados.first.is_a?(Float))
+    end
+
+
 end
