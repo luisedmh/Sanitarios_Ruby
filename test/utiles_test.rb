@@ -68,4 +68,14 @@ class UtilesTest < Test::Unit::TestCase
         resultado = Sanitarios::Utilidades.mediana(datos)
         assert_equal(2.5, resultado)
     end
+
+    def test_mediana_con_bloque_predicado
+        datos = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        
+        resultado = Sanitarios::Utilidades.mediana(datos) { |x| x.even? }
+        assert_equal(6.0, resultado)
+        
+        resultado = Sanitarios::Utilidades.mediana(datos) { |x| x > 5 }
+        assert_equal(8.0, resultado)
+    end
 end
