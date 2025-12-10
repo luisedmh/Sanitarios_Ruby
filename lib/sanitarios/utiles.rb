@@ -54,5 +54,12 @@ module Sanitarios
                 datos_ordenados[longitud / 2].to_f : 
                 (datos_ordenados[longitud / 2 - 1] + datos_ordenados[longitud / 2]) / 2.0
         end
+
+        def moda(datos)
+            return [] if datos.empty?
+            frecuencias = datos.tally
+            frecuencia_maxima = frecuencias.values.max
+            frecuencias.select { |_, frecuencia| frecuencia == frecuencia_maxima }.keys
+        end
     end
 end
