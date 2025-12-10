@@ -37,5 +37,22 @@ module Sanitarios
             return 0.0 if datos.empty?
             datos.sum / datos.length.to_f
         end
+
+        def self.mediana(datos, &bloque)
+            datos_filtrados = if bloque 
+                                datos.select(&bloque)
+                              else
+                                datos
+                              end
+            
+            return 0.0 if datos_filtrados.empty?
+            
+            datos_ordenados = datos_filtrados.sort
+            longitud = datos_ordenados.length
+            
+            longitud.odd? ? 
+                datos_ordenados[longitud / 2].to_f : 
+                (datos_ordenados[longitud / 2 - 1] + datos_ordenados[longitud / 2]) / 2.0
+        end
     end
 end
