@@ -56,4 +56,10 @@ class UtilesTest < Test::Unit::TestCase
         resultado = Sanitarios::Utilidades.media(datos)
         assert_equal(0.0, resultado)
     end
+
+     def test_mediana_impar_elementos
+        datos = [3, 1, 2]
+        resultado = Sanitarios::Utilidades.mediana(datos)
+        assert_equal(2.0, resultado)
+    end
 end
