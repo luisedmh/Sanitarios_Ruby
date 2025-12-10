@@ -83,5 +83,30 @@ module Sanitarios
             diferencias_cuadrado = datos.map { |x| (x - media_valor) ** 2 }
             diferencias_cuadrado.sum / datos.length
         end
+
+
+        def self.crear_calculadora_estadistica(tipo_estadistica)
+            ->(datos) do
+                case tipo_estadistica
+                when :media
+                    media(datos)
+                when :mediana
+                    mediana(datos)
+                when :moda
+                    moda(datos)
+                when :maximo
+                    maximo(datos)
+                when :minimo
+                    minimo(datos)
+                when :desviacion_estandar
+                    desviacion_estandar(datos)
+                else
+                    raise ArgumentError, "Estadística no válida"
+                end
+            end
+        end
+        def self.n_veces(valor)
+            ->(multiplicador) { valor * multiplicador }
+        end
     end
 end
