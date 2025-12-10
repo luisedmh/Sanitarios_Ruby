@@ -144,4 +144,10 @@ class UtilesTest < Test::Unit::TestCase
         resultado = Sanitarios::Utilidades.desviacion_estandar(datos)
         assert_equal(0.0, resultado)
     end
+
+    def test_desviacion_estandar_array_vacio
+        datos = []
+        resultado = Sanitarios::Utilidades.desviacion_estandar(datos)
+        assert_equal(0.0, resultado)
+    end
 end
