@@ -150,4 +150,23 @@ class UtilesTest < Test::Unit::TestCase
         resultado = Sanitarios::Utilidades.desviacion_estandar(datos)
         assert_equal(0.0, resultado)
     end
+
+    def test_crear_calculadora_estadistica_clausura
+        calculadora_media = Sanitarios::Utilidades.crear_calculadora_estadistica(:media)
+        
+        datos = [10, 20, 30, 40, 50]
+        resultado = calculadora_media.call(datos)
+        assert_equal(30.0, resultado)
+
+        calculadora_mediana = Sanitarios::Utilidades.crear_calculadora_estadistica(:mediana)
+        resultado_mediana = calculadora_mediana.call([1, 3, 2])
+        assert_equal(2.0, resultado_mediana)
+
+        calculadora_maximo = Sanitarios::Utilidades.crear_calculadora_estadistica(:maximo)
+        resultado_maximo = calculadora_maximo.call([5, 1, 9, 3])
+        assert_equal(9.0, resultado_maximo)
+
+        calculadora_invalida = Sanitarios::Utilidades.crear_calculadora_estadistica(:invalida)
+        assert_raise(ArgumentError) { calculadora_invalida.call([1, 2, 3]) }
+    end
 end
