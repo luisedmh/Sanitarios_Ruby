@@ -114,4 +114,10 @@ class UtilesTest < Test::Unit::TestCase
         resultado = Sanitarios::Utilidades.maximo(datos)
         assert_equal(-1.0, resultado)
     end
+
+    def test_minimo_basico
+        datos = [10, 5, 8, 3, 7]
+        resultado = Sanitarios::Utilidades.minimo(datos)
+        assert_equal(3.0, resultado)
+    end
 end
