@@ -264,5 +264,22 @@ class ServicioQuirurgicoTest < Test::Unit::TestCase
         assert(resultados.first.is_a?(Float))
     end
 
+    def test_costo_relativo_por_quirofano_casos_borde
+        servicio_sin_quirofanos = Sanitarios::ServicioQuirurgico.new(201, "Sin Quirófanos", [], ["P1"], 10000.0)
+        assert_equal(0.0, servicio_sin_quirofanos.costo_relativo_por_quirofano)
+        
+        servicio_precio_cero = Sanitarios::ServicioQuirurgico.new(202, "Precio Cero", ["Q1", "Q2"], ["P1", "P2"], 0.0)
+        assert_equal(0.0, servicio_precio_cero.costo_relativo_por_quirofano)
+        
+        servicio_alto_costo = Sanitarios::ServicioQuirurgico.new(203, "Alto Costo", ["Q1"], ["P1"], 50000.0)
+        assert_equal(50000.0, servicio_alto_costo.costo_relativo_por_quirofano)
+        
+        servicio_bajo_costo = Sanitarios::ServicioQuirurgico.new(204, "Bajo Costo", ["Q1", "Q2", "Q3", "Q4", "Q5"], ["P1", "P2", "P3"], 2500.0)
+        assert_equal(500.0, servicio_bajo_costo.costo_relativo_por_quirofano)
+        
+        servicio_negativo = Sanitarios::ServicioQuirurgico.new(205, "Precio Negativo", ["Q1", "Q2"], ["P1"], -3000.0)
+        assert_equal(-1500.0, servicio_negativo.costo_relativo_por_quirofano)
+    end
+
 
 end
