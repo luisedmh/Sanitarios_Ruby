@@ -61,5 +61,10 @@ module Sanitarios
             frecuencia_maxima = frecuencias.values.max
             frecuencias.select { |_, frecuencia| frecuencia == frecuencia_maxima }.keys
         end
+
+        def self.maximo(datos)
+            return 0.0 if datos.empty?
+            datos.max.to_f
+        end
     end
 end
