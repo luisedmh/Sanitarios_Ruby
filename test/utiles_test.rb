@@ -41,7 +41,13 @@ class UtilesTest < Test::Unit::TestCase
 
     def test_media_calculo_basico
         datos = [1.0, 2.0, 3.0, 4.0, 5.0]
-        resultado = Sanitarios::Utilidades::media(datos)
+        resultado = Sanitarios::Utilidades.media(datos)
         assert_equal(3.0, resultado)
+    end
+
+    def test_media_con_enteros
+        datos = [10, 20, 30, 40, 50]
+        resultado = Sanitarios::Utilidades.media(datos)
+        assert_equal(30.0, resultado)
     end
 end
