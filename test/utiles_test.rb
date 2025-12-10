@@ -84,4 +84,10 @@ class UtilesTest < Test::Unit::TestCase
         resultado = Sanitarios::Utilidades.moda(datos)
         assert_equal([2], resultado)
     end
+
+    def test_moda_varios_valores_modales
+        datos = [1, 1, 2, 2, 3]
+        resultado = Sanitarios::Utilidades.moda(datos)
+        assert_equal([1, 2], resultado.sort)
+    end
 end
