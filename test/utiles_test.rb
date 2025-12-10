@@ -50,4 +50,10 @@ class UtilesTest < Test::Unit::TestCase
         resultado = Sanitarios::Utilidades.media(datos)
         assert_equal(30.0, resultado)
     end
+
+    def test_media_array_vacio
+        datos = []
+        resultado = Sanitarios::Utilidades.media(datos)
+        assert_equal(0.0, resultado)
+    end
 end
