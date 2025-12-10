@@ -102,4 +102,10 @@ class UtilesTest < Test::Unit::TestCase
         resultado = Sanitarios::Utilidades.maximo(datos)
         assert_equal(9.0, resultado)
     end
+
+    def test_maximo_un_elemento
+        datos = [42]
+        resultado = Sanitarios::Utilidades.maximo(datos)
+        assert_equal(42.0, resultado)
+    end
 end
