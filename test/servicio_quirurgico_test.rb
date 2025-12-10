@@ -281,5 +281,19 @@ class ServicioQuirurgicoTest < Test::Unit::TestCase
         assert_equal(-1500.0, servicio_negativo.costo_relativo_por_quirofano)
     end
 
+    def test_costo_relativo_por_personal_calculo_basico
+        quirofanos = ["Q1", "Q2"]
+        personal = ["P1", "P2", "P3", "P4"]
+        
+        servicio = Sanitarios::ServicioQuirurgico.new(300, "Test Costo Personal", quirofanos, personal, 20000.0)
+
+        resultado = servicio.costo_relativo_por_personal
+
+        assert_equal(5000.0, resultado)
+
+        assert_equal(20000.0, servicio.precio_uso)
+        assert_equal(4, servicio.personal.count)
+    end
+
 
 end
