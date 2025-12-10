@@ -38,4 +38,10 @@ class UtilesTest < Test::Unit::TestCase
         assert(!Sanitarios::Utiles.pertenece("z", @array))
         assert(!Sanitarios::Utiles.pertenece("z", @array_vacio))
     end
+
+    def test_media_calculo_basico
+        datos = [1.0, 2.0, 3.0, 4.0, 5.0]
+        resultado = Sanitarios::Utilidades::media(datos)
+        assert_equal(3.0, resultado)
+    end
 end

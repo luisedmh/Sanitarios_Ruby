@@ -30,9 +30,10 @@ module Sanitarios
             end
             false
         end
+    end
 
-
-        def media(datos)
+    module Utilidades
+        def self.media(datos)
             return 0.0 if datos.empty?
             datos.sum / datos.length.to_f
         end
