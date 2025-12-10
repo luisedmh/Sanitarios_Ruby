@@ -169,4 +169,15 @@ class UtilesTest < Test::Unit::TestCase
         calculadora_invalida = Sanitarios::Utilidades.crear_calculadora_estadistica(:invalida)
         assert_raise(ArgumentError) { calculadora_invalida.call([1, 2, 3]) }
     end
+
+    def test_clausura_captura_contexto_calculadora
+        tipo_estadistica = :media
+        calculadora = Sanitarios::Utilidades.crear_calculadora_estadistica(tipo_estadistica)
+        
+        tipo_estadistica = :maximo
+        
+        resultado = calculadora.call([10, 20, 30])
+        assert_equal(20.0, resultado)
+        refute_equal(30.0, resultado)
+    end
 end
