@@ -90,4 +90,10 @@ class UtilesTest < Test::Unit::TestCase
         resultado = Sanitarios::Utilidades.moda(datos)
         assert_equal([1, 2], resultado.sort)
     end
+
+    def test_moda_con_strings
+        datos = ["rojo", "azul", "rojo", "verde", "azul", "rojo"]
+        resultado = Sanitarios::Utilidades.moda(datos)
+        assert_equal(["rojo"], resultado)
+    end
 end
