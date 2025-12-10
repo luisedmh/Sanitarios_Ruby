@@ -66,5 +66,10 @@ module Sanitarios
             return 0.0 if datos.empty?
             datos.max.to_f
         end
+
+        def self.minimo(datos)
+            return 0.0 if datos.empty?
+            datos.min.to_f
+        end
     end
 end
