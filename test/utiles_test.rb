@@ -192,4 +192,69 @@ class UtilesTest < Test::Unit::TestCase
         assert_equal(7.5, por_dos_y_medio.call(3))
         assert_equal(12.5, por_dos_y_medio.call(5))
     end
+
+    def test_punto_10_estadisticas_todos_indicadores_servicios
+        servicio1 = Sanitarios::ServicioQuirurgico.new(1, "Servicio A", ["Q1"], ["P1", "P2"], 10000.0)
+        servicio2 = Sanitarios::ServicioQuirurgico.new(2, "Servicio B", ["Q1", "Q2"], ["P1", "P2", "P3"], 20000.0)
+        servicio3 = Sanitarios::ServicioQuirurgico.new(3, "Servicio C", ["Q1", "Q2", "Q3"], ["P1", "P2", "P3", "P4"], 30000.0)
+        
+        indicadores = [
+            {
+            disponibilidad: servicio1.disponibilidad_personal_quirofano,  # 2.0
+            costo_quirofano: servicio1.costo_relativo_por_quirofano,      # 10000.0
+            costo_personal: servicio1.costo_relativo_por_personal         # 5000.0
+            },
+            {
+            disponibilidad: servicio2.disponibilidad_personal_quirofano,  # 1.5
+            costo_quirofano: servicio2.costo_relativo_por_quirofano,      # 10000.0
+            costo_personal: servicio2.costo_relativo_por_personal         # 6666.666...
+            },
+            {
+            disponibilidad: servicio3.disponibilidad_personal_quirofano,  # 1.333...
+            costo_quirofano: servicio3.costo_relativo_por_quirofano,      # 10000.0
+            costo_personal: servicio3.costo_relativo_por_personal         # 7500.0
+            }
+        ]
+        
+        tipos = [:disponibilidad, :costo_quirofano, :costo_personal]
+        
+        tipos.each do |tipo|
+            valores = indicadores.map { |ind| ind[tipo] }
+            
+            media_resultado = Sanitarios::Utilidades.media(valores)
+            mediana_resultado = Sanitarios::Utilidades.mediana(valores)
+            moda_resultado = Sanitarios::Utilidades.moda(valores)
+            maximo_resultado = Sanitarios::Utilidades.maximo(valores)
+            minimo_resultado = Sanitarios::Utilidades.minimo(valores)
+            desviacion_resultado = Sanitarios::Utilidades.desviacion_estandar(valores)
+            
+            refute(media_resultado.nil?)
+            refute(mediana_resultado.nil?)
+            refute(moda_resultado.nil?)
+            refute(maximo_resultado.nil?)
+            refute(minimo_resultado.nil?)
+            refute(desviacion_resultado.nil?)
+            
+            if tipo == :disponibilidad
+            assert_in_delta(1.611, media_resultado, 0.001)
+            assert_equal(1.5, mediana_resultado)
+            assert_equal(1.3333333333333333, minimo_resultado)
+            assert_equal(2.0, maximo_resultado)
+            
+            elsif tipo == :costo_quirofano
+            assert_equal(10000.0, media_resultado)
+            assert_equal(10000.0, mediana_resultado)
+            assert_equal([10000.0], moda_resultado)
+            assert_equal(10000.0, minimo_resultado)
+            assert_equal(10000.0, maximo_resultado)
+            assert_equal(0.0, desviacion_resultado)
+            
+            elsif tipo == :costo_personal
+            assert_in_delta(6388.888, media_resultado, 0.001)
+            assert_equal(6666.666666666667, mediana_resultado)
+            assert_equal(5000.0, minimo_resultado)
+            assert_equal(7500.0, maximo_resultado)
+            end
+        end
+    end
 end
