@@ -311,4 +311,27 @@ class ServicioQuirurgicoTest < Test::Unit::TestCase
         servicio_negativo_personal = Sanitarios::ServicioQuirurgico.new(305, "Precio Negativo Personal", ["Q1"], ["P1", "P2"], -6000.0)
         assert_equal(-3000.0, servicio_negativo_personal.costo_relativo_por_personal)
     end
+
+    def test_costo_relativo_por_personal_propiedades_funcionales
+        servicio = Sanitarios::ServicioQuirurgico.new(306, "Propiedades Funcionales Personal", ["Q1", "Q2", "Q3"], ["P1", "P2", "P3", "P4"], 36000.0)
+        
+        resultados = Array.new(5) { servicio.costo_relativo_por_personal }
+        
+        resultados.each_cons(2) do |a, b|
+            assert_equal(a, b)
+        end
+        
+        resultado_esperado = 36000.0 / 4.0
+        assert_equal(resultado_esperado, resultados.first)
+        
+        estado_inicial_precio = servicio.precio_uso
+        estado_inicial_personal = servicio.personal.dup
+        
+        10.times { servicio.costo_relativo_por_personal }
+        
+        assert_equal(estado_inicial_precio, servicio.precio_uso)
+        assert_equal(estado_inicial_personal, servicio.personal)
+        
+        assert(resultados.first.is_a?(Float))
+    end
 end
