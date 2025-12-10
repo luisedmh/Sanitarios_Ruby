@@ -295,5 +295,20 @@ class ServicioQuirurgicoTest < Test::Unit::TestCase
         assert_equal(4, servicio.personal.count)
     end
 
-
+    def test_costo_relativo_por_personal_casos_borde
+        servicio_sin_personal = Sanitarios::ServicioQuirurgico.new(301, "Sin Personal", ["Q1", "Q2"], [], 10000.0)
+        assert_equal(0.0, servicio_sin_personal.costo_relativo_por_personal)
+        
+        servicio_precio_cero = Sanitarios::ServicioQuirurgico.new(302, "Precio Cero", ["Q1"], ["P1", "P2"], 0.0)
+        assert_equal(0.0, servicio_precio_cero.costo_relativo_por_personal)
+        
+        servicio_alto_costo_personal = Sanitarios::ServicioQuirurgico.new(303, "Alto Costo Personal", ["Q1", "Q2"], ["P1"], 75000.0)
+        assert_equal(75000.0, servicio_alto_costo_personal.costo_relativo_por_personal)
+        
+        servicio_bajo_costo_personal = Sanitarios::ServicioQuirurgico.new(304, "Bajo Costo Personal", ["Q1", "Q2", "Q3"], ["P1", "P2", "P3", "P4", "P5"], 1000.0)
+        assert_equal(200.0, servicio_bajo_costo_personal.costo_relativo_por_personal)
+        
+        servicio_negativo_personal = Sanitarios::ServicioQuirurgico.new(305, "Precio Negativo Personal", ["Q1"], ["P1", "P2"], -6000.0)
+        assert_equal(-3000.0, servicio_negativo_personal.costo_relativo_por_personal)
+    end
 end
