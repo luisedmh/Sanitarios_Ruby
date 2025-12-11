@@ -509,6 +509,78 @@
         <li class="public ">
   <span class="summary_signature">
     
+      <a href="#costo_relativo_por_personal-instance_method" title="#costo_relativo_por_personal (instance method)">#<strong>costo_relativo_por_personal</strong>  &#x21d2; Float </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+<p>Calcula el costo relativo del servicio dividido por la cantidad de personal.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#costo_relativo_por_quirofano-instance_method" title="#costo_relativo_por_quirofano (instance method)">#<strong>costo_relativo_por_quirofano</strong>  &#x21d2; Float </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+<p>Calcula el costo relativo del servicio dividido por el número de quirófanos.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#disponibilidad_personal_quirofano-instance_method" title="#disponibilidad_personal_quirofano (instance method)">#<strong>disponibilidad_personal_quirofano</strong>  &#x21d2; Float </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+<p>Calcula la relación entre la cantidad de personal y la cantidad de quirófanos.</p>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
       <a href="#estado_quirofanos-instance_method" title="#estado_quirofanos (instance method)">#<strong>estado_quirofanos</strong>  &#x21d2; Array&lt;String&gt; </a>
     
 
@@ -1764,6 +1836,195 @@
 </div>
     
       <div class="method_details ">
+  <h3 class="signature " id="costo_relativo_por_personal-instance_method">
+  
+    #<strong>costo_relativo_por_personal</strong>  &#x21d2; <tt>Float</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    
+<p>Calcula el costo relativo del servicio dividido por la cantidad de personal</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>Float</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'>
+<p>Costo promedio por miembro del personal. Devuelve 0.0 si no hay personal.</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+233
+234
+235
+236
+237</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/sanitarios/servicio_quirurgico.rb', line 233</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_costo_relativo_por_personal'>costo_relativo_por_personal</span>
+    <span class='id identifier rubyid_precio'>precio</span> <span class='op'>=</span> <span class='ivar'>@precio_uso</span><span class='period'>.</span><span class='id identifier rubyid_to_f'>to_f</span>
+    <span class='id identifier rubyid_total_personal'>total_personal</span> <span class='op'>=</span> <span class='ivar'>@personal</span><span class='period'>.</span><span class='id identifier rubyid_count'>count</span><span class='period'>.</span><span class='id identifier rubyid_to_f'>to_f</span>
+    <span class='id identifier rubyid_total_personal'>total_personal</span><span class='period'>.</span><span class='id identifier rubyid_zero?'>zero?</span> <span class='op'>?</span> <span class='const'>Float</span><span class='op'>::</span><span class='const'>INFINITY</span> <span class='op'>:</span> <span class='id identifier rubyid_precio'>precio</span> <span class='op'>/</span> <span class='id identifier rubyid_total_personal'>total_personal</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="costo_relativo_por_quirofano-instance_method">
+  
+    #<strong>costo_relativo_por_quirofano</strong>  &#x21d2; <tt>Float</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    
+<p>Calcula el costo relativo del servicio dividido por el número de quirófanos</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>Float</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'>
+<p>Costo promedio por quirófano. Devuelve 0.0 si no hay quirófanos.</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+223
+224
+225
+226
+227</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/sanitarios/servicio_quirurgico.rb', line 223</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_costo_relativo_por_quirofano'>costo_relativo_por_quirofano</span>
+    <span class='id identifier rubyid_precio'>precio</span> <span class='op'>=</span> <span class='ivar'>@precio_uso</span><span class='period'>.</span><span class='id identifier rubyid_to_f'>to_f</span>
+    <span class='id identifier rubyid_total_quirofanos'>total_quirofanos</span> <span class='op'>=</span> <span class='ivar'>@quirofanos</span><span class='period'>.</span><span class='id identifier rubyid_count'>count</span><span class='period'>.</span><span class='id identifier rubyid_to_f'>to_f</span>
+    <span class='id identifier rubyid_total_quirofanos'>total_quirofanos</span><span class='period'>.</span><span class='id identifier rubyid_zero?'>zero?</span> <span class='op'>?</span> <span class='const'>Float</span><span class='op'>::</span><span class='const'>INFINITY</span> <span class='op'>:</span> <span class='id identifier rubyid_precio'>precio</span> <span class='op'>/</span> <span class='id identifier rubyid_total_quirofanos'>total_quirofanos</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="disponibilidad_personal_quirofano-instance_method">
+  
+    #<strong>disponibilidad_personal_quirofano</strong>  &#x21d2; <tt>Float</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    
+<p>Calcula la relación entre la cantidad de personal y la cantidad de quirófanos</p>
+
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>Float</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'>
+<p>Proporción de personal disponible por quirófano. Devuelve 0.0 si no hay quirófanos.</p>
+</div>
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+213
+214
+215
+216
+217</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/sanitarios/servicio_quirurgico.rb', line 213</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_disponibilidad_personal_quirofano'>disponibilidad_personal_quirofano</span>
+    <span class='id identifier rubyid_total_personal'>total_personal</span> <span class='op'>=</span> <span class='ivar'>@personal</span><span class='period'>.</span><span class='id identifier rubyid_count'>count</span><span class='period'>.</span><span class='id identifier rubyid_to_f'>to_f</span>
+    <span class='id identifier rubyid_total_quirofanos'>total_quirofanos</span> <span class='op'>=</span> <span class='ivar'>@quirofanos</span><span class='period'>.</span><span class='id identifier rubyid_count'>count</span><span class='period'>.</span><span class='id identifier rubyid_to_f'>to_f</span>
+    <span class='id identifier rubyid_total_quirofanos'>total_quirofanos</span><span class='period'>.</span><span class='id identifier rubyid_zero?'>zero?</span> <span class='op'>?</span> <span class='const'>Float</span><span class='op'>::</span><span class='const'>INFINITY</span> <span class='op'>:</span> <span class='id identifier rubyid_total_personal'>total_personal</span> <span class='op'>/</span> <span class='id identifier rubyid_total_quirofanos'>total_quirofanos</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
   <h3 class="signature " id="estado_quirofanos-instance_method">
   
     #<strong>estado_quirofanos</strong>  &#x21d2; <tt>Array&lt;String&gt;</tt> 
@@ -2031,7 +2292,7 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Nov 27 12:48:14 2025 by
+  Generated on Thu Dec 11 12:51:03 2025 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.37 (ruby-3.2.0).
 </div>
