@@ -206,23 +206,36 @@ module Sanitarios
             ServicioQuirurgico.new(nuevo_id, nuevo_nombre, nuevos_quirofanos, nuevo_personal, nuevo_precio)
         end
 
+        # Calcula la relación entre la cantidad de personal y la cantidad de quirófanos
+        #
+        # @return [Float] Proporción de personal disponible por quirófano.
+        #   Devuelve 0.0 si no hay quirófanos.
         def disponibilidad_personal_quirofano
             total_personal = @personal.count.to_f
             total_quirofanos = @quirofanos.count.to_f
             total_quirofanos.zero? ? 0.0 : total_personal / total_quirofanos
         end
 
+        # Calcula el costo relativo del servicio dividido por el número de quirófanos
+        #
+        # @return [Float] Costo promedio por quirófano.
+        #   Devuelve 0.0 si no hay quirófanos.
         def costo_relativo_por_quirofano
             precio = @precio_uso.to_f
             total_quirofanos = @quirofanos.count.to_f
             total_quirofanos.zero? ? 0.0 : precio / total_quirofanos
         end
 
+        # Calcula el costo relativo del servicio dividido por la cantidad de personal
+        #
+        # @return [Float] Costo promedio por miembro del personal.
+        #   Devuelve 0.0 si no hay personal.
         def costo_relativo_por_personal
-        precio = @precio_uso.to_f
-        total_personal = @personal.count.to_f
-        total_personal.zero? ? 0.0 : precio / total_personal
-    end
+            precio = @precio_uso.to_f
+            total_personal = @personal.count.to_f
+            total_personal.zero? ? 0.0 : precio / total_personal
+        end
+
                     
 
         protected :metodo_inutil_protegido
