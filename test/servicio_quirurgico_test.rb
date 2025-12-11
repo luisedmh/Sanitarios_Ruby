@@ -191,13 +191,13 @@ class ServicioQuirurgicoTest < Test::Unit::TestCase
 
     def test_disponibilidad_personal_quirofano_casos_borde
         servicio_sin_quirofanos = Sanitarios::ServicioQuirurgico.new(101, "Sin Quirófanos", [], ["P1", "P2"], 500.0)
-        assert_equal(0.0, servicio_sin_quirofanos.disponibilidad_personal_quirofano)
+        assert_equal(Float::INFINITY, servicio_sin_quirofanos.disponibilidad_personal_quirofano)
         
         servicio_sin_personal = Sanitarios::ServicioQuirurgico.new(102, "Sin Personal", ["Q1", "Q2", "Q3"], [], 800.0)
         assert_equal(0.0, servicio_sin_personal.disponibilidad_personal_quirofano)
         
         servicio_vacio = Sanitarios::ServicioQuirurgico.new(103, "Vacío", [], [], 0.0)
-        assert_equal(0.0, servicio_vacio.disponibilidad_personal_quirofano)
+        assert_equal(Float::INFINITY, servicio_vacio.disponibilidad_personal_quirofano)
         
         servicio_alta = Sanitarios::ServicioQuirurgico.new(104, "Alta Disponibilidad", ["Q1"], ["P1", "P2", "P3", "P4", "P5"], 1200.0)
         assert_equal(5.0, servicio_alta.disponibilidad_personal_quirofano)
@@ -266,7 +266,7 @@ class ServicioQuirurgicoTest < Test::Unit::TestCase
 
     def test_costo_relativo_por_quirofano_casos_borde
         servicio_sin_quirofanos = Sanitarios::ServicioQuirurgico.new(201, "Sin Quirófanos", [], ["P1"], 10000.0)
-        assert_equal(0.0, servicio_sin_quirofanos.costo_relativo_por_quirofano)
+        assert_equal(Float::INFINITY, servicio_sin_quirofanos.costo_relativo_por_quirofano)
         
         servicio_precio_cero = Sanitarios::ServicioQuirurgico.new(202, "Precio Cero", ["Q1", "Q2"], ["P1", "P2"], 0.0)
         assert_equal(0.0, servicio_precio_cero.costo_relativo_por_quirofano)
@@ -297,7 +297,7 @@ class ServicioQuirurgicoTest < Test::Unit::TestCase
 
     def test_costo_relativo_por_personal_casos_borde
         servicio_sin_personal = Sanitarios::ServicioQuirurgico.new(301, "Sin Personal", ["Q1", "Q2"], [], 10000.0)
-        assert_equal(0.0, servicio_sin_personal.costo_relativo_por_personal)
+        assert_equal(Float::INFINITY, servicio_sin_personal.costo_relativo_por_personal)
         
         servicio_precio_cero = Sanitarios::ServicioQuirurgico.new(302, "Precio Cero", ["Q1"], ["P1", "P2"], 0.0)
         assert_equal(0.0, servicio_precio_cero.costo_relativo_por_personal)

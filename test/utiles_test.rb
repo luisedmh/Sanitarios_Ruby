@@ -257,4 +257,10 @@ class UtilesTest < Test::Unit::TestCase
             end
         end
     end
+    
+    def test_herencia
+        assert(Sanitarios::Utilidades.is_a? Module)
+        assert(Sanitarios::Utilidades.is_a? Object)
+        assert(Sanitarios::Utilidades.is_a? BasicObject)
+    end
 end

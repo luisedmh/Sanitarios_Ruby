@@ -213,7 +213,7 @@ module Sanitarios
         def disponibilidad_personal_quirofano
             total_personal = @personal.count.to_f
             total_quirofanos = @quirofanos.count.to_f
-            total_quirofanos.zero? ? 0.0 : total_personal / total_quirofanos
+            total_quirofanos.zero? ? Float::INFINITY : total_personal / total_quirofanos
         end
 
         # Calcula el costo relativo del servicio dividido por el número de quirófanos
@@ -223,7 +223,7 @@ module Sanitarios
         def costo_relativo_por_quirofano
             precio = @precio_uso.to_f
             total_quirofanos = @quirofanos.count.to_f
-            total_quirofanos.zero? ? 0.0 : precio / total_quirofanos
+            total_quirofanos.zero? ? Float::INFINITY : precio / total_quirofanos
         end
 
         # Calcula el costo relativo del servicio dividido por la cantidad de personal
@@ -233,7 +233,7 @@ module Sanitarios
         def costo_relativo_por_personal
             precio = @precio_uso.to_f
             total_personal = @personal.count.to_f
-            total_personal.zero? ? 0.0 : precio / total_personal
+            total_personal.zero? ? Float::INFINITY : precio / total_personal
         end
 
                     
