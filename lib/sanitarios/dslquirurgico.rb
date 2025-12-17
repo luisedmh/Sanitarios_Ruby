@@ -29,6 +29,18 @@ module Sanitarios
                 personal_global: @personal_global
             }
         end
+
+        def tipo(valor)
+            @tipo = valor
+        end
+
+        def nombre(valor)
+            @nombre_servicio = valor
+        end
+
+        def precio(valor)
+            @precio = valor
+        end
     end
 
 end
