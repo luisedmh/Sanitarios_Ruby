@@ -41,4 +41,15 @@ class DSLQuirurgicoTest < Test::Unit::TestCase
         assert_respond_to(dsl, :nombre)
         assert_respond_to(dsl, :precio)
     end
+
+    def test_estado_interno_devuelve_hash
+        dsl = Sanitarios::DSLQuirurgico.new(@id_servicio)
+        estado = dsl.estado_interno
+        
+        assert(estado.is_a?(Hash))
+        assert_equal(@id_servicio, estado[:id])
+        assert(estado.key?(:tipo))
+        assert(estado.key?(:nombre))
+        assert(estado.key?(:precio))
+    end
 end
