@@ -10,4 +10,11 @@ class DSLQuirurgicoTest < Test::Unit::TestCase
         assert(defined?(Sanitarios::DSLQuirurgico))
         assert(Sanitarios::DSLQuirurgico.is_a?(Class))
     end
+
+    def test_herencia_de_object
+        dsl = Sanitarios::DSLQuirurgico.new(@id_servicio)
+        assert(dsl.is_a?(Sanitarios::DSLQuirurgico))
+        assert(dsl.is_a?(Object))
+        assert(dsl.is_a?(BasicObject))
+    end
 end
