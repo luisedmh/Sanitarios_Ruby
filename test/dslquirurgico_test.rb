@@ -23,4 +23,14 @@ class DSLQuirurgicoTest < Test::Unit::TestCase
         refute_nil(dsl)
         assert_respond_to(dsl, :estado_interno)
     end
+
+    def test_initialize_acepta_bloque
+        bloque_ejecutado = false
+        
+        dsl = Sanitarios::DSLQuirurgico.new(@id_servicio) do
+        bloque_ejecutado = true
+        end
+        
+        assert(bloque_ejecutado)
+    end
 end
