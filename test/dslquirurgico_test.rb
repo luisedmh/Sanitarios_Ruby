@@ -17,4 +17,10 @@ class DSLQuirurgicoTest < Test::Unit::TestCase
         assert(dsl.is_a?(Object))
         assert(dsl.is_a?(BasicObject))
     end
+
+    def test_initialize_acepta_id
+        dsl = Sanitarios::DSLQuirurgico.new(@id_servicio)
+        refute_nil(dsl)
+        assert_respond_to(dsl, :estado_interno)
+    end
 end

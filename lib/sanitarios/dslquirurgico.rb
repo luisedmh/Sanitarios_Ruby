@@ -17,6 +17,18 @@ module Sanitarios
             
             instance_eval(&block) if block_given?
         end
+
+        def estado_interno
+            {
+                id: @id,
+                tipo: @tipo,
+                nombre: @nombre_servicio,
+                precio: @precio,
+                equipamiento: @equipamiento,
+                quirofanos: @quirofanos,
+                personal_global: @personal_global
+            }
+        end
     end
 
 end
