@@ -33,4 +33,12 @@ class DSLQuirurgicoTest < Test::Unit::TestCase
         
         assert(bloque_ejecutado)
     end
+
+    def test_metodos_dsl_existen
+        dsl = Sanitarios::DSLQuirurgico.new(@id_servicio)
+        
+        assert_respond_to(dsl, :tipo)
+        assert_respond_to(dsl, :nombre)
+        assert_respond_to(dsl, :precio)
+    end
 end
