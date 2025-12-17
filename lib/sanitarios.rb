@@ -14,6 +14,7 @@ require_relative "sanitarios/asistente.rb"
 require_relative "sanitarios/otros.rb"
 require_relative "sanitarios/cirugia_menor.rb"
 require_relative "sanitarios/cirugia_mayor.rb"
+require_relative "sanitarios/dslquirurgico.rb"
 
 module Sanitarios
   	class Error < StandardError; end
