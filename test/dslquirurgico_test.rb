@@ -369,5 +369,31 @@ class DSLQuirurgicoTest < Test::Unit::TestCase
         end
     end
 
+    def test_to_s_con_quirofano_y_personal_dentro
+        dsl = Sanitarios::DSLQuirurgico.new do
+            id 1
+            nombre "Test"
+            tipo "cirugia mayor"
+            precio 150.0
+            
+            quirofano 101, nombre: "Principal", estado: "ocupado", tipo: "Clase A" do
+            personal 1, nombre: "Dr. Interno", turno: "mañana", especialidad: "cirujano"
+            personal 2, nombre: "Enf. Interna", turno: "tarde", especialidad: "enfermero"
+            end
+            
+            personal 3, nombre: "Dr. Externo", turno: "mañana", especialidad: "cirujano"
+        end
+        
+        resultado = dsl.to_s
+        
+        # El personal dentro del quirófano también debe aparecer en la sección Personal
+        assert(resultado.include?("cirujano 1, nombre: Dr. Interno, turno: mañana, especialidad: cirujano"))
+        assert(resultado.include?("enfermero 2, nombre: Enf. Interna, turno: tarde, especialidad: enfermero"))
+        assert(resultado.include?("cirujano 3, nombre: Dr. Externo, turno: mañana, especialidad: cirujano"))
+        
+        # El quirófano debe aparecer
+        assert(resultado.include?("Quirófano 101, nombre: Principal, estado: ocupado, tipo: Clase A"))
+    end
+
 
 end
