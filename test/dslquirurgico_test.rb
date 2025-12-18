@@ -279,4 +279,20 @@ class DSLQuirurgicoTest < Test::Unit::TestCase
         end
     end
 
+    def test_personal_especialidad_invalida_en_construccion        
+        dsl = Sanitarios::DSLQuirurgico.new do
+            id 1
+            nombre "Test"
+            tipo "cirugia mayor"
+            precio 1000.0
+        end
+        
+        # Simulamos un hash con especialidad inválida (no debería ocurrir)
+        dsl.instance_variable_set(:@personal_global, [
+            {id: 1, nombre: "Test", turno: "mañana", especialidad: "INVALIDO"}
+        ])
+        
+        assert_raises(RuntimeError) { dsl.construir_servicio }
+    end
+
 end
