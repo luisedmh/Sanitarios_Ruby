@@ -117,5 +117,20 @@ class DSLQuirurgicoTest < Test::Unit::TestCase
         equip = dsl.equip
         assert_equal(4, equip.size)
         refute(equip.key?("anestesia local"))  # No debería estar
+    end
+
+    def test_equipamiento_solo_menor
+        dsl = Sanitarios::DSLQuirurgico.new do
+            tipo "cirugia menor"
+            equipamiento do
+                anestesia_local 1
+                monitor_simple 3
+            end
         end
+        
+        equip = dsl.equip
+        assert_equal(2, equip.size)
+        assert_equal(1, equip["anestesia local"])
+        assert_equal(3, equip["monitor simple"])
+    end
 end
