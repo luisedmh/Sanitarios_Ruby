@@ -31,6 +31,10 @@ module Sanitarios
             }
         end
 
+        def id(valor)
+            @id = valor
+        end
+
         def tipo(valor)
             @tipo = valor
         end
@@ -57,6 +61,37 @@ module Sanitarios
             else
                 super
             end
+        end
+
+        def equipamiento(&block)
+            @equipamiento = {}
+            instance_eval(&block)
+        end
+        
+        # ELEMENTOS MAYORES (para cirugía mayor)
+        def sistema_anestesia_general(cantidad)
+            @equipamiento["sistema anestesia general"] = cantidad
+        end
+        
+        def monitor_multiparametro(cantidad)
+            @equipamiento["monitor multiparametro"] = cantidad
+        end
+        
+        def equipo_reanimacion(cantidad)
+            @equipamiento["equipo reanimacion"] = cantidad
+        end
+        
+        def ventilador_mecanico(cantidad)
+            @equipamiento["ventilador mecanico"] = cantidad
+        end
+        
+        # ELEMENTOS MENORES (para cirugía menor)
+        def anestesia_local(cantidad)
+            @equipamiento["anestesia local"] = cantidad
+        end
+        
+        def monitor_simple(cantidad)
+            @equipamiento["monitor simple"] = cantidad
         end
     end
 

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require 'test_helper'
-require 'sanitarios/dsl_quirurgico'
+require 'sanitarios/dslquirurgico'
 
 class DSLQuirurgicoTest < Test::Unit::TestCase
     def test_clase_existe
