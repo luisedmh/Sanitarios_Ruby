@@ -133,4 +133,18 @@ class DSLQuirurgicoTest < Test::Unit::TestCase
         assert_equal(1, equip["anestesia local"])
         assert_equal(3, equip["monitor simple"])
     end
+
+    def test_personal_formato_correcto
+        dsl = Sanitarios::DSLQuirurgico.new do
+            personal 2005001, nombre: "Dr. Poo", turno: "mañana", especialidad: "cirujano"
+        end
+        
+        pers = dsl.personal_global.first
+        assert_equal(2005001, pers[:id])
+        assert_equal("Dr. Poo", pers[:nombre])
+        assert_equal("mañana", pers[:turno])
+        assert_equal("cirujano", pers[:especialidad])
+    end
+
+    
 end
