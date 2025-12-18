@@ -184,6 +184,63 @@ module Sanitarios
                 raise "Tipo de servicio no especificado o inválido: #{@tipo}"
             end
         end
+
+
+
+
+        def to_s
+            # Primero construimos el servicio para validar
+            servicio = construir_servicio
+            
+            output = ""
+            output << "Servicio Quirúrgico: #{@nombre_servicio}\n"
+            output << "=" * 50 + "\n"
+            output << "Tipo: #{@tipo}\n"
+            output << "Precio: #{'%.2f' % @precio} €/h\n"
+            output << "Equipamiento:\n"
+            
+            # Equipamiento simple
+            if @equipamiento.empty?
+                output << "  (sin equipamiento)\n"
+            else
+                @equipamiento.each do |nombre, cantidad|
+                    output << "  - #{nombre} : #{cantidad}\n"
+                end
+            end
+            
+            # Quirófanos simple
+            output << "Salas:\n"
+            if @quirofanos.empty?
+                output << "  (sin quirófanos)\n"
+            else
+                @quirofanos.each do |quir|
+                    output << "  - Quirófano #{quir[:id]}, nombre: #{quir[:nombre]}, "
+                    output << "estado: #{quir[:estado]}, tipo: #{quir[:tipo]}\n"
+                end
+            end
+            
+            # Personal simple (todos juntos)
+            output << "Personal:\n"
+            
+            # Combinar todo el personal
+            todo_personal = @personal_global.dup
+            @quirofanos.each do |quir|
+                todo_personal.concat(quir[:personal])
+            end
+            
+            if todo_personal.empty?
+                output << "  (sin personal)\n"
+            else
+                todo_personal.each do |pers|
+                    output << "  - #{pers[:especialidad]} #{pers[:id]}, "
+                    output << "nombre: #{pers[:nombre]}, "
+                    output << "turno: #{pers[:turno]}, "
+                    output << "especialidad: #{pers[:especialidad]}\n"
+                end
+            end
+            
+            output
+        end
         
         private
         
