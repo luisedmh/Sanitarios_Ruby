@@ -89,15 +89,18 @@ module Sanitarios
         end
 
         def personal(numero, nombre:, turno:, especialidad:)
+            # Validar turno
             unless ["mañana", "tarde"].include?(turno)
                 raise ArgumentError, "Turno inválido: #{turno}. Debe ser 'mañana' o 'tarde'"
             end
             
+            # Validar especialidad
             especialidades_validas = ["cirujano", "anestesista", "enfermero", "otro"]
             unless especialidades_validas.include?(especialidad)
                 raise ArgumentError, "Especialidad inválida: #{especialidad}"
             end
             
+            # Crear estructura del personal
             pers = {
                 id: numero,
                 nombre: nombre,
@@ -105,11 +108,57 @@ module Sanitarios
                 especialidad: especialidad
             }
             
-            @personal_global << pers
+            # ¿Estamos dentro de un quirófano?
+            if @quirofano_actual
+            # Agregar al quirófano actual
+                @quirofano_actual[:personal] << pers
+            else
+            # Agregar a la lista global
+                @personal_global << pers
+            end
         end
         
         # Getter para tests
         attr_reader :personal_global
+
+
+        def quirofano(numero, nombre:, estado:, tipo:, &block)
+            # Validar estado
+            unless ["libre", "ocupado"].include?(estado)
+                raise ArgumentError, "Estado inválido: #{estado}. Debe ser 'libre' o 'ocupado'"
+            end
+            
+            # Validar tipo
+            tipos_validos = ["Clase A", "Clase B", "Clase C", "ISO 5", "ISO 6", "ISO 7"]
+            unless tipos_validos.include?(tipo)
+                raise ArgumentError, "Tipo de quirófano inválido: #{tipo}"
+            end
+            
+            # Crear estructura del quirófano
+            quir = {
+                id: numero,
+                nombre: nombre,
+                estado: estado,
+                tipo: tipo,
+                personal: []
+            }
+            
+            # Guardar en lista temporal antes de evaluar bloque
+            @quirofanos << quir
+            
+            # Evaluar bloque interno si existe (para personal dentro del quirófano)
+            if block_given?
+            # Guardar el quirófano actual en contexto
+            quirofano_anterior = @quirofano_actual
+            @quirofano_actual = quir
+            
+            # Evaluar el bloque
+            instance_eval(&block)
+            
+            # Restaurar contexto
+            @quirofano_actual = quirofano_anterior
+            end
+        end
     end
 
 end
