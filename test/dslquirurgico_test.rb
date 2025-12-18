@@ -331,5 +331,24 @@ class DSLQuirurgicoTest < Test::Unit::TestCase
         assert(servicio.is_a?(Sanitarios::CirugiaMayor))
     end
 
+    def test_to_s_simple
+        dsl = Sanitarios::DSLQuirurgico.new do
+            id 1
+            nombre "Unidad Quirúrgica"
+            tipo "cirugia menor"
+            precio 15.0
+        end
+        
+        resultado = dsl.to_s
+        
+        # Verificar elementos básicos
+        assert(resultado.include?("Servicio Quirúrgico: Unidad Quirúrgica"))
+        assert(resultado.include?("Tipo: cirugia menor"))
+        assert(resultado.include?("Precio: 15.00 €/h"))
+        assert(resultado.include?("Equipamiento:"))
+        assert(resultado.include?("Salas:"))
+        assert(resultado.include?("Personal:"))
+    end
+
 
 end
