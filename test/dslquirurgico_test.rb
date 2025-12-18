@@ -295,4 +295,22 @@ class DSLQuirurgicoTest < Test::Unit::TestCase
         assert_raises(RuntimeError) { dsl.construir_servicio }
     end
 
+
+    def test_validacion_equipamiento_mayor_con_elementos_menores
+        dsl = Sanitarios::DSLQuirurgico.new do
+            id 1
+            nombre "Test"
+            tipo "cirugia mayor"
+            precio 1000.0
+            
+            equipamiento do
+            sistema_anestesia_general 2
+            anestesia_local 1
+            end
+        end
+        
+        assert_raises(RuntimeError) { dsl.construir_servicio }
+    end
+
+
 end
