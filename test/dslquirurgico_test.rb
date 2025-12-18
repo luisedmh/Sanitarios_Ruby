@@ -157,4 +157,24 @@ class DSLQuirurgicoTest < Test::Unit::TestCase
         especialidades = dsl.personal_global.map { |p| p[:especialidad] }
         assert_equal(["cirujano", "anestesista", "enfermero", "otro"], especialidades)
     end
+
+    def test_personal_turno_invalido
+        assert_raises(ArgumentError) do
+            Sanitarios::DSLQuirurgico.new do
+            personal 1, nombre: "Juan", turno: "noche", especialidad: "cirujano"
+            end
+        end
+        
+        assert_raises(ArgumentError) do
+            Sanitarios::DSLQuirurgico.new do
+            personal 1, nombre: "Juan", turno: "", especialidad: "cirujano"
+            end
+        end
+        
+        assert_raises(ArgumentError) do
+            Sanitarios::DSLQuirurgico.new do
+            personal 1, nombre: "Juan", turno: "Mañana", especialidad: "cirujano"
+            end
+        end
+    end
 end
