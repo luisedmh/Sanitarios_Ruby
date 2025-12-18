@@ -102,4 +102,20 @@ class DSLQuirurgicoTest < Test::Unit::TestCase
         assert_equal(3, equip["monitor multiparametro"])
         assert_equal(1, equip["anestesia local"])
     end
+
+    def test_equipamiento_solo_mayor
+        dsl = Sanitarios::DSLQuirurgico.new do
+            tipo "cirugia mayor"
+            equipamiento do
+                sistema_anestesia_general 2
+                monitor_multiparametro 3
+                equipo_reanimacion 1
+                ventilador_mecanico 2
+            end
+        end
+        
+        equip = dsl.equip
+        assert_equal(4, equip.size)
+        refute(equip.key?("anestesia local"))  # No debería estar
+        end
 end
