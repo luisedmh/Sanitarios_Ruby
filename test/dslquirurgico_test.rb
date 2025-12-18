@@ -146,5 +146,15 @@ class DSLQuirurgicoTest < Test::Unit::TestCase
         assert_equal("cirujano", pers[:especialidad])
     end
 
-    
+    def test_personal_todas_especialidades
+        dsl = Sanitarios::DSLQuirurgico.new do
+            personal 1, nombre: "C1", turno: "mañana", especialidad: "cirujano"
+            personal 2, nombre: "A1", turno: "tarde", especialidad: "anestesista"
+            personal 3, nombre: "E1", turno: "mañana", especialidad: "enfermero"
+            personal 4, nombre: "O1", turno: "tarde", especialidad: "otro"
+        end
+        
+        especialidades = dsl.personal_global.map { |p| p[:especialidad] }
+        assert_equal(["cirujano", "anestesista", "enfermero", "otro"], especialidades)
+    end
 end
