@@ -14,7 +14,6 @@ module Sanitarios
             @quirofanos = []
             @personal_global = []
             @en_modo_equipamiento = false
-            @id = nil  # <-- Nuevo: ID desde bloque
             
             instance_eval(&block) if block_given?
         end
@@ -45,22 +44,6 @@ module Sanitarios
 
         def precio(valor)
             @precio = valor
-        end
-
-        def equipamiento(&block)
-            @en_modo_equipamiento = true
-            instance_eval(&block)
-            @en_modo_equipamiento = false
-            end
-
-        def method_missing(nombre_metodo, *args, &block)
-            if @en_modo_equipamiento && args.size == 1
-                # Convertir :sistema_anestesia_general a "sistema anestesia general"
-                nombre_elemento = nombre_metodo.to_s.gsub('_', ' ')
-                @equipamiento[nombre_elemento] = args.first
-            else
-                super
-            end
         end
 
         def equipamiento(&block)
@@ -104,6 +87,29 @@ module Sanitarios
         def equip
             @equipamiento
         end
+
+        def personal(numero, nombre:, turno:, especialidad:)
+            unless ["mañana", "tarde"].include?(turno)
+                raise ArgumentError, "Turno inválido: #{turno}. Debe ser 'mañana' o 'tarde'"
+            end
+            
+            especialidades_validas = ["cirujano", "anestesista", "enfermero", "otro"]
+            unless especialidades_validas.include?(especialidad)
+                raise ArgumentError, "Especialidad inválida: #{especialidad}"
+            end
+            
+            pers = {
+                id: numero,
+                nombre: nombre,
+                turno: turno,
+                especialidad: especialidad
+            }
+            
+            @personal_global << pers
+        end
+        
+        # Getter para tests
+        attr_reader :personal_global
     end
 
 end
