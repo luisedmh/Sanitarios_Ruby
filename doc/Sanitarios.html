@@ -79,7 +79,7 @@
   <dl>
     <dt>Defined in:</dt>
     <dd>lib/sanitarios.rb<span class="defines">,<br />
-  lib/sanitarios/otros.rb,<br /> lib/sanitarios/utiles.rb,<br /> lib/sanitarios/version.rb,<br /> lib/sanitarios/cirujano.rb,<br /> lib/sanitarios/personal.rb,<br /> lib/sanitarios/asistente.rb,<br /> lib/sanitarios/funcional.rb,<br /> lib/sanitarios/quirofano.rb,<br /> lib/sanitarios/constantes.rb,<br /> lib/sanitarios/bioseguridad.rb,<br /> lib/sanitarios/anestesiologo.rb,<br /> lib/sanitarios/cirugia_mayor.rb,<br /> lib/sanitarios/cirugia_menor.rb,<br /> lib/sanitarios/servicio_quirurgico.rb</span>
+  lib/sanitarios/otros.rb,<br /> lib/sanitarios/utiles.rb,<br /> lib/sanitarios/version.rb,<br /> lib/sanitarios/cirujano.rb,<br /> lib/sanitarios/personal.rb,<br /> lib/sanitarios/asistente.rb,<br /> lib/sanitarios/funcional.rb,<br /> lib/sanitarios/quirofano.rb,<br /> lib/sanitarios/constantes.rb,<br /> lib/sanitarios/bioseguridad.rb,<br /> lib/sanitarios/anestesiologo.rb,<br /> lib/sanitarios/cirugia_mayor.rb,<br /> lib/sanitarios/cirugia_menor.rb,<br /> lib/sanitarios/dslquirurgico.rb,<br /> lib/sanitarios/servicio_quirurgico.rb</span>
 </dd>
   </dl>
   
@@ -93,7 +93,7 @@
     
   
     
-      <strong class="classes">Classes:</strong> <span class='object_link'><a href="Sanitarios/Anestesiologo.html" title="Sanitarios::Anestesiologo (class)">Anestesiologo</a></span>, <span class='object_link'><a href="Sanitarios/Asistente.html" title="Sanitarios::Asistente (class)">Asistente</a></span>, <span class='object_link'><a href="Sanitarios/Bioseguridad.html" title="Sanitarios::Bioseguridad (class)">Bioseguridad</a></span>, <span class='object_link'><a href="Sanitarios/CirugiaMayor.html" title="Sanitarios::CirugiaMayor (class)">CirugiaMayor</a></span>, <span class='object_link'><a href="Sanitarios/CirugiaMenor.html" title="Sanitarios::CirugiaMenor (class)">CirugiaMenor</a></span>, <span class='object_link'><a href="Sanitarios/Cirujano.html" title="Sanitarios::Cirujano (class)">Cirujano</a></span>, <span class='object_link'><a href="Sanitarios/Error.html" title="Sanitarios::Error (class)">Error</a></span>, <span class='object_link'><a href="Sanitarios/Funcional.html" title="Sanitarios::Funcional (class)">Funcional</a></span>, <span class='object_link'><a href="Sanitarios/Otros.html" title="Sanitarios::Otros (class)">Otros</a></span>, <span class='object_link'><a href="Sanitarios/Personal.html" title="Sanitarios::Personal (class)">Personal</a></span>, <span class='object_link'><a href="Sanitarios/Quirofano.html" title="Sanitarios::Quirofano (class)">Quirofano</a></span>, <span class='object_link'><a href="Sanitarios/ServicioQuirurgico.html" title="Sanitarios::ServicioQuirurgico (class)">ServicioQuirurgico</a></span>
+      <strong class="classes">Classes:</strong> <span class='object_link'><a href="Sanitarios/Anestesiologo.html" title="Sanitarios::Anestesiologo (class)">Anestesiologo</a></span>, <span class='object_link'><a href="Sanitarios/Asistente.html" title="Sanitarios::Asistente (class)">Asistente</a></span>, <span class='object_link'><a href="Sanitarios/Bioseguridad.html" title="Sanitarios::Bioseguridad (class)">Bioseguridad</a></span>, <span class='object_link'><a href="Sanitarios/CirugiaMayor.html" title="Sanitarios::CirugiaMayor (class)">CirugiaMayor</a></span>, <span class='object_link'><a href="Sanitarios/CirugiaMenor.html" title="Sanitarios::CirugiaMenor (class)">CirugiaMenor</a></span>, <span class='object_link'><a href="Sanitarios/Cirujano.html" title="Sanitarios::Cirujano (class)">Cirujano</a></span>, <span class='object_link'><a href="Sanitarios/DSLQuirurgico.html" title="Sanitarios::DSLQuirurgico (class)">DSLQuirurgico</a></span>, <span class='object_link'><a href="Sanitarios/Error.html" title="Sanitarios::Error (class)">Error</a></span>, <span class='object_link'><a href="Sanitarios/Funcional.html" title="Sanitarios::Funcional (class)">Funcional</a></span>, <span class='object_link'><a href="Sanitarios/Otros.html" title="Sanitarios::Otros (class)">Otros</a></span>, <span class='object_link'><a href="Sanitarios/Personal.html" title="Sanitarios::Personal (class)">Personal</a></span>, <span class='object_link'><a href="Sanitarios/Quirofano.html" title="Sanitarios::Quirofano (class)">Quirofano</a></span>, <span class='object_link'><a href="Sanitarios/ServicioQuirurgico.html" title="Sanitarios::ServicioQuirurgico (class)">ServicioQuirurgico</a></span>
     
   
 </p>
@@ -307,13 +307,13 @@
       <pre class="lines">
 
 
-66
 67
 68
-69</pre>
+69
+70</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/sanitarios.rb', line 66</span>
+      <pre class="code"><span class="info file"># File 'lib/sanitarios.rb', line 67</span>
 
 <span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_fusionar_servicios'>fusionar_servicios</span><span class='lparen'>(</span><span class='id identifier rubyid_servicio1'>servicio1</span><span class='comma'>,</span> <span class='id identifier rubyid_servicio2'>servicio2</span><span class='rparen'>)</span>
 	<span class='id identifier rubyid_raise'>raise</span> <span class='const'>TypeError</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Ambos parámetros deben ser servicios quirúrgicos</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>unless</span> <span class='const'><span class='object_link'><a href="Sanitarios/ServicioQuirurgico.html" title="Sanitarios::ServicioQuirurgico (class)">ServicioQuirurgico</a></span></span> <span class='op'>===</span> <span class='id identifier rubyid_servicio1'>servicio1</span> <span class='op'>&amp;&amp;</span> <span class='const'><span class='object_link'><a href="Sanitarios/ServicioQuirurgico.html" title="Sanitarios::ServicioQuirurgico (class)">ServicioQuirurgico</a></span></span> <span class='op'>===</span> <span class='id identifier rubyid_servicio2'>servicio2</span>
@@ -406,7 +406,6 @@
       <pre class="lines">
 
 
-45
 46
 47
 48
@@ -419,10 +418,11 @@
 55
 56
 57
-58</pre>
+58
+59</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/sanitarios.rb', line 45</span>
+      <pre class="code"><span class="info file"># File 'lib/sanitarios.rb', line 46</span>
 
 <span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_total_personal_servicios'>total_personal_servicios</span><span class='lparen'>(</span><span class='id identifier rubyid_servicios'>servicios</span><span class='rparen'>)</span>
     <span class='id identifier rubyid_raise'>raise</span> <span class='const'>TypeError</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>servicios debe ser un Array</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>unless</span> <span class='const'>Array</span> <span class='op'>===</span> <span class='id identifier rubyid_servicios'>servicios</span>
@@ -525,7 +525,6 @@
       <pre class="lines">
 
 
-26
 27
 28
 29
@@ -537,10 +536,11 @@
 35
 36
 37
-38</pre>
+38
+39</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/sanitarios.rb', line 26</span>
+      <pre class="code"><span class="info file"># File 'lib/sanitarios.rb', line 27</span>
 
 <span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_total_quirofanos_servicios'>total_quirofanos_servicios</span><span class='lparen'>(</span><span class='id identifier rubyid_servicios'>servicios</span><span class='rparen'>)</span>
     <span class='id identifier rubyid_raise'>raise</span> <span class='const'>TypeError</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>servicios debe ser un Array</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>unless</span> <span class='const'>Array</span> <span class='op'>===</span> <span class='id identifier rubyid_servicios'>servicios</span>
@@ -565,7 +565,7 @@
 </div>
 
       <div id="footer">
-  Generated on Thu Dec 11 12:51:02 2025 by
+  Generated on Thu Dec 18 13:04:52 2025 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.37 (ruby-3.2.0).
 </div>
