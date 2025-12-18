@@ -68,7 +68,9 @@ module Sanitarios
             instance_eval(&block)
         end
         
-        # ELEMENTOS MAYORES (para cirugía mayor)
+        # MÉTODOS ESPECÍFICOS para cada elemento (más claro que method_missing)
+        
+        # Elementos para CIRUGÍA MAYOR
         def sistema_anestesia_general(cantidad)
             @equipamiento["sistema anestesia general"] = cantidad
         end
@@ -85,13 +87,22 @@ module Sanitarios
             @equipamiento["ventilador mecanico"] = cantidad
         end
         
-        # ELEMENTOS MENORES (para cirugía menor)
+        # Elementos para CIRUGÍA MENOR  
         def anestesia_local(cantidad)
             @equipamiento["anestesia local"] = cantidad
         end
         
         def monitor_simple(cantidad)
             @equipamiento["monitor simple"] = cantidad
+        end
+        
+        # También podemos tener un método genérico por si acaso
+        def agregar_equipo(nombre, cantidad)
+            @equipamiento[nombre] = cantidad
+        end
+
+        def equip
+            @equipamiento
         end
     end
 

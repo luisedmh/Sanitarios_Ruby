@@ -87,4 +87,19 @@ class DSLQuirurgicoTest < Test::Unit::TestCase
         assert(estado.key?(:nombre))
         assert(estado.key?(:precio))
     end
+
+    def test_equipamiento_metodos_especificos
+        dsl = Sanitarios::DSLQuirurgico.new do
+            equipamiento do
+                sistema_anestesia_general 2
+                monitor_multiparametro 3
+                anestesia_local 1
+            end
+        end
+        
+        equip = dsl.equip
+        assert_equal(2, equip["sistema anestesia general"])
+        assert_equal(3, equip["monitor multiparametro"])
+        assert_equal(1, equip["anestesia local"])
+    end
 end
