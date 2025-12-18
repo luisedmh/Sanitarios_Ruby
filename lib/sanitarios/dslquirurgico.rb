@@ -159,6 +159,8 @@ module Sanitarios
             @quirofano_actual = quirofano_anterior
             end
         end
+
+        attr_reader :quirofanos
     end
 
 end
