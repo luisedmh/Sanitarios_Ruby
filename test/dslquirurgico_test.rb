@@ -350,5 +350,24 @@ class DSLQuirurgicoTest < Test::Unit::TestCase
         assert(resultado.include?("Personal:"))
     end
 
+    def test_to_s_con_datos_simples
+        dsl = Sanitarios::DSLQuirurgico.new do
+            id 1
+            nombre "Hospital Test"
+            tipo "cirugia mayor"
+            precio 100.0
+            
+            equipamiento do
+            sistema_anestesia_general 2
+            monitor_multiparametro 3
+            end
+            
+            quirofano 101, nombre: "Q1", estado: "libre", tipo: "ISO 7"
+            
+            personal 2005001, nombre: "Dr. Garcia", turno: "mañana", especialidad: "cirujano"
+            personal 2005002, nombre: "Enf. Lopez", turno: "tarde", especialidad: "enfermero"
+        end
+    end
+
 
 end
