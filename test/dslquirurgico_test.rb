@@ -251,4 +251,32 @@ class DSLQuirurgicoTest < Test::Unit::TestCase
         assert_equal("primer asistente quirurgico", asistente.especialidad)
         assert_equal("residente", otros.especialidad)
     end
+
+
+    def test_personal_en_quirofanos_con_especialidades_fijas
+        dsl = Sanitarios::DSLQuirurgico.new do
+            id 1
+            nombre "Test"
+            tipo "cirugia mayor"
+            precio 1000.0
+            
+            quirofano 101, nombre: "Q1", estado: "libre", tipo: "Clase A" do
+            personal 1, nombre: "Dr. Quirofano", turno: "mañana", especialidad: "cirujano"
+            personal 2, nombre: "Enf. Quirofano", turno: "tarde", especialidad: "enfermero"
+            end
+        end
+        
+        servicio = dsl.construir_servicio
+        
+        # Todos deben tener sus especialidades fijas
+        servicio.personal.each do |persona|
+            case persona
+            when Sanitarios::Cirujano
+            assert_equal("general", persona.especialidad)
+            when Sanitarios::Asistente
+            assert_equal("primer asistente quirurgico", persona.especialidad)
+            end
+        end
+    end
+
 end
