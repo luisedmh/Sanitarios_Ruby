@@ -192,4 +192,20 @@ class DSLQuirurgicoTest < Test::Unit::TestCase
         assert_equal("ISO 7", quir[:tipo])
         assert_empty(quir[:personal])
     end
+
+    def test_quirofano_con_personal_dentro
+        dsl = Sanitarios::DSLQuirurgico.new do
+            quirofano 102, nombre: "Q2", estado: "ocupado", tipo: "Clase A" do
+            personal 2005001, nombre: "Dr. Poo", turno: "mañana", especialidad: "cirujano"
+            personal 2005002, nombre: "Enf. Tan", turno: "tarde", especialidad: "enfermero"
+            end
+        end
+        
+        assert_equal(1, dsl.quirofanos.size)
+        quir = dsl.quirofanos.first
+        
+        assert_equal(2, quir[:personal].size)
+        assert_equal("Dr. Poo", quir[:personal][0][:nombre])
+        assert_equal("enfermero", quir[:personal][1][:especialidad])
+    end
 end
