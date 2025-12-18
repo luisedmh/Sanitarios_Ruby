@@ -224,4 +224,31 @@ class DSLQuirurgicoTest < Test::Unit::TestCase
         assert_equal(1, dsl.quirofanos[1][:personal].size)
         assert_empty(dsl.quirofanos[2][:personal])
     end
+
+    def test_especialidades_fijas_personal
+        dsl = Sanitarios::DSLQuirurgico.new do
+            id 1
+            nombre "Test"
+            tipo "cirugia mayor"
+            precio 1000.0
+            
+            personal 1, nombre: "C1", turno: "mañana", especialidad: "cirujano"
+            personal 2, nombre: "A1", turno: "tarde", especialidad: "anestesista"
+            personal 3, nombre: "E1", turno: "mañana", especialidad: "enfermero"
+            personal 4, nombre: "O1", turno: "tarde", especialidad: "otro"
+        end
+        
+        servicio = dsl.construir_servicio
+        
+        # Verificar especialidades fijas
+        cirujano = servicio.personal.find { |p| p.is_a?(Sanitarios::Cirujano) }
+        anestesiologo = servicio.personal.find { |p| p.is_a?(Sanitarios::Anestesiologo) }
+        asistente = servicio.personal.find { |p| p.is_a?(Sanitarios::Asistente) }
+        otros = servicio.personal.find { |p| p.is_a?(Sanitarios::Otros) }
+        
+        assert_equal("general", cirujano.especialidad)
+        assert_equal("administracion", anestesiologo.especialidad)
+        assert_equal("primer asistente quirurgico", asistente.especialidad)
+        assert_equal("residente", otros.especialidad)
+    end
 end
