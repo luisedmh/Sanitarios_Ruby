@@ -161,6 +161,226 @@ module Sanitarios
         end
 
         attr_reader :quirofanos
-    end
+    
+        
 
+
+
+
+        def construir_servicio
+            validar_configuracion_minima
+            validar_equipamiento_segun_tipo
+            
+            # Convertir estructuras a objetos reales
+            objetos_quirofanos = construir_quirofanos
+            objetos_personal = construir_personal_completo
+            
+            case @tipo
+            when "cirugia mayor"
+                construir_cirugia_mayor(objetos_quirofanos, objetos_personal)
+            when "cirugia menor"
+                construir_cirugia_menor(objetos_quirofanos, objetos_personal)
+            else
+                raise "Tipo de servicio no especificado o inválido: #{@tipo}"
+            end
+        end
+        
+        private
+        
+        # VALIDACIONES
+        
+        def validar_configuracion_minima
+            raise "ID no especificado. Use 'id NUMERO'" if @id.nil?
+            raise "Nombre no especificado. Use 'nombre \"NOMBRE\"'" if @nombre_servicio.nil?
+            raise "Tipo no especificado. Use 'tipo \"cirugia mayor\"' o 'tipo \"cirugia menor\"'" if @tipo.nil?
+            raise "Precio no especificado. Use 'precio NUMERO'" if @precio.nil?
+        end
+        
+        def validar_equipamiento_segun_tipo
+            case @tipo
+            when "cirugia mayor"
+                validar_equipamiento_mayor
+            when "cirugia menor"
+                validar_equipamiento_menor
+            end
+        end
+        
+        def validar_equipamiento_mayor
+            # Para cirugía mayor, solo permitimos elementos mayores
+            elementos_mayores = [
+                "sistema anestesia general",
+                "monitor multiparametro", 
+                "equipo reanimacion",
+                "ventilador mecanico"
+            ]
+            
+            elementos_menores = [
+                "anestesia local",
+                "monitor simple"
+            ]
+            
+            # Verificar que no hay elementos menores en equipamiento mayor
+            elementos_menores.each do |elemento|
+                if @equipamiento.key?(elemento) && @equipamiento[elemento] > 0
+                    raise "Elemento '#{elemento}' no válido para cirugía mayor. " \
+                        "Use solo: #{elementos_mayores.join(', ')}"
+                end
+            end
+        end
+        
+        def validar_equipamiento_menor
+            # Para cirugía menor, solo permitimos elementos menores
+            elementos_mayores = [
+                "sistema anestesia general",
+                "monitor multiparametro",
+                "equipo reanimacion",
+                "ventilador mecanico"
+            ]
+            
+            elementos_menores = [
+                "anestesia local",
+                "monitor simple"
+            ]
+            
+            # Verificar que no hay elementos mayores en equipamiento menor
+            elementos_mayores.each do |elemento|
+                if @equipamiento.key?(elemento) && @equipamiento[elemento] > 0
+                    raise "Elemento '#{elemento}' no válido para cirugía menor. " \
+                        "Use solo: #{elementos_menores.join(', ')}"
+                end
+            end
+        end
+        
+        # CONSTRUCCIÓN DE OBJETOS
+        
+        def construir_quirofanos
+            @quirofanos.map do |quir_hash|
+                construir_quirofano_individual(quir_hash)
+            end
+        end
+        
+        def construir_quirofano_individual(quir_hash)
+            # Determinar si es Funcional o Bioseguridad
+            tipo_quir = quir_hash[:tipo]
+            
+            case tipo_quir
+            when "Clase A", "Clase B", "Clase C"
+                # Quirófano Funcional
+                Sanitarios::Funcional.new(
+                    quir_hash[:id],
+                    quir_hash[:estado],
+                    ["Equipo básico", "Mesa quirúrgica", "Iluminación"],  # equipo médico
+                    determinar_tipo_invasion(tipo_quir),  # tipo_invasion según clase
+                    "general"  # tipo_anestesia (valor por defecto)
+                )
+            when "ISO 5", "ISO 6", "ISO 7"
+                # Quirófano Bioseguridad
+                Sanitarios::Bioseguridad.new(
+                    quir_hash[:id],
+                    quir_hash[:estado],
+                    ["Equipo estéril", "Filtros HEPA", "Presión positiva"],  # equipo médico
+                    tipo_quir,  # nivel_iso
+                    determinar_complejidad(tipo_quir)  # complejidad_cirugia según ISO
+                )
+            else
+                raise "Tipo de quirófano no reconocido: #{tipo_quir}. " \
+                        "Válidos: Clase A, Clase B, Clase C, ISO 5, ISO 6, ISO 7"
+            end
+        end
+        
+        def determinar_tipo_invasion(clase)
+            case clase
+            when "Clase A" then "invasión mínima"
+            when "Clase B" then "invasión media"
+            when "Clase C" then "invasión alta"
+            else "invasión media"
+            end
+        end
+        
+        def determinar_complejidad(iso)
+            case iso
+            when "ISO 5" then "ultra alta"
+            when "ISO 6" then "alta"
+            when "ISO 7" then "media"
+            else "media"
+            end
+        end
+        
+        def construir_personal_completo
+            # Personal global + personal de todos los quirófanos
+            personal_total = @personal_global.dup
+            
+            @quirofanos.each do |quir_hash|
+                personal_total.concat(quir_hash[:personal])
+            end
+            
+            personal_total.map do |pers_hash|
+                construir_personal_individual(pers_hash)
+            end
+        end
+        
+        def construir_personal_individual(pers_hash)
+            case pers_hash[:especialidad]
+            when "cirujano"
+                Sanitarios::Cirujano.new(
+                    pers_hash[:id],
+                    pers_hash[:nombre],
+                    pers_hash[:turno],
+                    "general"  # Especialidad fija
+                )
+            when "anestesista"
+                Sanitarios::Anestesiologo.new(
+                    pers_hash[:id],
+                    pers_hash[:nombre],
+                    pers_hash[:turno],
+                    "administracion"  # Especialidad fija (debe ser válida para Anestesiologo)
+                )
+            when "enfermero"
+                Sanitarios::Asistente.new(
+                    pers_hash[:id],
+                    pers_hash[:nombre],
+                    pers_hash[:turno],
+                    "primer asistente quirurgico"  # Especialidad fija (debe ser válida para Asistente)
+                )
+            when "otro"
+                Sanitarios::Otros.new(
+                    pers_hash[:id],
+                    pers_hash[:nombre],
+                    pers_hash[:turno],
+                    "residente"  # Especialidad fija (debe ser válida para Otros)
+                )
+            else
+                raise "Especialidad no reconocida: #{pers_hash[:especialidad]}. " \
+                        "Válidas: cirujano, anestesista, enfermero, otro"
+            end
+        end
+        
+        # CONSTRUCCIÓN FINAL DEL SERVICIO
+        
+        def construir_cirugia_mayor(quirofanos, personal)
+            Sanitarios::CirugiaMayor.new(
+                @id,
+                @nombre_servicio,
+                quirofanos,
+                personal,
+                @precio,
+                @equipamiento["sistema anestesia general"] || 0,
+                @equipamiento["monitor multiparametro"] || 0,
+                @equipamiento["equipo reanimacion"] || 0,
+                @equipamiento["ventilador mecanico"] || 0
+            )
+        end
+        
+        def construir_cirugia_menor(quirofanos, personal)
+            Sanitarios::CirugiaMenor.new(
+                @id,
+                @nombre_servicio,
+                quirofanos,
+                personal,
+                @precio,
+                @equipamiento["anestesia local"] || 0,
+                @equipamiento["monitor simple"] || 0
+            )
+        end
+    end
 end
